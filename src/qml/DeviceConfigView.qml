@@ -574,19 +574,23 @@ Item {
                             visible: Boolean(stateManager && !stateManager.isStreamerX)
                             Layout.fillWidth: true
                             ColumnLayout {
+                                Layout.fillWidth: true
                                 spacing: 2
                                 Text {
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
                                     text: stateManager ? stateManager.strings.auto_mute_output : "Silenciar monitores al subir micrófono"
                                     font.pixelSize: 13
                                     color: "#E0E0E0"
                                 }
                                 Text {
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
                                     text: stateManager ? stateManager.strings.auto_mute_output_desc : "Evita retroalimentación acústica al hablar por los micrófonos"
                                     font.pixelSize: 11
                                     color: "#8E8E93"
                                 }
                             }
-                            Item { Layout.fillWidth: true }
                             Switch {
                                 checked: stateManager ? stateManager.monitorAutoMute : true
                                 onToggled: {
@@ -605,19 +609,23 @@ Item {
                             visible: Boolean(stateManager && !stateManager.isStreamerX)
                             Layout.fillWidth: true
                             ColumnLayout {
+                                Layout.fillWidth: true
                                 spacing: 2
                                 Text {
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
                                     text: stateManager ? stateManager.strings.auto_mute_bt : "Silenciar Bluetooth al subir micrófono"
                                     font.pixelSize: 13
                                     color: "#E0E0E0"
                                 }
                                 Text {
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
                                     text: stateManager ? stateManager.strings.auto_mute_bt_desc : "Atenúa la salida bluetooth mientras hablas"
                                     font.pixelSize: 11
                                     color: "#8E8E93"
                                 }
                             }
-                            Item { Layout.fillWidth: true }
                             Switch {
                                 checked: stateManager ? stateManager.btAutoMute : false
                                 onToggled: {
@@ -635,19 +643,23 @@ Item {
                         RowLayout {
                             Layout.fillWidth: true
                             ColumnLayout {
+                                Layout.fillWidth: true
                                 spacing: 2
                                 Text {
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
                                     text: stateManager ? stateManager.strings.listen : "Escucha (Solo)"
                                     font.pixelSize: 13
                                     color: "#E0E0E0"
                                 }
                                 Text {
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
                                     text: stateManager ? stateManager.strings.listen_desc : "Pre-fader (PFL) o After-fader (AFL) para los botones Listen"
                                     font.pixelSize: 11
                                     color: "#8E8E93"
                                 }
                             }
-                            Item { Layout.fillWidth: true }
                             Row {
                                 spacing: 8
                                 Rectangle {
@@ -696,19 +708,23 @@ Item {
                             visible: Boolean(stateManager && !stateManager.isStreamerX)
                             Layout.fillWidth: true
                             ColumnLayout {
+                                Layout.fillWidth: true
                                 spacing: 2
                                 Text {
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
                                     text: stateManager ? stateManager.strings.multitrack : "Grabación Multipista"
                                     font.pixelSize: 13
                                     color: "#E0E0E0"
                                 }
                                 Text {
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
                                     text: stateManager ? stateManager.strings.multitrack_desc : "Graba canales individuales independientes en la tarjeta MicroSD"
                                     font.pixelSize: 11
                                     color: "#8E8E93"
                                 }
                             }
-                            Item { Layout.fillWidth: true }
                             Row {
                                 spacing: 8
                                 Repeater {
@@ -852,20 +868,24 @@ Item {
                             RowLayout {
                                 Layout.fillWidth: true
                                 ColumnLayout {
+                                    Layout.fillWidth: true
                                     spacing: 2
                                     Text {
+                                        Layout.fillWidth: true
+                                        wrapMode: Text.WordWrap
                                         text: stateManager ? stateManager.strings.scheduled_brightness : "Brillo Programado"
                                         font.pixelSize: 13
                                         font.bold: true
                                         color: "#E0E0E0"
                                     }
                                     Text {
+                                        Layout.fillWidth: true
+                                        wrapMode: Text.WordWrap
                                         text: stateManager ? stateManager.strings.scheduled_brightness_desc : "Ajusta el brillo de los botones automáticamente según el horario"
                                         font.pixelSize: 11
                                         color: "#8E8E93"
                                     }
                                 }
-                                Item { Layout.fillWidth: true }
                                 Switch {
                                     checked: stateManager ? stateManager.brightnessScheduleEnabled : false
                                     onToggled: {
@@ -1265,19 +1285,23 @@ Item {
                             visible: !(stateManager && stateManager.isStreamerX)
                             Layout.fillWidth: true
                             ColumnLayout {
+                                Layout.fillWidth: true
                                 spacing: 2
                                 Text {
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
                                     text: stateManager ? stateManager.strings.auto_brightness : "Brillo Automático"
                                     font.pixelSize: 13
                                     color: "#E0E0E0"
                                 }
                                 Text {
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
                                     text: stateManager ? stateManager.strings.auto_brightness_desc : "Ajustar el sensor de luz ambiental automáticamente"
                                     font.pixelSize: 11
                                     color: "#8E8E93"
                                 }
                             }
-                            Item { Layout.fillWidth: true }
                             Switch {
                                 checked: stateManager ? stateManager.autoBrightness : false
                                 onToggled: {
@@ -1408,19 +1432,23 @@ Item {
                             visible: !(stateManager && stateManager.isStreamerX)
                             Layout.fillWidth: true
                             ColumnLayout {
+                                Layout.fillWidth: true
                                 spacing: 2
                                 Text {
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
                                     text: stateManager ? stateManager.strings.haptics : "Respuesta Háptica"
                                     font.pixelSize: 13
                                     color: "#E0E0E0"
                                 }
                                 Text {
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
                                     text: stateManager ? stateManager.strings.haptics_desc : "Vibración al tocar los pads y controles táctiles"
                                     font.pixelSize: 11
                                     color: "#8E8E93"
                                 }
                             }
-                            Item { Layout.fillWidth: true }
                             Row {
                                 spacing: 8
                                 Repeater {
@@ -1513,19 +1541,23 @@ Item {
                             visible: !(stateManager && stateManager.isPodMic)
                             Layout.fillWidth: true
                             ColumnLayout {
+                                Layout.fillWidth: true
                                 spacing: 2
                                 Text {
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
                                     text: stateManager ? stateManager.strings.midi_control : "Control MIDI"
                                     font.pixelSize: 13
                                     color: "#E0E0E0"
                                 }
                                 Text {
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
                                     text: stateManager ? stateManager.strings.midi_control_desc : "Permitir comunicación MIDI bidireccional por USB"
                                     font.pixelSize: 11
                                     color: "#8E8E93"
                                 }
                             }
-                            Item { Layout.fillWidth: true }
                             Switch {
                                 checked: stateManager ? stateManager.midiControl : false
                                 onToggled: {
@@ -1932,19 +1964,23 @@ Item {
                             visible: Boolean(stateManager && !stateManager.isStreamerX && !stateManager.isPodMic)
                             Layout.fillWidth: true
                             ColumnLayout {
+                                Layout.fillWidth: true
                                 spacing: 2
                                 Text {
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
                                     text: stateManager ? stateManager.strings.fw_beta_title : "Canal de Firmware Beta"
                                     font.pixelSize: 13
                                     color: "#E0E0E0"
                                 }
                                 Text {
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.WordWrap
                                     text: stateManager ? stateManager.strings.fw_beta_desc : "Recibir versiones preliminares de prueba (Beta) publicadas por RØDE"
                                     font.pixelSize: 11
                                     color: "#8E8E93"
                                 }
                             }
-                            Item { Layout.fillWidth: true }
                             Switch {
                                 checked: stateManager ? stateManager.betaFirmwareMode : false
                                 onToggled: {

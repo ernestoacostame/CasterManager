@@ -55,8 +55,22 @@ Item {
         }
     }
 
-    RowLayout {
+    // Horizontal safety net: on very narrow windows the editor keeps a usable width
+    // and becomes horizontally scrollable instead of hiding controls under the pad panel.
+    Flickable {
+        id: hScroll
         anchors.fill: parent
+        clip: true
+        contentWidth: Math.max(width, 900)
+        contentHeight: height
+        flickableDirection: Flickable.HorizontalFlick
+        boundsBehavior: Flickable.StopAtBounds
+        interactive: contentWidth > width
+        ScrollBar.horizontal: ScrollBar { policy: hScroll.contentWidth > hScroll.width ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
+
+    RowLayout {
+        width: hScroll.contentWidth
+        height: hScroll.height
         spacing: 0
 
         // LEFT / CENTER AREA: Pad Configuration and Controls
@@ -140,7 +154,8 @@ Item {
                     anchors.rightMargin: 24
                     spacing: 8
 
-                    Row {
+                    RowLayout {
+                        Layout.fillWidth: true
                         spacing: 6
                         Repeater {
                             model: [
@@ -151,7 +166,11 @@ Item {
                             ]
 
                             Rectangle {
-                                width: 114
+                                // Shrinks on narrow windows so all four tabs stay visible
+                                Layout.fillWidth: true
+                                Layout.preferredWidth: 114
+                                Layout.maximumWidth: 114
+                                Layout.minimumWidth: tabRow.implicitWidth + 16
                                 height: 32
                                 radius: 6
                                 color: root.activeCategory === index ? "#CBA158" : (catArea.containsMouse ? "#26262C" : "transparent")
@@ -159,6 +178,7 @@ Item {
                                 border.width: 1
 
                                 Row {
+                                    id: tabRow
                                     anchors.centerIn: parent
                                     spacing: 7
                                     FlatIcon {
@@ -1319,220 +1339,235 @@ Item {
                 color: "#252528"
             }
 
-            ColumnLayout {
+            // Scrollable so the bank selector and trigger button stay reachable on short windows
+            ScrollView {
+                id: padPanelScroll
                 anchors.fill: parent
-                anchors.margins: 20
-                spacing: 16
+                clip: true
+                contentWidth: availableWidth
+                contentHeight: padPanelCol.implicitHeight + 40
+                ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
+                ScrollBar.vertical.policy: padPanelScroll.contentHeight > padPanelScroll.availableHeight ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
 
-                // Pad Name Header & Edit Icon
-                RowLayout {
-                    Layout.fillWidth: true
-                    spacing: 8
+                ColumnLayout {
+                    id: padPanelCol
+                    x: 20
+                    y: 20
+                    width: padPanelScroll.availableWidth - 40
+                    height: Math.max(implicitHeight, padPanelScroll.availableHeight - 40)
+                    spacing: 16
 
-                    TextField {
-                        id: nameField
-                        // Pad being edited, captured when the field gets focus
-                        property int editingPadIndex: -1
+                    // Pad Name Header & Edit Icon
+                    RowLayout {
                         Layout.fillWidth: true
-                        text: (root.selectedPad && root.selectedPad.name !== undefined) ? root.selectedPad.name : ""
-                        font.pixelSize: 16
-                        font.bold: true
-                        color: "#FFFFFF"
-                        placeholderText: stateManager ? stateManager.strings.pad_placeholder : "Nombre del Pad..."
+                        spacing: 8
 
-                        background: Rectangle {
-                            color: nameField.activeFocus ? "#28282D" : "transparent"
-                            radius: 4
-                            border.color: nameField.activeFocus ? "#CBA158" : "transparent"
-                        }
+                        TextField {
+                            id: nameField
+                            // Pad being edited, captured when the field gets focus
+                            property int editingPadIndex: -1
+                            Layout.fillWidth: true
+                            text: (root.selectedPad && root.selectedPad.name !== undefined) ? root.selectedPad.name : ""
+                            font.pixelSize: 16
+                            font.bold: true
+                            color: "#FFFFFF"
+                            placeholderText: stateManager ? stateManager.strings.pad_placeholder : "Nombre del Pad..."
 
-                        onActiveFocusChanged: {
-                            if (activeFocus && stateManager) {
-                                editingPadIndex = stateManager.selectedPadIndex;
-                                typedText = "";
-                                dirty = false;
+                            background: Rectangle {
+                                color: nameField.activeFocus ? "#28282D" : "transparent"
+                                radius: 4
+                                border.color: nameField.activeFocus ? "#CBA158" : "transparent"
                             }
-                        }
 
-                        // Only text typed by the user is ever written to the console
-                        property string typedText: ""
-                        property bool dirty: false
-                        onTextEdited: { typedText = text; dirty = true; }
+                            onActiveFocusChanged: {
+                                if (activeFocus && stateManager) {
+                                    editingPadIndex = stateManager.selectedPadIndex;
+                                    typedText = "";
+                                    dirty = false;
+                                }
+                            }
 
-                        onEditingFinished: {
-                            if (stateManager && dirty && editingPadIndex >= 0)
-                                stateManager.renamePad(editingPadIndex, typedText);
-                            dirty = false;
-                            editingPadIndex = -1;
-                        }
+                            // Only text typed by the user is ever written to the console
+                            property string typedText: ""
+                            property bool dirty: false
+                            onTextEdited: { typedText = text; dirty = true; }
 
-                        Connections {
-                            target: stateManager
-                            function onSelectedPadChanged() {
-                                // Another pad was picked: commit the edit to the pad it belongs to
-                                if (nameField.activeFocus && stateManager
-                                        && nameField.editingPadIndex >= 0
-                                        && nameField.editingPadIndex !== stateManager.selectedPadIndex) {
-                                    var idx = nameField.editingPadIndex;
-                                    var txt = nameField.typedText;
-                                    var wasDirty = nameField.dirty;
-                                    nameField.dirty = false;
-                                    nameField.editingPadIndex = -1;
-                                    nameField.focus = false;
-                                    if (wasDirty)
-                                        stateManager.renamePad(idx, txt);
+                            onEditingFinished: {
+                                if (stateManager && dirty && editingPadIndex >= 0)
+                                    stateManager.renamePad(editingPadIndex, typedText);
+                                dirty = false;
+                                editingPadIndex = -1;
+                            }
+
+                            Connections {
+                                target: stateManager
+                                function onSelectedPadChanged() {
+                                    // Another pad was picked: commit the edit to the pad it belongs to
+                                    if (nameField.activeFocus && stateManager
+                                            && nameField.editingPadIndex >= 0
+                                            && nameField.editingPadIndex !== stateManager.selectedPadIndex) {
+                                        var idx = nameField.editingPadIndex;
+                                        var txt = nameField.typedText;
+                                        var wasDirty = nameField.dirty;
+                                        nameField.dirty = false;
+                                        nameField.editingPadIndex = -1;
+                                        nameField.focus = false;
+                                        if (wasDirty)
+                                            stateManager.renamePad(idx, txt);
+                                    }
                                 }
                             }
                         }
-                    }
-
-                    FlatIcon {
-                        name: "pencil"
-                        implicitWidth: 16
-                        implicitHeight: 16
-                        color: "#8E8E93"
-                    }
-                }
-
-                // Color Slider & Eraser
-                RowLayout {
-                    Layout.fillWidth: true
-                    spacing: 12
-
-                    ColorSlider {
-                        Layout.fillWidth: true
-                        selectedIndex: (root.selectedPad && root.selectedPad.color_idx !== undefined) ? root.selectedPad.color_idx : 0
-                        onColorSelected: (idx) => {
-                            stateManager.updatePadColor(idx);
-                        }
-                    }
-
-                    // Clear pad icon
-                    Rectangle {
-                        width: 30
-                        height: 30
-                        radius: 6
-                        color: clearArea.containsMouse ? "#3A2A2A" : "transparent"
 
                         FlatIcon {
-                            anchors.centerIn: parent
-                            name: "eraser"
-                            implicitWidth: 18
-                            implicitHeight: 18
-                            color: clearArea.containsMouse ? "#FF6666" : "#8E8E93"
-                        }
-
-                        MouseArea {
-                            id: clearArea
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: stateManager.clearCurrentPad()
+                            name: "pencil"
+                            implicitWidth: 16
+                            implicitHeight: 16
+                            color: "#8E8E93"
                         }
                     }
-                }
 
-                Item { height: 6 }
+                    // Color Slider & Eraser
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: 12
 
-                // The Pad Matrix (Duo 2x3, Pro II 2x4, Streamer X 2x2)
-                PadGrid {
-                    Layout.alignment: Qt.AlignHCenter
-                }
+                        ColorSlider {
+                            Layout.fillWidth: true
+                            selectedIndex: (root.selectedPad && root.selectedPad.color_idx !== undefined) ? root.selectedPad.color_idx : 0
+                            onColorSelected: (idx) => {
+                                stateManager.updatePadColor(idx);
+                            }
+                        }
 
-                // Bank Navigation (< Banco 4 de 8 >) grouped directly below pads
-                RowLayout {
-                    Layout.alignment: Qt.AlignHCenter
-                    spacing: 16
+                        // Clear pad icon
+                        Rectangle {
+                            width: 30
+                            height: 30
+                            radius: 6
+                            color: clearArea.containsMouse ? "#3A2A2A" : "transparent"
 
-                    Rectangle {
-                        width: 28
-                        height: 28
-                        radius: 14
-                        color: prevArea.containsMouse ? "#2E2E34" : "#202024"
-                        border.color: "#303038"
-                        border.width: 1
+                            FlatIcon {
+                                anchors.centerIn: parent
+                                name: "eraser"
+                                implicitWidth: 18
+                                implicitHeight: 18
+                                color: clearArea.containsMouse ? "#FF6666" : "#8E8E93"
+                            }
+
+                            MouseArea {
+                                id: clearArea
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: stateManager.clearCurrentPad()
+                            }
+                        }
+                    }
+
+                    Item { height: 6 }
+
+                    // The Pad Matrix (Duo 2x3, Pro II 2x4, Streamer X 2x2)
+                    PadGrid {
+                        Layout.alignment: Qt.AlignHCenter
+                    }
+
+                    // Bank Navigation (< Banco 4 de 8 >) grouped directly below pads
+                    RowLayout {
+                        Layout.alignment: Qt.AlignHCenter
+                        spacing: 16
+
+                        Rectangle {
+                            width: 28
+                            height: 28
+                            radius: 14
+                            color: prevArea.containsMouse ? "#2E2E34" : "#202024"
+                            border.color: "#303038"
+                            border.width: 1
+
+                            Text {
+                                anchors.centerIn: parent
+                                text: "‹"
+                                font.pixelSize: 22
+                                font.bold: true
+                                color: prevArea.containsMouse ? "#FFFFFF" : "#8E8E93"
+                            }
+
+                            MouseArea {
+                                id: prevArea
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: stateManager.prevBank()
+                            }
+                        }
 
                         Text {
-                            anchors.centerIn: parent
-                            text: "‹"
-                            font.pixelSize: 22
+                            text: (stateManager ? stateManager.strings.bank : "Banco") + " " + (stateManager ? stateManager.currentBankDisplay : 1) + " " + (stateManager ? stateManager.strings.of : "de") + " 8"
+                            font.pixelSize: 12
                             font.bold: true
-                            color: prevArea.containsMouse ? "#FFFFFF" : "#8E8E93"
+                            color: "#E0E0E0"
                         }
 
-                        MouseArea {
-                            id: prevArea
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: stateManager.prevBank()
+                        Rectangle {
+                            width: 28
+                            height: 28
+                            radius: 14
+                            color: nextArea.containsMouse ? "#2E2E34" : "#202024"
+                            border.color: "#303038"
+                            border.width: 1
+
+                            Text {
+                                anchors.centerIn: parent
+                                text: "›"
+                                font.pixelSize: 22
+                                font.bold: true
+                                color: nextArea.containsMouse ? "#FFFFFF" : "#8E8E93"
+                            }
+
+                            MouseArea {
+                                id: nextArea
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: stateManager.nextBank()
+                            }
+                        }
+                    }
+
+                    Item { height: 4 }
+
+                    // Test / Trigger Button
+                    Button {
+                        Layout.alignment: Qt.AlignHCenter
+                        text: stateManager ? stateManager.strings.trigger_selected : "▶ Disparar Pad Seleccionado"
+                        HoverHandler { cursorShape: Qt.PointingHandCursor }
+
+                        contentItem: Text {
+                            text: parent.text
+                            font.pixelSize: 12
+                            font.weight: Font.Medium
+                            color: "#FFFFFF"
+                            horizontalAlignment: Text.AlignHCenter
+                            verticalAlignment: Text.AlignVCenter
+                        }
+
+                        background: Rectangle {
+                            implicitWidth: 230
+                            implicitHeight: 34
+                            radius: 6
+                            color: parent.down ? "#1E6B38" : (parent.hovered ? "#2D8A4E" : "#24733F")
+                        }
+
+                        onClicked: {
+                            if (stateManager) stateManager.triggerPad(stateManager.selectedPadIndex);
                         }
                     }
 
-                    Text {
-                        text: (stateManager ? stateManager.strings.bank : "Banco") + " " + (stateManager ? stateManager.currentBankDisplay : 1) + " " + (stateManager ? stateManager.strings.of : "de") + " 8"
-                        font.pixelSize: 12
-                        font.bold: true
-                        color: "#E0E0E0"
-                    }
-
-                    Rectangle {
-                        width: 28
-                        height: 28
-                        radius: 14
-                        color: nextArea.containsMouse ? "#2E2E34" : "#202024"
-                        border.color: "#303038"
-                        border.width: 1
-
-                        Text {
-                            anchors.centerIn: parent
-                            text: "›"
-                            font.pixelSize: 22
-                            font.bold: true
-                            color: nextArea.containsMouse ? "#FFFFFF" : "#8E8E93"
-                        }
-
-                        MouseArea {
-                            id: nextArea
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: stateManager.nextBank()
-                        }
-                    }
+                    Item { Layout.fillHeight: true }
                 }
-
-                Item { height: 4 }
-
-                // Test / Trigger Button
-                Button {
-                    Layout.alignment: Qt.AlignHCenter
-                    text: stateManager ? stateManager.strings.trigger_selected : "▶ Disparar Pad Seleccionado"
-                    HoverHandler { cursorShape: Qt.PointingHandCursor }
-
-                    contentItem: Text {
-                        text: parent.text
-                        font.pixelSize: 12
-                        font.weight: Font.Medium
-                        color: "#FFFFFF"
-                        horizontalAlignment: Text.AlignHCenter
-                        verticalAlignment: Text.AlignVCenter
-                    }
-
-                    background: Rectangle {
-                        implicitWidth: 230
-                        implicitHeight: 34
-                        radius: 6
-                        color: parent.down ? "#1E6B38" : (parent.hovered ? "#2D8A4E" : "#24733F")
-                    }
-
-                    onClicked: {
-                        if (stateManager) stateManager.triggerPad(stateManager.selectedPadIndex);
-                    }
-                }
-
-                Item { Layout.fillHeight: true }
             }
         }
+    }
     }
 }

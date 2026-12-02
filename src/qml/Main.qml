@@ -9,8 +9,10 @@ ApplicationWindow {
     visible: true
     width: 1180
     height: 740
-    minimumWidth: 980
-    minimumHeight: 620
+    // Smallest size at which every view fits without hiding controls
+    // (SMART Pads editor + pad panel are the widest layout).
+    minimumWidth: 1150
+    minimumHeight: 640
     title: "CasterManager"
     color: "#121214"
 
