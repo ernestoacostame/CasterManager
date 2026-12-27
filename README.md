@@ -117,7 +117,7 @@
   - Safe firmware status detection for Streamer X and PodMic USB.
 
 ### 🌐 Bilingual Interface & Desktop Polish
-- **i18n Support:** Fully translated interface in **English** and **Spanish** with instant switching and persistent `QSettings`.
+- **i18n Support:** Fully translated interface in **English**, **Spanish** and **German** with instant switching and persistent `QSettings`.
 - **System Desktop Integration:** Complete XDG hicolor icon theme (16x16 up to 256x256 + scalable SVG) and Wayland/X11 taskbar integration.
 - **Anti-Freeze Daemon (`castermanager-drain`):** High-performance systemd background daemon that drains USB HID queues continuously, preventing firmware lockups even when the GUI is closed.
 
@@ -355,7 +355,7 @@ This project is licensed under the [MIT License](LICENSE).
   - Detección segura de estado de firmware para Streamer X y PodMic USB.
 
 ### 🌐 Soporte Bilingüe e Integración con el Escritorio
-- **Idiomas:** Interfaz completa en **Español** e **Inglés**, configurable desde la ventana de ajustes y guardada con persistencia en `QSettings`.
+- **Idiomas:** Interfaz completa en **Español**, **Inglés** y **Alemán**, configurable desde la ventana de ajustes y guardada con persistencia en `QSettings`.
 - **Integración XDG:** Icono nativo en todas las resoluciones estándar de `hicolor` (16x16 hasta 256x256 + SVG vectorial) compatible con Wayland y X11.
 - **Demonio Anti-Bloqueo (`castermanager-drain`):** Servicio systemd en segundo plano que consume los reportes HID 24/7 con ~0% de CPU, garantizando que el firmware nunca se bloquee.
 

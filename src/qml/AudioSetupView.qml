@@ -196,7 +196,7 @@ Item {
             Rectangle {
                 visible: !stateManager || (!stateManager.isStreamerX && !stateManager.isPodMic)
                 Layout.fillWidth: true
-                height: 38
+                implicitHeight: Math.max(38, submixHint.implicitHeight + 12)
                 radius: 8
                 color: (stateManager && stateManager.activeMixTarget === "headphones") ? "#241F14" : "#1C1C20"
                 border.color: (stateManager && stateManager.activeMixTarget === "headphones") ? "#5C4818" : "#2C2C32"
@@ -209,13 +209,14 @@ Item {
                     spacing: 10
 
                     Text {
+                        id: submixHint
                         text: (stateManager && stateManager.activeMixTarget === "headphones")
                               ? (stateManager ? stateManager.strings.submix_banner_hp : "🎧 Submezcla de Auriculares: Ajusta tu volumen personal de monitoreo sin alterar la transmisión en vivo.")
                               : (stateManager ? stateManager.strings.submix_banner_main : "🔴 Mezcla de Transmisión en Vivo: Ajustando el audio que escucha la audiencia y graba el master.")
                         font.pixelSize: 11
                         color: (stateManager && stateManager.activeMixTarget === "headphones") ? "#E5BE6C" : "#A0A0A5"
                         Layout.fillWidth: true
-                        elide: Text.ElideRight
+                        wrapMode: Text.WordWrap
                     }
 
                     // Headphone output selector (HP1 / HP2 on Duo, HP1-4 on Pro II)
@@ -341,7 +342,7 @@ Item {
                                         }
 
                                         Text {
-                                            text: modelData.name || ((stateManager && stateManager.language === "en" ? "Channel " : "Canal ") + (index + 1))
+                                            text: modelData.name || (stateManager.strings.source_channel + " " + (index + 1))
                                             font.pixelSize: (stateManager && stateManager.faders.length > 6) ? 10 : 12
                                             font.bold: true
                                             color: root.selectedChannelIndex === modelData.index ? "#CBA158" : "#FFFFFF"
@@ -372,7 +373,7 @@ Item {
 
                                             Text {
                                                 anchors.centerIn: parent
-                                                text: modelData.is_virtual ? "VIRT" : (stateManager && stateManager.language === "en" ? "PHYS" : "FÍS")
+                                                text: modelData.is_virtual ? "VIRT" : stateManager.strings.audio_physical
                                                 font.pixelSize: 8
                                                 font.bold: true
                                                 color: modelData.is_virtual ? "#CBA158" : "#8E8E93"
@@ -484,7 +485,7 @@ Item {
 
                                             Text {
                                                 anchors.centerIn: parent
-                                                text: "LISTEN"
+                                                text: stateManager ? stateManager.strings.audio_listen : "LISTEN"
                                                 font.pixelSize: 9
                                                 font.bold: true
                                                 color: modelData.listen ? "#FFFFFF" : "#AAAAAA"
@@ -509,7 +510,7 @@ Item {
 
                                             Text {
                                                 anchors.centerIn: parent
-                                                text: "MUTE"
+                                                text: stateManager ? stateManager.strings.audio_mute : "MUTE"
                                                 font.pixelSize: 9
                                                 font.bold: true
                                                 color: modelData.mute ? "#FFFFFF" : "#AAAAAA"
@@ -541,7 +542,7 @@ Item {
 
                                             Text {
                                                 anchors.centerIn: parent
-                                                text: "LISTEN"
+                                                text: stateManager ? stateManager.strings.audio_listen : "LISTEN"
                                                 font.pixelSize: 10
                                                 font.bold: true
                                                 color: modelData.listen ? "#FFFFFF" : "#AAAAAA"
@@ -566,7 +567,7 @@ Item {
 
                                             Text {
                                                 anchors.centerIn: parent
-                                                text: "MUTE"
+                                                text: stateManager ? stateManager.strings.audio_mute : "MUTE"
                                                 font.pixelSize: 10
                                                 font.bold: true
                                                 color: modelData.mute ? "#FFFFFF" : "#AAAAAA"
@@ -609,16 +610,23 @@ Item {
                     Layout.fillWidth: true
                     Text {
                         text: (stateManager && stateManager.isPodMic)
-                              ? (stateManager.language === "en" ? "USB Microphone Channel" : "Canal de Micrófono USB")
+                              ? stateManager.strings.audio_usb_channel
                               : (stateManager ? stateManager.strings.input_sources_pool : "Fuentes de Entrada Disponibles")
                         font.pixelSize: 14
                         font.bold: true
                         color: "#FFFFFF"
                     }
-                    Item { Layout.fillWidth: true }
                     Text {
                         visible: !(stateManager && (stateManager.isStreamerX || stateManager.isPodMic))
-                        text: (stateManager && stateManager.language === "en" ? "Click a source to assign it to " : "Haz clic en una fuente para asignarla al ") + (stateManager && stateManager.faders[root.selectedChannelIndex] ? stateManager.faders[root.selectedChannelIndex].name : (stateManager && stateManager.language === "en" ? "Channel " : "Canal ") + (root.selectedChannelIndex + 1))
+                        Layout.fillWidth: true
+                        horizontalAlignment: Text.AlignRight
+                        wrapMode: Text.Wrap
+                        text: {
+                            if (!stateManager) return "";
+                            var channel = stateManager.faders[root.selectedChannelIndex];
+                            var name = channel ? channel.name : stateManager.strings.source_channel + " " + (root.selectedChannelIndex + 1);
+                            return stateManager.strings.audio_assign_hint.arg(name);
+                        }
                         font.pixelSize: 11
                         color: "#CBA158"
                     }
@@ -631,9 +639,7 @@ Item {
                     wrapMode: Text.WordWrap
                     font.pixelSize: 12
                     color: "#8E8E93"
-                    text: stateManager && stateManager.language === "en"
-                          ? "On the RØDE PodMic USB this control adjusts the built-in digital preamp gain and hardware mute directly over USB. Use Audio Processing to configure VoxLab™, APHEX®, High-Pass Filter, Noise Gate and Compressor."
-                          : "En el RØDE PodMic USB este control ajusta la ganancia del preamplificador digital integrado y el silencio por hardware directamente vía USB. Usa Procesamiento de Audio para configurar VoxLab™, APHEX®, Filtro Paso Alto, Puerta de Ruido y Compresor."
+                    text: stateManager ? stateManager.strings.audio_podmic_hint : ""
                 }
 
                 // Streamer X: every channel strip is hard-wired to one physical/USB input
@@ -645,31 +651,29 @@ Item {
                     wrapMode: Text.WordWrap
                     font.pixelSize: 12
                     color: "#8E8E93"
-                    text: stateManager && stateManager.language === "en"
-                          ? "On the Streamer X each fader is fixed to its own input (Mic, Headset, USB 1, USB 2 / Chat, SMART Pads and HDMI). The hardware does not allow reassigning sources and it has no Bluetooth."
-                          : "En la Streamer X cada fader está fijo a su entrada (Micrófono, Headset, USB 1, USB 2 / Chat, SMART Pads y HDMI). El hardware no permite reasignar fuentes y no tiene Bluetooth."
+                    text: stateManager ? stateManager.strings.audio_streamer_hint : ""
                 }
 
                 GridLayout {
                     visible: !(stateManager && (stateManager.isStreamerX || stateManager.isPodMic))
                     Layout.fillWidth: true
-                    columns: Math.max(2, Math.min(4, Math.floor((setupScrollCol.width + 10) / 220)))
+                    columns: Math.max(2, Math.min(4, Math.floor((setupScrollCol.width + 10) / 246)))
                     rowSpacing: 10
                     columnSpacing: 10
 
                     Repeater {
-                        model: [
-                            {"id": 0, "name": "Input 1 (Mic / Inst)", "desc": "Neutrik Combo XLR", "icon": "🎙️", "tag": "+48V"},
-                            {"id": 1, "name": "Input 2 (Mic / Inst)", "desc": "Neutrik Combo XLR", "icon": "🎙️", "tag": "+48V"},
-                            {"id": 2, "name": (stateManager && stateManager.isDuo ? "Wireless 1" : "Input 3 (Mic 3)"), "desc": (stateManager && stateManager.isDuo ? (stateManager.language === "en" ? "Dual 2.4 GHz receiver" : "Receptor 2.4 GHz dual") : "Neutrik Combo XLR"), "icon": (stateManager && stateManager.isDuo ? "📡" : "🎙️"), "tag": (stateManager && stateManager.isDuo ? "" : "+48V")},
-                            {"id": 3, "name": (stateManager && stateManager.isDuo ? "Wireless 2" : "Input 4 (Mic 4)"), "desc": (stateManager && stateManager.isDuo ? (stateManager.language === "en" ? "Dual 2.4 GHz receiver" : "Receptor 2.4 GHz dual") : "Neutrik Combo XLR"), "icon": (stateManager && stateManager.isDuo ? "📡" : "🎙️"), "tag": (stateManager && stateManager.isDuo ? "" : "+48V")},
-                            {"id": 7, "name": "USB 1 Audio (Main)", "desc": (stateManager && stateManager.language === "en" ? "Multichannel 24-bit / 48kHz" : "Multicanal 24-bit / 48kHz"), "icon": "💻", "tag": ""},
-                            {"id": 8, "name": "USB 1 Chat", "desc": (stateManager && stateManager.language === "en" ? "Automatic mix-minus" : "Mix-minus automático"), "icon": "💬", "tag": ""},
-                            {"id": 9, "name": "USB 2 Audio", "desc": (stateManager && stateManager.language === "en" ? "Secondary / Smartphone" : "Secundario / Smartphone"), "icon": "📱", "tag": ""},
-                            {"id": 10, "name": "Bluetooth Stereo", "desc": (stateManager && stateManager.language === "en" ? "A2DP and voice calls" : "A2DP y llamadas de voz"), "icon": "📶", "tag": ""},
-                            {"id": 11, "name": "SMART Pads Audio", "desc": (stateManager && stateManager.language === "en" ? "Internal sound player" : "Reproductor interno"), "icon": "🎛️", "tag": ""},
-                            {"id": 4, "name": "Headset TRRS", "desc": (stateManager && stateManager.language === "en" ? "Headset microphone" : "Micrófono de auriculares"), "icon": "🎧", "tag": ""},
-                            {"id": 4294967295, "name": (stateManager && stateManager.language === "en" ? "Unassigned" : "Sin asignar"), "desc": (stateManager && stateManager.language === "en" ? "Clear channel assignment" : "Desactivar canal"), "icon": "🚫", "tag": ""}
+                        model: !stateManager ? [] : [
+                            {"id": 0, "name": stateManager.strings.audio_mic_inst.arg(1), "desc": stateManager.strings.audio_neutrik, "icon": "🎙️", "tag": "+48V"},
+                            {"id": 1, "name": stateManager.strings.audio_mic_inst.arg(2), "desc": stateManager.strings.audio_neutrik, "icon": "🎙️", "tag": "+48V"},
+                            {"id": 2, "name": (stateManager.isDuo ? stateManager.strings.source_wireless + " 1" : stateManager.strings.audio_mic_only.arg(3)), "desc": (stateManager.isDuo ? stateManager.strings.audio_dual_receiver : stateManager.strings.audio_neutrik), "icon": (stateManager.isDuo ? "📡" : "🎙️"), "tag": (stateManager.isDuo ? "" : "+48V")},
+                            {"id": 3, "name": (stateManager.isDuo ? stateManager.strings.source_wireless + " 2" : stateManager.strings.audio_mic_only.arg(4)), "desc": (stateManager.isDuo ? stateManager.strings.audio_dual_receiver : stateManager.strings.audio_neutrik), "icon": (stateManager.isDuo ? "📡" : "🎙️"), "tag": (stateManager.isDuo ? "" : "+48V")},
+                            {"id": 7, "name": stateManager.strings.audio_main_usb, "desc": stateManager.strings.audio_multichannel, "icon": "💻", "tag": ""},
+                            {"id": 8, "name": "USB 1 Chat", "desc": stateManager.strings.audio_mix_minus, "icon": "💬", "tag": ""},
+                            {"id": 9, "name": "USB 2 Audio", "desc": stateManager.strings.audio_secondary, "icon": "📱", "tag": ""},
+                            {"id": 10, "name": "Bluetooth Stereo", "desc": stateManager.strings.audio_bluetooth, "icon": "📶", "tag": ""},
+                            {"id": 11, "name": "SMART Pads Audio", "desc": stateManager.strings.audio_sound_player, "icon": "🎛️", "tag": ""},
+                            {"id": 4, "name": "Headset TRRS", "desc": stateManager.strings.audio_headset, "icon": "🎧", "tag": ""},
+                            {"id": 4294967295, "name": stateManager.strings.source_unassigned, "desc": stateManager.strings.audio_unassign, "icon": "🚫", "tag": ""}
                         ]
 
                         Rectangle {

@@ -168,7 +168,6 @@ TRANSLATIONS = {
         "none": "Ninguna",
         "latest": "Más recientes",
         "oldest": "Más antiguas",
-        "multitrack": "Multipista",
         "stereo": "Estéreo",
         "custom_preset": "Personalizado",
         "format": "Formato",
@@ -309,6 +308,229 @@ TRANSLATIONS = {
         "fw_badge_complete": "● REINICIO PENDIENTE",
         "fw_warning_do_not_unplug": "No apagues ni desconectes tu RØDECaster mientras se instala la actualización.",
         "fw_no_internet_hint": "Conecta tu RØDECaster a Wi-Fi o Ethernet para descargar e instalar directamente en la consola.",
+
+        "german": "Deutsch",
+        "sd_unmounted_short": "MicroSD (No montada)",
+        "hub_podmic_desc": "Micrófono dinámico USB con procesamiento APHEX® integrado",
+        "hub_console_desc": "Selecciona una opción para gestionar tu consola",
+        "hub_podmic_setup": "Ganancia de preamp digital y control de mute por USB",
+        "hub_podmic_processing": "VoxLab™, Filtro Paso Alto, Puerta de Ruido, Compresor y APHEX®",
+        "hub_podmic_config": "Salida de auriculares, versión de firmware y sistema",
+        "sidebar_devices": "Dispositivos RØDE",
+        "sidebar_available": "Disponible",
+        "sidebar_active": "ACTIVA",
+        "sidebar_switch": "CAMBIAR",
+        "sidebar_no_sd": "No insertada",
+
+        "audio_physical": "FÍS",
+        "audio_usb_channel": "Canal de Micrófono USB",
+        "audio_listen": "LISTEN",
+        "audio_mute": "MUTE",
+        "audio_assign_hint": "Haz clic en una fuente para asignarla al %1",
+        "audio_podmic_hint": "En el RØDE PodMic USB este control ajusta la ganancia del preamplificador digital integrado y el silencio por hardware directamente vía USB. Usa Procesamiento de Audio para configurar VoxLab™, APHEX®, Filtro Paso Alto, Puerta de Ruido y Compresor.",
+        "audio_streamer_hint": "En la Streamer X cada fader está fijo a su entrada (Micrófono, Headset, USB 1, USB 2 / Chat, SMART Pads y HDMI). El hardware no permite reasignar fuentes y no tiene Bluetooth.",
+        "audio_mic_inst": "Input %1 (Mic / Inst)",
+        "audio_mic_only": "Input %1 (Mic %1)",
+        "audio_neutrik": "Neutrik Combo XLR",
+        "audio_main_usb": "USB 1 Audio (Main)",
+        "audio_dual_receiver": "Receptor 2.4 GHz dual",
+        "audio_multichannel": "Multicanal 24-bit / 48kHz",
+        "audio_mix_minus": "Mix-minus automático",
+        "audio_secondary": "Secundario / Smartphone",
+        "audio_bluetooth": "A2DP y llamadas de voz",
+        "audio_sound_player": "Reproductor interno",
+        "audio_headset": "Micrófono de auriculares",
+        "audio_unassign": "Desactivar canal",
+        "config_podmic_headphones": "Salida de Auriculares (3.5mm Latencia Cero)",
+        "config_podmic_headphones_desc": "El RØDE PodMic USB incluye una salida de auriculares de 3.5 mm con monitoreo de latencia cero y control de volumen rotatorio integrado en el micrófono.",
+        "config_high_sensitivity": "High Sensitivity",
+        "config_low_sensitivity": "Low Sensitivity",
+        "config_after_fader": "After-Fader",
+        "config_pre_fader": "Pre-Fader",
+        "config_stereo_only": "Stereo Only",
+        "config_post_fader": "Post-Fader",
+        "config_pre_bypass": "Pre-Fader (Bypass)",
+        "config_meter_default": "Default",
+        "config_not_available": "N/A",
+        "audio_off": "Off",
+        "config_haptic_low": "Low",
+        "config_haptic_medium": "Medium",
+        "config_haptic_high": "High",
+        "config_meter_active": "✓ Activo",
+        "audio_preamp_short": "Preamp",
+
+        "pads_copy": "Copiar Pad",
+        "pads_paste": "Pegar Pad",
+        "pads_clear": "Limpiar Pad",
+        "pads_streamer_files": "Archivos de audio Streamer X (*.wav *.mp3)",
+        "pads_audio_file": "Archivo de audio:",
+        "pads_mode": "Modo:",
+        "pads_latching": "Enclavado",
+        "pads_momentary": "Momentáneo",
+        "pads_microphone": "Micrófono:",
+        "pads_fx_desc": "Activa uno o varios efectos: se aplican todos juntos mientras el pad está activo.",
+        "pads_censor_desc": "Mientras lo pulsas suena un pitido y se silencian todos los canales",
+        "pads_trash_talk_desc": "Silencia el audio que se envía a los invitados remotos para que no te escuchen",
+        "pads_fade_desc": "Funde todos los canales a silencio; al pulsarlo otra vez vuelven a entrar",
+        "pads_ducking_desc": "Mientras está activo, baja los demás canales cada vez que el micrófono capta sonido",
+        "pads_back_channel": "Participantes del Back Channel (el Micrófono 1 siempre está incluido)",
+        "pads_keep_mic": "Excluir el micrófono del fundido",
+        "pads_keep_mic_desc": "Tu voz sigue sonando mientras todo lo demás se funde a silencio",
+        "pads_ducking_depth": "Profundidad del Ducking",
+        "pads_ducking_depth_desc": "Cuánto bajan los demás canales cuando un pad de Ducking está activo y el micrófono capta sonido. Desactivado = sin atenuación.",
+        "pads_midi_command": "Comando MIDI USB",
+        "pads_message_type": "Tipo de Mensaje:",
+        "pads_note": "Nota (Note)",
+        "pads_midi_channel": "Canal MIDI (1-16):",
+        "pads_channel_1": "Canal 1",
+        "pads_control_note": "Control / Nota:",
+        "pads_reverb": "Reverb",
+        "pads_megaphone": "Megaphone",
+        "pads_robot": "Robot",
+        "pads_voice_disguise": "Voice Disguise",
+        "pads_pitch_shift": "Pitch Shift",
+        "pads_censor": "Censor",
+        "pads_fade": "Fade In/Out",
+        "pads_level": "Nivel",
+        "pads_size": "Tamaño",
+        "pads_delay": "Retardo",
+        "pads_decay": "Caída",
+        "pads_intensity": "Intensidad",
+        "pads_semitones": "Semitonos",
+        "pads_cc": "Control (CC)",
+        "rec_audio_filter": "Archivos de Audio (*.%1)",
+        "rec_exit": "Salir",
+        "rec_storage": "Almacenamiento",
+        "rec_enable_transfer": "Activar Transferencia USB",
+        "rec_transfer_disabled_title": "Modo Transferencia Desactivado",
+        "rec_transfer_disabled_desc": "Activa el modo de transferencia para que tu sistema monte la tarjeta MicroSD y puedas explorar tus tomas.",
+        "rec_recording": "Recording",
+        "rec_today": "TODAY",
+        "rec_preset": "Preset",
+        "rec_voice": "Voice",
+        "rec_sample_441": "44.1 kHz",
+        "rec_pcm24": "24 bits pcm",
+        "rec_pcm16": "16 bits pcm",
+        "rec_kbps320": "320 kbps",
+        "rec_lufs_voice": "-19 LUFS (Voice)",
+
+        "dsp_xlr_mic": "Micrófono XLR",
+        "dsp_trrs_headset": "Auriculares TRRS",
+        "dsp_mic": "Micrófono",
+        "dsp_wireless": "Inalámbrico",
+        "source_channel": "Canal",
+        "source_wireless": "Wireless",
+        "source_input": "Input",
+        "source_virtual": "Virtual",
+        "source_unassigned": "Sin asignar",
+        "storage_internal": "Memoria Interna",
+        "msg_language_changed": "Idioma cambiado a Español",
+        "msg_synced": "Sincronizado con {model}",
+        "msg_switched": "Cambiado a {model}",
+        "msg_triggered": "Pulsado: {name}",
+        "msg_name_saved": "Nombre guardado: {name}",
+        "msg_mode_toggle": "Modo: Toggle (Reproducir/Pausar)",
+        "msg_mode_oneshot": "Modo: One Shot (Completo)",
+        "msg_mode_hold": "Modo: Hold (Mantener)",
+        "msg_loop_on": "Bucle: Activado (Loop On)",
+        "msg_loop_off": "Bucle: Desactivado (Loop Off)",
+        "msg_replay_on": "Replay: Activado (Reiniciar al pulsar)",
+        "msg_replay_off": "Replay: Desactivado (Pausar al pulsar)",
+        "msg_file_not_found": "Archivo no encontrado",
+        "msg_streamer_formats": "La Streamer X solo admite archivos de audio .wav o .mp3",
+        "msg_uploading": "Subiendo a la {model}: {name}...",
+        "msg_upload_error": "Error al subir: {error}",
+        "msg_audio_loaded": "¡Audio cargado con éxito en Pad {number}!",
+        "msg_audio_assigned": "Audio asignado al Pad {number}: {name}",
+        "msg_clear_error": "Error al limpiar: {error}",
+        "msg_pad_cleared_on": "Pad limpiado en la {model}",
+        "msg_pad_cleared": "Pad limpiado",
+        "msg_pad_empty": "El pad seleccionado está vacío",
+        "msg_pad_copied": "Pad copiado: {name}",
+        "msg_no_pad": "No hay ningún pad en el portapapeles",
+        "msg_pad_copied_to": "Pad copiado a la posición {number}: {name}",
+        "msg_pad_read_error": "No se pudo leer el audio del pad de origen",
+        "msg_pad_no_file": "El pad seleccionado no tiene ningún archivo asignado para exportar.",
+        "msg_exporting_audio": "Exportando audio '{name}'...",
+        "msg_exporting_from_pad": "Exportando audio de '{name}'...",
+        "msg_export_error": "Error al exportar: {error}",
+        "msg_audio_saved": "¡Audio guardado exitosamente como {filename}!",
+        "msg_caster_disconnected": "No hay conexión con la Rodecaster.",
+        "msg_profile_saved": "Perfil guardado: {name}",
+        "msg_profile_exported": "Perfil guardado exitosamente: {filename}",
+        "msg_profile_export_error": "Error al exportar perfil: {error}",
+        "msg_pads_skipped": "{count} pad(s) se dejaron como en la consola: su audio/efecto no coincide con el perfil",
+        "msg_profile_loaded": "Perfil '{name}' cargado con éxito",
+        "msg_profile_load_error": "Error al cargar perfil: {error}",
+        "msg_recording_deleted": "Grabación '{name}' eliminada",
+        "msg_recording_renamed": "Grabación renombrada a '{name}'",
+        "msg_exporting_recording": "Exportando grabación con ajustes...",
+        "msg_recording_exported": "¡Grabación exportada con éxito como {filename}!",
+        "msg_ffmpeg_error": "Error al procesar con ffmpeg: {error}",
+        "msg_recording_missing": "No se encontró el archivo de la grabación",
+        "msg_transfer_start": "Activando modo transferencia...",
+        "msg_transfer_enabling": "Activando transferencia USB en la consola...",
+        "msg_mounted_at": "MicroSD montada en {path}",
+        "msg_mount_failed": "No se pudo montar la MicroSD",
+        "msg_mounted": "¡MicroSD montada en tu sistema!",
+        "msg_sd_not_found": "La MicroSD no apareció. Pulsa ⏏ para salir del modo transferencia",
+        "msg_unmounting": "Desmontando...",
+        "msg_unmounting_sd": "Desmontando MicroSD...",
+        "msg_sd_busy": "Cierra las ventanas o programas que usan la MicroSD y pulsa ⏏ de nuevo",
+        "msg_unmounted": "MicroSD desmontada de forma segura",
+        "msg_folder_missing": "Carpeta no encontrada o MicroSD desmontada",
+        "sound_applause": "Applause",
+        "sound_airhorn": "Airhorn",
+        "sound_crickets": "Crickets",
+        "sound_rim_shot": "Rim Shot",
+        "sound_trombone": "Trombone",
+        "sound_music_bed": "Music Bed",
+        "sound_chimes": "Chimes",
+        "sound_record_scratch": "Record Scratch",
+        "msg_sound_missing": "Sonido {filename} no encontrado",
+        "msg_mute": "Mute",
+        "msg_unmute": "Unmute",
+        "msg_listen_on": "Listen Activado",
+        "msg_listen_off": "Listen Desactivado",
+        "msg_custom_monitoring": "Monitoreo Personalizado",
+        "msg_submix_reset": "Submezcla de auriculares sincronizada con la mezcla principal",
+        "msg_recording_started": "Grabación iniciada",
+        "msg_recording_stopped": "Grabación detenida",
+        "msg_marker_dropped": "Marca colocada en la grabación",
+        "msg_hp_muted": "Auriculares: Silenciados",
+        "msg_hp_active": "Auriculares: Activos",
+        "msg_fw_checking_podmic": "Comprobando versión de firmware del RØDE PodMic USB...",
+        "msg_fw_checking": "Buscando actualizaciones en la consola y servidores de RØDE...",
+        "msg_fw_installed": "Firmware v{version} instalado. Reinicia la consola para completar.",
+        "msg_fw_installing": "Instalando actualización de firmware ({progress}%)...",
+        "msg_fw_ready": "Firmware v{version} descargado y listo para instalar.",
+        "msg_fw_downloading": "Descargando firmware v{version} en la consola ({progress}%)...",
+        "msg_fw_available_offline": "Firmware v{version} disponible, pero la RØDECaster no tiene conexión a internet.",
+        "msg_fw_available": "Nueva versión de firmware v{version} disponible para descargar.",
+        "msg_fw_offline": "La consola no tiene internet. Conéctala por Wi-Fi/Ethernet o busca desde esta PC.",
+        "msg_fw_current_offline": "Tu firmware (v{version}) coincide con la última versión oficial (consola sin internet).",
+        "msg_fw_current_podmic": "Tu RØDE PodMic USB está actualizado (v{version}).",
+        "msg_fw_current": "Tu RØDECaster está actualizada (v{version}).",
+        "msg_fw_new": "Nueva versión disponible: v{version}",
+        "msg_fw_up_to_date": "Firmware actualizado (v{version})",
+        "msg_fw_beta": "Canal de firmware Beta activado",
+        "msg_fw_stable": "Canal de firmware Estable seleccionado",
+        "msg_fw_download_start": "Iniciando descarga de firmware en la consola...",
+        "msg_fw_cancelled": "Descarga de firmware cancelada",
+        "msg_fw_install_start": "Instalando firmware en la consola...",
+        "msg_fw_reboot": "Reiniciando RØDECaster para completar la actualización...",
+        "msg_effect_configured": "Efecto '{name}' configurado",
+        "msg_mixer_pad_configured": "Pad de mezclador '{name}' configurado",
+        "msg_pad_type": "Tipo: {pad_type}",
+        "msg_syncing": "Sincronizando...",
+        "msg_unify_off": "Perfil UNIFY (PipeWire) desactivado",
+        "msg_unify_on": "Perfil UNIFY (Multipista PipeWire) activado",
+        "msg_switch_multitrack": "Cambiando la Streamer X a modo multipista USB...",
+        "msg_switch_stereo": "Volviendo la Streamer X a modo estéreo USB...",
+        "msg_multitrack_active": "Modo multipista activo: 9 canales por USB",
+        "msg_stereo_active": "Modo estéreo USB activo",
+        "msg_voice_applied": "Perfil de voz '{name}' aplicado",
+        "default_show_name": "TuPodcast",
     },
     "en": {
         "settings": "Settings",
@@ -446,7 +668,6 @@ TRANSLATIONS = {
         "none": "None",
         "latest": "Latest",
         "oldest": "Oldest",
-        "multitrack": "Multitrack",
         "stereo": "Stereo",
         "custom_preset": "Custom",
         "format": "Format",
@@ -587,7 +808,730 @@ TRANSLATIONS = {
         "fw_badge_complete": "● REBOOT REQUIRED",
         "fw_warning_do_not_unplug": "Do not power off or unplug your RØDECaster while the update is installing.",
         "fw_no_internet_hint": "Connect your RØDECaster to Wi-Fi or Ethernet to download and install directly on the console.",
-    }
+
+        "german": "Deutsch",
+        "sd_unmounted_short": "MicroSD (not mounted)",
+        "hub_podmic_desc": "USB dynamic microphone with built-in APHEX® processing",
+        "hub_console_desc": "Select an option to manage your console",
+        "hub_podmic_setup": "Digital preamp gain and USB mute control",
+        "hub_podmic_processing": "VoxLab™, High-Pass Filter, Noise Gate, Compressor and APHEX®",
+        "hub_podmic_config": "Headphone output, firmware version and system",
+        "sidebar_devices": "RØDE Devices",
+        "sidebar_available": "Available",
+        "sidebar_active": "ACTIVE",
+        "sidebar_switch": "SWITCH",
+        "sidebar_no_sd": "Not inserted",
+
+        "audio_physical": "PHYS",
+        "audio_usb_channel": "USB Microphone Channel",
+        "audio_listen": "LISTEN",
+        "audio_mute": "MUTE",
+        "audio_assign_hint": "Click a source to assign it to %1",
+        "audio_podmic_hint": "On the RØDE PodMic USB this control adjusts the built-in digital preamp gain and hardware mute directly over USB. Use Audio Processing to configure VoxLab™, APHEX®, High-Pass Filter, Noise Gate and Compressor.",
+        "audio_streamer_hint": "On the Streamer X each fader is fixed to its own input (Mic, Headset, USB 1, USB 2 / Chat, SMART Pads and HDMI). The hardware does not allow reassigning sources and it has no Bluetooth.",
+        "audio_mic_inst": "Input %1 (Mic / Inst)",
+        "audio_mic_only": "Input %1 (Mic %1)",
+        "audio_neutrik": "Neutrik Combo XLR",
+        "audio_main_usb": "USB 1 Audio (Main)",
+        "audio_dual_receiver": "Dual 2.4 GHz receiver",
+        "audio_multichannel": "Multichannel 24-bit / 48kHz",
+        "audio_mix_minus": "Automatic mix-minus",
+        "audio_secondary": "Secondary / Smartphone",
+        "audio_bluetooth": "A2DP and voice calls",
+        "audio_sound_player": "Internal sound player",
+        "audio_headset": "Headset microphone",
+        "audio_unassign": "Clear channel assignment",
+        "config_podmic_headphones": "Headphone Output (3.5mm Zero-Latency)",
+        "config_podmic_headphones_desc": "The RØDE PodMic USB includes a 3.5mm zero-latency monitoring output with dedicated rotary volume control directly on the microphone.",
+        "config_high_sensitivity": "High Sensitivity",
+        "config_low_sensitivity": "Low Sensitivity",
+        "config_after_fader": "After-Fader",
+        "config_pre_fader": "Pre-Fader",
+        "config_stereo_only": "Stereo Only",
+        "config_post_fader": "Post-Fader",
+        "config_pre_bypass": "Pre-Fader (Bypass)",
+        "config_meter_default": "Default",
+        "config_not_available": "N/A",
+        "audio_off": "Off",
+        "config_haptic_low": "Low",
+        "config_haptic_medium": "Medium",
+        "config_haptic_high": "High",
+        "config_meter_active": "✓ Active",
+        "audio_preamp_short": "Preamp",
+
+        "pads_copy": "Copy Pad",
+        "pads_paste": "Paste Pad",
+        "pads_clear": "Clear Pad",
+        "pads_streamer_files": "Streamer X Audio files (*.wav *.mp3)",
+        "pads_audio_file": "Audio file:",
+        "pads_mode": "Mode:",
+        "pads_latching": "Latching",
+        "pads_momentary": "Momentary",
+        "pads_microphone": "Microphone:",
+        "pads_fx_desc": "Turn on one or several effects: they all apply together while the pad is active.",
+        "pads_censor_desc": "While pressed, a sound plays and all channels are muted",
+        "pads_trash_talk_desc": "Mutes the audio sent to remote guests, so they can't hear you",
+        "pads_fade_desc": "Fades all channels out; pressing again fades them back in",
+        "pads_ducking_desc": "While active, other channels drop whenever the microphone picks up sound",
+        "pads_back_channel": "Back Channel participants (Microphone 1 is always included)",
+        "pads_keep_mic": "Exclude microphone from the fade",
+        "pads_keep_mic_desc": "Your voice stays live while everything else fades out",
+        "pads_ducking_depth": "Ducking depth",
+        "pads_ducking_depth_desc": "How much the other channels drop when a Ducking pad is active and the microphone picks up sound. Off = no attenuation.",
+        "pads_midi_command": "USB MIDI Command",
+        "pads_message_type": "Message Type:",
+        "pads_note": "Note",
+        "pads_midi_channel": "MIDI Channel (1-16):",
+        "pads_channel_1": "Channel 1",
+        "pads_control_note": "Control / Note:",
+        "pads_reverb": "Reverb",
+        "pads_megaphone": "Megaphone",
+        "pads_robot": "Robot",
+        "pads_voice_disguise": "Voice Disguise",
+        "pads_pitch_shift": "Pitch Shift",
+        "pads_censor": "Censor",
+        "pads_fade": "Fade In/Out",
+        "pads_level": "Level",
+        "pads_size": "Size",
+        "pads_delay": "Delay",
+        "pads_decay": "Decay",
+        "pads_intensity": "Intensity",
+        "pads_semitones": "Semitones",
+        "pads_cc": "Control (CC)",
+        "rec_audio_filter": "Audio Files (*.%1)",
+        "rec_exit": "Exit Transfer",
+        "rec_storage": "Storage",
+        "rec_enable_transfer": "Enable USB Transfer",
+        "rec_transfer_disabled_title": "Transfer Mode Disabled",
+        "rec_transfer_disabled_desc": "Enable transfer mode so your system mounts the MicroSD card to explore your takes.",
+        "rec_recording": "Recording",
+        "rec_today": "TODAY",
+        "rec_preset": "Preset",
+        "rec_voice": "Voice",
+        "rec_sample_441": "44.1 kHz",
+        "rec_pcm24": "24 bits pcm",
+        "rec_pcm16": "16 bits pcm",
+        "rec_kbps320": "320 kbps",
+        "rec_lufs_voice": "-19 LUFS (Voice)",
+
+        "dsp_xlr_mic": "XLR Microphone",
+        "dsp_trrs_headset": "TRRS Headset",
+        "dsp_mic": "Microphone",
+        "dsp_wireless": "Wireless",
+        "source_channel": "Channel",
+        "source_wireless": "Wireless",
+        "source_input": "Input",
+        "source_virtual": "Virtual",
+        "source_unassigned": "Unassigned",
+        "storage_internal": "Internal Storage",
+        "msg_language_changed": "Language changed to English",
+        "msg_synced": "Synced with {model}",
+        "msg_switched": "Switched to {model}",
+        "msg_triggered": "Triggered: {name}",
+        "msg_name_saved": "Name saved: {name}",
+        "msg_mode_toggle": "Mode: Toggle (Play/Pause)",
+        "msg_mode_oneshot": "Mode: One Shot (Complete)",
+        "msg_mode_hold": "Mode: Hold (Momentary)",
+        "msg_loop_on": "Loop: On",
+        "msg_loop_off": "Loop: Off",
+        "msg_replay_on": "Replay: Enabled (Restart on press)",
+        "msg_replay_off": "Replay: Disabled (Pause on press)",
+        "msg_file_not_found": "File not found",
+        "msg_streamer_formats": "Streamer X only supports .wav or .mp3 audio files",
+        "msg_uploading": "Uploading to {model}: {name}...",
+        "msg_upload_error": "Upload error: {error}",
+        "msg_audio_loaded": "Audio loaded to Pad {number}!",
+        "msg_audio_assigned": "Audio assigned to Pad {number}: {name}",
+        "msg_clear_error": "Clear error: {error}",
+        "msg_pad_cleared_on": "Pad cleared on {model}",
+        "msg_pad_cleared": "Pad cleared",
+        "msg_pad_empty": "Selected pad is empty",
+        "msg_pad_copied": "Pad copied: {name}",
+        "msg_no_pad": "No pad in clipboard",
+        "msg_pad_copied_to": "Pad copied to slot {number}: {name}",
+        "msg_pad_read_error": "Could not read audio from source pad",
+        "msg_pad_no_file": "Selected pad has no file to export",
+        "msg_exporting_audio": "Exporting audio '{name}'...",
+        "msg_exporting_from_pad": "Exporting audio from '{name}'...",
+        "msg_export_error": "Export error: {error}",
+        "msg_audio_saved": "Audio saved successfully as {filename}!",
+        "msg_caster_disconnected": "No connection to RØDECaster",
+        "msg_profile_saved": "Profile saved: {name}",
+        "msg_profile_exported": "Profile saved successfully: {filename}",
+        "msg_profile_export_error": "Error exporting profile: {error}",
+        "msg_pads_skipped": "{count} pad(s) kept as on the console: their audio/effect differs from the profile",
+        "msg_profile_loaded": "Profile '{name}' loaded successfully",
+        "msg_profile_load_error": "Error loading profile: {error}",
+        "msg_recording_deleted": "Recording '{name}' deleted",
+        "msg_recording_renamed": "Recording renamed to '{name}'",
+        "msg_exporting_recording": "Exporting recording...",
+        "msg_recording_exported": "Recording exported successfully as {filename}!",
+        "msg_ffmpeg_error": "FFmpeg error: {error}",
+        "msg_recording_missing": "Recording file not found",
+        "msg_transfer_start": "Enabling transfer mode...",
+        "msg_transfer_enabling": "Enabling USB transfer on the console...",
+        "msg_mounted_at": "MicroSD mounted at {path}",
+        "msg_mount_failed": "Could not mount the MicroSD",
+        "msg_mounted": "MicroSD mounted on your system!",
+        "msg_sd_not_found": "The MicroSD did not show up. Press ⏏ to leave transfer mode",
+        "msg_unmounting": "Unmounting...",
+        "msg_unmounting_sd": "Unmounting MicroSD...",
+        "msg_sd_busy": "Close any window or app using the MicroSD and press ⏏ again",
+        "msg_unmounted": "MicroSD safely unmounted",
+        "msg_folder_missing": "Folder not found or MicroSD unmounted",
+        "sound_applause": "Applause",
+        "sound_airhorn": "Airhorn",
+        "sound_crickets": "Crickets",
+        "sound_rim_shot": "Rim Shot",
+        "sound_trombone": "Trombone",
+        "sound_music_bed": "Music Bed",
+        "sound_chimes": "Chimes",
+        "sound_record_scratch": "Record Scratch",
+        "msg_sound_missing": "Sound {filename} not found",
+        "msg_mute": "Mute",
+        "msg_unmute": "Unmute",
+        "msg_listen_on": "Listen On",
+        "msg_listen_off": "Listen Off",
+        "msg_custom_monitoring": "Custom Monitoring",
+        "msg_submix_reset": "Headphones submix reset to main mix",
+        "msg_recording_started": "Recording started",
+        "msg_recording_stopped": "Recording stopped",
+        "msg_marker_dropped": "Marker dropped in recording",
+        "msg_hp_muted": "Headphones: Muted",
+        "msg_hp_active": "Headphones: Active",
+        "msg_fw_checking_podmic": "Checking firmware version for RØDE PodMic USB...",
+        "msg_fw_checking": "Checking for firmware updates on console and RØDE servers...",
+        "msg_fw_installed": "Firmware v{version} installed. Reboot the console to finish.",
+        "msg_fw_installing": "Installing firmware update ({progress}%)...",
+        "msg_fw_ready": "Firmware v{version} downloaded and ready to install.",
+        "msg_fw_downloading": "Downloading firmware v{version} on console ({progress}%)...",
+        "msg_fw_available_offline": "Firmware v{version} is available, but the RØDECaster has no internet connection.",
+        "msg_fw_available": "New firmware version v{version} is available to download.",
+        "msg_fw_offline": "Console is offline. Connect to Wi-Fi/Ethernet or check again from this PC.",
+        "msg_fw_current_offline": "Your firmware (v{version}) matches the latest official release (console offline).",
+        "msg_fw_current_podmic": "Your RØDE PodMic USB is up to date (v{version}).",
+        "msg_fw_current": "Your RØDECaster is up to date (v{version}).",
+        "msg_fw_new": "New firmware available: v{version}",
+        "msg_fw_up_to_date": "Firmware is up to date (v{version})",
+        "msg_fw_beta": "Beta firmware channel enabled",
+        "msg_fw_stable": "Stable firmware channel selected",
+        "msg_fw_download_start": "Starting firmware download on console...",
+        "msg_fw_cancelled": "Firmware download cancelled",
+        "msg_fw_install_start": "Installing firmware on console...",
+        "msg_fw_reboot": "Rebooting RØDECaster to finish update...",
+        "msg_effect_configured": "Effect '{name}' configured",
+        "msg_mixer_pad_configured": "Mixer pad '{name}' configured",
+        "msg_pad_type": "Type: {pad_type}",
+        "msg_syncing": "Syncing...",
+        "msg_unify_off": "UNIFY profile (PipeWire) disabled",
+        "msg_unify_on": "UNIFY profile (Multitrack PipeWire) enabled",
+        "msg_switch_multitrack": "Switching Streamer X to USB multitrack mode...",
+        "msg_switch_stereo": "Switching Streamer X to USB stereo mode...",
+        "msg_multitrack_active": "Multitrack mode active: 9 USB channels",
+        "msg_stereo_active": "Standard stereo USB mode active",
+        "msg_voice_applied": "Voice profile '{name}' applied",
+        "default_show_name": "TuPodcast",
+    },
+    "de": {
+        "settings": "Einstellungen",
+        "app_language": "Sprache",
+        "language_desc": "Wähle die Sprache der Benutzeroberfläche.",
+        "spanish": "Español",
+        "english": "English",
+        "close": "Schließen",
+        "save": "Speichern",
+        "cancel": "Abbrechen",
+        "home": "Startseite",
+        "connected": "Verbunden",
+        "disconnected": "Getrennt",
+        "firmware": "Firmware",
+        "microsd": "microSD",
+        "device_settings": "Einstellungen",
+        "device_disconnected_title": "Kein RØDE Gerät verbunden",
+        "device_disconnected_desc": "Schließe dein Gerät von RØDE per USB an diesen Computer an.",
+        "permission_notice_title": "Zugriff auf das Gerät erforderlich",
+        "permission_notice_desc": "Führe unter Linux install.sh aus, um ohne Administratorrechte auf das Gerät zuzugreifen.",
+        "edit_profile": "Show Profil bearbeiten",
+        "show_name": "Name der Show",
+        "show_placeholder": "Name der Show …",
+        "avatar_color": "Symbol und Farbe",
+        "choose_file": "Datei wählen",
+        "drag_drop": "Datei hier ablegen",
+        "export_audio": "Audio exportieren",
+        "mode_toggle": "Umschalten",
+        "mode_oneshot": "Einmal",
+        "mode_hold": "Halten",
+        "loop_on": "Schleife an",
+        "loop_off": "Schleife aus",
+        "replay": "Erneut abspielen",
+        "gain": "Gain",
+        "transfer_mode_btn": "Übertragungsmodus aktivieren, um Audio auf den Duo zu kopieren",
+        "transfer_mode_title": "Dein RØDECaster ist im Übertragungsmodus",
+        "transfer_mode_desc": "Linux erkennt den internen Speicher oder die SD Karte jetzt als USB Laufwerk.",
+        "transfer_mode_exit": "Übertragungsmodus beenden",
+        "trigger_selected": "▶ Gewähltes Pad auslösen",
+        "bank": "Bank",
+        "of": "von",
+        "pad": "Pad",
+        "no_audio_export": "Dem gewählten Pad ist keine Audiodatei zugewiesen.",
+        "sound_dialog_title": "Audiodatei für das Pad wählen",
+        "export_dialog_title": "Exportierte Audiodatei speichern",
+        "audio_files_filter": "Audiodateien (*.wav *.mp3 *.ogg *.flac *.aac)",
+        "all_files_filter": "Alle Dateien (*)",
+        "tab_sound": "Sound",
+        "tab_fx": "Effekte",
+        "tab_mixer": "Mixer",
+        "tab_midi": "MIDI",
+        "tab_callme": "CallMe",
+        "tab_video": "Video",
+        "customize_smart_pads": "SMART Pads anpassen",
+        "scan_device": "Nach Geräten suchen",
+        "pad_placeholder": "Name des Pads …",
+        "usb_permission_required": "⚠️ USB Zugriff erforderlich",
+        "usb_permission_hint": "Führe im Programmordner\n./install.sh aus, um den Zugriff zu erlauben.",
+        "hub_audio_setup": "Audioeinstellungen",
+        "hub_audio_setup_desc": "Live Fader, Kanalrouting und Pegelanzeigen",
+        "hub_device_config": "Geräteeinstellungen",
+        "hub_device_config_desc": "Ausgänge, Display, Helligkeit, Pegelanzeigen und System",
+        "hub_smart_pads": "SMART Pads anpassen",
+        "hub_smart_pads_desc": "Sounds, Stimmeffekte, Zensurton und MIDI Befehle",
+        "hub_recordings": "Aufnahmen übertragen",
+        "hub_recordings_desc": "Podcast Aufnahmen auf der microSD Karte verwalten",
+        "tab_output": "Ausgabe",
+        "tab_display": "Display",
+        "tab_system": "System",
+        "headphones": "Kopfhörer",
+        "monitor": "Monitore",
+        "routing": "Routing",
+        "listen": "Vorhören (Solo)",
+        "multitrack": "Mehrspur",
+        "processing": "Bearbeitung",
+        "brightness": "Helligkeit",
+        "metering": "Pegelanzeigen",
+        "haptics": "Vibration",
+        "rec_button": "REC Taste",
+        "display_brightness": "Display",
+        "buttons_brightness": "Tasten",
+        "auto_brightness": "Automatische Helligkeit",
+        "scheduled_brightness": "Helligkeit nach Zeitplan",
+        "scheduled_brightness_desc": "Tastenhelligkeit je nach Tageszeit automatisch anpassen",
+        "schedule_start": "Nacht ab",
+        "schedule_end": "Tag ab",
+        "schedule_day_brightness": "Helligkeit am Tag",
+        "schedule_night_brightness": "Helligkeit bei Nacht",
+        "schedule_night_active": "Nachtmodus aktiv",
+        "schedule_day_active": "Tagmodus aktiv",
+        "schedule_next_change": "Nächster Wechsel um",
+        "dim_after": "Abdunkeln nach",
+        "auto_mute_output": "Monitore beim Hochziehen des Faders stummschalten",
+        "auto_mute_bt": "Bluetooth bei aktivem Mikrofon stummschalten",
+        "fixed_output_level": "Fester Ausgangspegel (Line)",
+        "pre_fader_listen": "Vor dem Fader (PFL)",
+        "after_fader_listen": "Nach dem Fader (AFL)",
+        "midi_control": "MIDI Steuerung",
+        "midi_control_desc": "MIDI Daten über USB senden und empfangen",
+        "information": "Informationen",
+        "serial_number": "Seriennummer",
+        "reset_device": "Gerät zurücksetzen",
+        "factory_sounds": "Werkssounds",
+        "load_factory_sound": "Originalsound von RØDE laden",
+        "rec_start": "Aufnehmen",
+        "rec_pause": "Pause",
+        "rec_stop": "Stopp",
+        "drop_marker": "Marke setzen",
+        "faders_title": "Live Mixer",
+        "input_sources_pool": "Verfügbare Eingangsquellen",
+        "latching": "Einrasten",
+        "momentary": "Gedrückt halten",
+        "target_channels": "Zielkanäle",
+        "censor_bleep": "Zensurton",
+        "trash_talk": "Trash Talk",
+        "ducking": "Ducking",
+        "show_profiles": "Show Profile verwalten",
+        "show_profiles_desc": "Speichere oder lade komplette Show Profile mit allen Einstellungen für Pads, Fader und Gerät.",
+        "export_profile": "Profil exportieren …",
+        "load_profile": "Profil laden …",
+        "save_to_microsd": "Auf microSD speichern",
+        "load_from_microsd": "Von microSD laden",
+        "export_profile_title": "Show Profil exportieren",
+        "load_profile_title": "Show Profil laden",
+        "profile_filter": "CasterManager Profile (*.castershow *.json)",
+        "microsd_detected": "microSD Karte erkannt",
+        "microsd_not_mounted": "microSD Karte nicht eingebunden. Aktiviere unter „Aufnahmen“ den Übertragungsmodus.",
+        "profile_exported": "Profil gespeichert",
+        "profile_loaded": "Profil geladen",
+        "profile_invalid": "Die gewählte Datei ist kein gültiges Show Profil.",
+        "removable_storage": "Wechseldatenträger",
+        "recordings_in_card": "Aufnahmen auf der Karte",
+        "new_takes": "Neu",
+        "all": "Alle",
+        "none": "Keine",
+        "latest": "Neueste",
+        "oldest": "Älteste",
+        "stereo": "Stereo",
+        "custom_preset": "Benutzerdefiniert",
+        "format": "Format",
+        "sample_rate": "Abtastrate",
+        "bit_rate": "Bitrate",
+        "loudness": "Lautheit",
+        "delete_take": "Löschen",
+        "export_take": "Exportieren",
+        "color": "Farbe",
+        "no_microsd_title": "Keine microSD Karte eingelegt",
+        "no_microsd_desc": "Lege eine microSD Karte in deinen RØDECaster ein, um Audio aufzunehmen und die Aufnahmen auf den PC zu übertragen.",
+        "no_recordings_title": "Keine Aufnahmen auf der Karte",
+        "no_recordings_desc": "Hier erscheinen alle Aufnahmen, die du mit der Taste REC am RØDECaster startest.",
+        "submixes": "Submixe",
+        "main_mix": "Hauptmix (Stream)",
+        "headphones_submix": "Kopfhörer (Submix)",
+        "submix_banner_main": "🔴 Änderungen am Hauptmix wirken sich auf den Livestream und die Hauptaufnahme aus.",
+        "submix_banner_hp": "🎧 Änderungen am Kopfhörermix hörst nur du. Der Livestream bleibt unverändert.",
+        "linked_to_main": "Mit Stream gekoppelt",
+        "independent_mix": "Eigener Abhörmix",
+        "reset_submix": "Hauptmix übernehmen",
+        "dual_mix_title": "Dual Mix / Submix",
+        "hub_audio_processing": "Klangbearbeitung",
+        "hub_audio_processing_desc": "APHEX®, Noise Gate, Kompressor, Hochpassfilter, De Esser und EQ",
+        "audio_processing": "Klangbearbeitung",
+        "audio_processing_title": "Live Klangbearbeitung",
+        "voxlab_mode": "VoxLab™",
+        "advanced_mode": "Erweitert",
+        "voxlab_subtitle": "Mit drei Reglern und Stimmprofilen zum passenden Klang",
+        "depth": "Tiefe",
+        "depth_desc": "APHEX Big Bottom sorgt für volle, warme Bässe.",
+        "sparkle": "Brillanz",
+        "sparkle_desc": "APHEX Aural Exciter sorgt für klare Höhen.",
+        "punch": "Druck",
+        "punch_desc": "Der Kompressor gibt der Stimme mehr Druck.",
+        "voice_presets": "Stimmprofile",
+        "hw_presets_synced": "Mit den Presets auf deinem RØDECaster synchronisiert",
+        "hw_preset_neutral_desc": "Dezente Bearbeitung für jede Stimme",
+        "hw_preset_podcast_desc": "Warm und ausgewogen, ideal für Gespräche",
+        "hw_preset_broadcast_desc": "Radioklang mit mehr Fülle, Brillanz und Kompression",
+        "hw_preset_custom_desc": "Auf deinem RØDECaster gespeichertes Preset",
+        "preset_broadcast": "Broadcast",
+        "preset_broadcast_desc": "Radioklang mit kräftigem Nahbesprechungseffekt",
+        "preset_podcast": "Podcast Studio",
+        "preset_podcast_desc": "Warmer, ausgewogener und natürlicher Sprachklang",
+        "preset_gaming": "Streaming / Gaming",
+        "preset_gaming_desc": "Klare Stimme mit starker Dämpfung von Tastaturgeräuschen",
+        "preset_neutral": "Neutral / Linear",
+        "preset_neutral_desc": "Unverfälschter Klang ohne Dynamikbearbeitung",
+        "signal_chain": "Signalkette",
+        "voxlab_macros": "VoxLab™ Hauptregler",
+        "advanced_subtitle": "Stelle jeden Prozessor in der Signalkette einzeln ein.",
+        "processing_subtitle": "APHEX®, Dynamik, Filter und VoxLab™ pro Kanal",
+        "macro_studio": "Studio",
+        "macro_max": "Max.",
+        "aphex_title": "APHEX® Klangbearbeitung",
+        "aphex_desc": "Psychoakustische Effekte sorgen für mehr Klarheit und Präsenz.",
+        "aural_exciter": "Aural Exciter™",
+        "big_bottom": "Big Bottom™",
+        "noise_gate": "Noise Gate",
+        "noise_gate_desc": "Unterdrückt Hintergrundgeräusche in Sprechpausen.",
+        "compressor": "Kompressor",
+        "compressor_desc": "Gleicht Lautstärkeunterschiede aus und gibt der Stimme mehr Druck.",
+        "hpf": "Hochpassfilter (HPF)",
+        "hpf_desc": "Filtert tiefe Störgeräusche durch Tischvibrationen und Berührungen heraus.",
+        "deesser": "De Esser",
+        "deesser_desc": "Mildert scharfe Zischlaute und pfeifende Höhen.",
+        "equalizer": "Equalizer (EQ)",
+        "equalizer_desc": "Formt den Stimmklang über Bässe, Mitten und Höhen.",
+        "preamp": "Vorverstärker / Eingang",
+        "preamp_desc": "Besonders rauscharmer Revolution Preamp™",
+        "preamp_gain": "Eingangsverstärkung",
+        "phantom_power": "Phantomspeisung (+48 V)",
+        "phase_invert": "Phase umkehren (Ø)",
+        "threshold": "Schwelle",
+        "range": "Bereich",
+        "attack": "Attack",
+        "release": "Release",
+        "hold": "Haltezeit",
+        "ratio": "Verhältnis",
+        "makeup_gain": "Makeup Gain",
+        "frequency": "Frequenz",
+        "slope": "Flankensteilheit",
+        "tune": "Abstimmung",
+        "mix": "Mix",
+        "drive": "Drive",
+        "low": "Bässe",
+        "mid": "Mitten",
+        "high": "Höhen",
+        "tab_audio_unify": "Audio & UNIFY",
+        "unify_title": "RØDE UNIFY (PipeWire unter Linux)",
+        "unify_desc": "Erstellt in PipeWire virtuelle Geräte für Game, Chat, Music, System und Stream Mix und leitet das Audio automatisch an Kopfhörer und OBS Studio weiter.",
+        "unify_active_mt": "● MEHRSPUR AKTIV",
+        "unify_active_stereo": "○ STANDARD STEREO",
+        "unify_btn_deactivate": "UNIFY deaktivieren",
+        "unify_btn_activate": "UNIFY unter Linux aktivieren",
+        "unify_mt_active_desc": "Mehrspurmodus über USB aktiv. Mikrofon, Headset, Funk, SMART Pads und die Kanäle 6 bis 9 stehen in deiner DAW als separate Spuren bereit.",
+        "unify_mt_inactive_desc": "Im Mehrspurmodus über USB (9 Kanäle) kannst du jeden Eingang des Streamer X auf einer eigenen Spur in deiner DAW aufnehmen.",
+        "unify_game_desc": "Spiele / Steam",
+        "unify_chat_desc": "Discord / Teams",
+        "unify_music_desc": "Spotify / Medien",
+        "unify_system_desc": "Systemtöne / Desktop",
+        "unify_stream_mix_desc": "OBS Hauptmix",
+        "unify_tip_badge": "OBS und DAWs",
+        "unify_tip_text": "Die fünf virtuellen Kanäle stehen sofort in PipeWire bereit. Damit kannst du getrennte Spuren (1 bis 6) ohne Übersprechen aufnehmen.",
+        "hp_front_output": "Kopfhörerausgang (vorne, 3,5 mm TRRS)",
+        "headphone": "Kopfhörer",
+        "headphone_1": "Kopfhörer 1",
+        "headphone_2": "Kopfhörer 2",
+        "auto_mute_output_desc": "Verhindert Rückkopplungen beim Sprechen ins Mikrofon.",
+        "auto_mute_bt_desc": "Senkt die Lautstärke über Bluetooth, während du sprichst.",
+        "listen_desc": "Signal mit den Vorhörtasten vor (PFL) oder nach dem Fader (AFL) abhören",
+        "metering_standard_desc": "Die Anzeigen haben eine gleichmäßige Skala und markieren den Pegel bei unveränderter Verstärkung.",
+        "metering_broadcast_desc": "Jeder Kanal zeigt den Pegel in dBFS und die Pegelabsenkung durch den Kompressor an.",
+        "multitrack_desc": "Jeden Kanal einzeln auf der microSD Karte aufnehmen",
+        "auto_brightness_desc": "Helligkeit automatisch an das Umgebungslicht anpassen",
+        "haptics_desc": "Beim Antippen von Pads und Bedienelementen vibrieren",
+        "device_label": "Gerät",
+        "fw_update_title": "Firmware Update",
+        "fw_installed_version": "Installierte Version",
+        "fw_latest_version": "Aktuelle offizielle Version",
+        "fw_channel_stable": "Stable",
+        "fw_channel_beta": "Beta",
+        "fw_beta_title": "Beta Firmware",
+        "fw_beta_desc": "Vorabversionen der Firmware von RØDE beziehen",
+        "fw_btn_check": "Nach Updates suchen",
+        "fw_btn_checking": "Suche läuft …",
+        "fw_btn_download": "Firmware herunterladen",
+        "fw_btn_cancel": "Download abbrechen",
+        "fw_btn_install": "Firmware installieren",
+        "fw_btn_reboot": "Gerät neu starten",
+        "fw_badge_uptodate": "✓ AKTUELL",
+        "fw_badge_available": "● UPDATE VERFÜGBAR",
+        "fw_badge_checking": "● SUCHE LÄUFT …",
+        "fw_badge_downloading": "● DOWNLOAD LÄUFT …",
+        "fw_badge_downloaded": "● BEREIT ZUR INSTALLATION",
+        "fw_badge_installing": "● INSTALLATION LÄUFT …",
+        "fw_badge_complete": "● NEUSTART ERFORDERLICH",
+        "fw_warning_do_not_unplug": "Schalte deinen RØDECaster während der Installation nicht aus und ziehe keine Kabel ab.",
+        "fw_no_internet_hint": "Verbinde deinen RØDECaster per WLAN oder Ethernet mit dem Netzwerk, um die Firmware direkt auf dem Gerät herunterzuladen und zu installieren.",
+
+        "german": "Deutsch",
+        "sd_unmounted_short": "microSD Karte nicht eingebunden",
+        "hub_podmic_desc": "Dynamisches USB Mikrofon mit integrierter Klangbearbeitung von APHEX®",
+        "hub_console_desc": "Wähle aus, was du an deinem Mischpult einstellen möchtest.",
+        "hub_podmic_setup": "Gain des Vorverstärkers und Stummschaltung über USB",
+        "hub_podmic_processing": "VoxLab™, Hochpassfilter, Noise Gate, Kompressor und APHEX®",
+        "hub_podmic_config": "Kopfhörerausgang, Firmware Version und System",
+        "sidebar_devices": "RØDE Geräte",
+        "sidebar_available": "Verfügbar",
+        "sidebar_active": "AKTIV",
+        "sidebar_switch": "WECHSELN",
+        "sidebar_no_sd": "Nicht eingelegt",
+
+        "audio_physical": "PHYS",
+        "audio_usb_channel": "USB Mikrofonkanal",
+        "audio_listen": "SOLO",
+        "audio_mute": "STUMM",
+        "audio_assign_hint": "Klicke auf eine Quelle, um sie „%1“ zuzuweisen.",
+        "audio_podmic_hint": "Über USB regelst du hier den Gain des integrierten digitalen Vorverstärkers und schaltest das RØDE PodMic USB stumm. Unter „Klangbearbeitung“ findest du VoxLab™, APHEX®, Hochpassfilter, Noise Gate und Kompressor.",
+        "audio_streamer_hint": "Beim Streamer X ist jeder Fader einem festen Eingang zugeordnet (Mikrofon, Headset, USB 1, USB 2 / Chat, SMART Pads und HDMI). Die Zuordnung lässt sich nicht ändern. Der Streamer X hat kein Bluetooth.",
+        "audio_mic_inst": "Eingang %1 (Mic/Inst.)",
+        "audio_mic_only": "Eingang %1 (Mic %1)",
+        "audio_neutrik": "Neutrik Kombibuchse (XLR)",
+        "audio_main_usb": "USB 1 Audio (Hauptmix)",
+        "audio_dual_receiver": "Dual Empfänger (2,4 GHz)",
+        "audio_multichannel": "Mehrkanal, 24 Bit / 48 kHz",
+        "audio_mix_minus": "Automatisches Mix Minus",
+        "audio_secondary": "Zweitgerät / Smartphone",
+        "audio_bluetooth": "A2DP und Sprachanrufe",
+        "audio_sound_player": "Interner Audioplayer",
+        "audio_headset": "Headset Mikrofon",
+        "audio_unassign": "Zuweisung aufheben",
+        "config_podmic_headphones": "Kopfhörerausgang (3,5 mm, latenzfrei)",
+        "config_podmic_headphones_desc": "Über den Kopfhörerausgang (3,5 mm) des RØDE PodMic USB hörst du deine Stimme ohne Verzögerung. Die Lautstärke stellst du mit dem Drehregler am Mikrofon ein.",
+        "config_high_sensitivity": "Hohe Empfindlichkeit",
+        "config_low_sensitivity": "Geringe Empfindlichkeit",
+        "config_after_fader": "Nach Fader",
+        "config_pre_fader": "Vor Fader",
+        "config_stereo_only": "Nur Stereo",
+        "config_post_fader": "Nach Fader",
+        "config_pre_bypass": "Vor Fader (Bypass)",
+        "config_meter_default": "Standard",
+        "config_not_available": "k. A.",
+        "audio_off": "Aus",
+        "config_haptic_low": "Schwach",
+        "config_haptic_medium": "Mittel",
+        "config_haptic_high": "Stark",
+        "config_meter_active": "✓ Aktiv",
+        "audio_preamp_short": "Vorverstärker",
+
+        "pads_copy": "Pad kopieren",
+        "pads_paste": "Pad einfügen",
+        "pads_clear": "Pad leeren",
+        "pads_streamer_files": "Audiodateien für Streamer X (*.wav *.mp3)",
+        "pads_audio_file": "Audiodatei:",
+        "pads_mode": "Modus:",
+        "pads_latching": "Umschalten",
+        "pads_momentary": "Halten",
+        "pads_microphone": "Mikrofon:",
+        "pads_fx_desc": "Wähle einen oder mehrere Effekte aus. Solange das Pad aktiv ist, wirken alle gewählten Effekte gleichzeitig.",
+        "pads_censor_desc": "Solange du das Pad drückst, ertönt ein Piepton und alle Kanäle sind stummgeschaltet.",
+        "pads_trash_talk_desc": "Schaltet die Audioübertragung an zugeschaltete Gäste stumm, damit sie dich nicht hören.",
+        "pads_fade_desc": "Blendet alle Kanäle aus. Drücke erneut, um sie wieder einzublenden.",
+        "pads_ducking_desc": "Senkt den Pegel der anderen Kanäle, sobald das Mikrofon ein Signal aufnimmt.",
+        "pads_back_channel": "Teilnehmer im Back Channel (Mikrofon 1 ist immer dabei)",
+        "pads_keep_mic": "Mikrofon vom Ausblenden ausnehmen",
+        "pads_keep_mic_desc": "Deine Stimme bleibt hörbar, während alles andere ausgeblendet wird.",
+        "pads_ducking_depth": "Ducking Stärke",
+        "pads_ducking_depth_desc": "Legt fest, wie stark die anderen Kanäle abgesenkt werden, wenn das Ducking Pad aktiv ist und das Mikrofon ein Signal empfängt. Ohne Ducking bleibt der Pegel gleich.",
+        "pads_midi_command": "MIDI Befehl über USB",
+        "pads_message_type": "Nachrichtentyp:",
+        "pads_note": "Note",
+        "pads_midi_channel": "MIDI Kanal (1 bis 16):",
+        "pads_channel_1": "Kanal 1",
+        "pads_control_note": "Controller / Note:",
+        "pads_reverb": "Hall",
+        "pads_megaphone": "Megafon",
+        "pads_robot": "Roboter",
+        "pads_voice_disguise": "Stimmverfremdung",
+        "pads_pitch_shift": "Tonhöhenänderung",
+        "pads_censor": "Zensurton",
+        "pads_fade": "Einblenden / Ausblenden",
+        "pads_level": "Pegel",
+        "pads_size": "Größe",
+        "pads_delay": "Verzögerung",
+        "pads_decay": "Abklingen",
+        "pads_intensity": "Intensität",
+        "pads_semitones": "Halbtöne",
+        "pads_cc": "Controller (CC)",
+        "rec_audio_filter": "Audiodateien (*.%1)",
+        "rec_exit": "Übertragung beenden",
+        "rec_storage": "Speicher",
+        "rec_enable_transfer": "USB Übertragung aktivieren",
+        "rec_transfer_disabled_title": "Übertragungsmodus deaktiviert",
+        "rec_transfer_disabled_desc": "Aktiviere den Übertragungsmodus, damit dein System die microSD Karte einbindet und du deine Aufnahmen ansehen kannst.",
+        "rec_recording": "Aufnahme",
+        "rec_today": "HEUTE",
+        "rec_preset": "Voreinstellung",
+        "rec_voice": "Sprache",
+        "rec_sample_441": "44,1 kHz",
+        "rec_pcm24": "24 Bit PCM",
+        "rec_pcm16": "16 Bit PCM",
+        "rec_kbps320": "320 kbit/s",
+        "rec_lufs_voice": "-19 LUFS (Sprache)",
+
+        "dsp_xlr_mic": "XLR Mikrofon",
+        "dsp_trrs_headset": "TRRS Headset",
+        "dsp_mic": "Mikrofon",
+        "dsp_wireless": "Funk",
+        "source_channel": "Kanal",
+        "source_wireless": "Funk",
+        "source_input": "Eingang",
+        "source_virtual": "Virtuell",
+        "source_unassigned": "Unbelegt",
+        "storage_internal": "Interner Speicher",
+        "msg_language_changed": "Sprache auf Deutsch umgestellt",
+        "msg_synced": "Mit {model} synchronisiert",
+        "msg_switched": "Zu {model} gewechselt",
+        "msg_triggered": "Pad „{name}“ ausgelöst",
+        "msg_name_saved": "Name „{name}“ gespeichert",
+        "msg_mode_toggle": "Modus „Umschalten“ (Wiedergabe/Pause)",
+        "msg_mode_oneshot": "Modus „Einmal“ (bis zum Ende abspielen)",
+        "msg_mode_hold": "Modus „Halten“ (nur bei gedrücktem Pad abspielen)",
+        "msg_loop_on": "Schleife aktiviert",
+        "msg_loop_off": "Schleife deaktiviert",
+        "msg_replay_on": "Bei erneutem Drücken von vorn abspielen",
+        "msg_replay_off": "Bei erneutem Drücken pausieren",
+        "msg_file_not_found": "Datei nicht gefunden",
+        "msg_streamer_formats": "Streamer X unterstützt nur Audiodateien im Format WAV oder MP3.",
+        "msg_uploading": "„{name}“ wird auf {model} übertragen …",
+        "msg_upload_error": "Übertragung fehlgeschlagen ({error})",
+        "msg_audio_loaded": "Audio auf Pad {number} geladen",
+        "msg_audio_assigned": "„{name}“ wurde Pad {number} zugewiesen",
+        "msg_clear_error": "Pad konnte nicht geleert werden ({error})",
+        "msg_pad_cleared_on": "Pad auf {model} geleert",
+        "msg_pad_cleared": "Pad geleert",
+        "msg_pad_empty": "Das ausgewählte Pad ist leer.",
+        "msg_pad_copied": "Pad „{name}“ kopiert",
+        "msg_no_pad": "Kein Pad in der Zwischenablage",
+        "msg_pad_copied_to": "„{name}“ auf Platz {number} kopiert",
+        "msg_pad_read_error": "Audio des ursprünglichen Pads konnte nicht gelesen werden.",
+        "msg_pad_no_file": "Dem ausgewählten Pad ist keine Datei zum Exportieren zugewiesen.",
+        "msg_exporting_audio": "Audio „{name}“ wird exportiert …",
+        "msg_exporting_from_pad": "Audio von „{name}“ wird exportiert …",
+        "msg_export_error": "Export fehlgeschlagen ({error})",
+        "msg_audio_saved": "Audio als „{filename}“ gespeichert",
+        "msg_caster_disconnected": "Keine Verbindung zum RØDECaster",
+        "msg_profile_saved": "Profil „{name}“ gespeichert",
+        "msg_profile_exported": "Profil als „{filename}“ gespeichert",
+        "msg_profile_export_error": "Profil konnte nicht exportiert werden ({error})",
+        "msg_pads_skipped": "Bei {count} Pads weichen Audio oder Effekte vom Profil ab. Diese Pads blieben unverändert.",
+        "msg_profile_loaded": "Profil „{name}“ geladen",
+        "msg_profile_load_error": "Profil konnte nicht geladen werden ({error})",
+        "msg_recording_deleted": "Aufnahme „{name}“ gelöscht",
+        "msg_recording_renamed": "Aufnahme in „{name}“ umbenannt",
+        "msg_exporting_recording": "Aufnahme wird exportiert …",
+        "msg_recording_exported": "Aufnahme als „{filename}“ exportiert",
+        "msg_ffmpeg_error": "Verarbeitung mit FFmpeg fehlgeschlagen ({error})",
+        "msg_recording_missing": "Aufnahmedatei nicht gefunden",
+        "msg_transfer_start": "Übertragungsmodus wird aktiviert …",
+        "msg_transfer_enabling": "USB Übertragung am Mischpult wird aktiviert …",
+        "msg_mounted_at": "microSD Karte unter „{path}“ eingebunden",
+        "msg_mount_failed": "microSD Karte konnte nicht eingebunden werden.",
+        "msg_mounted": "microSD Karte eingebunden",
+        "msg_sd_not_found": "microSD Karte nicht erkannt. Drücke ⏏, um den Übertragungsmodus zu verlassen.",
+        "msg_unmounting": "Wird ausgeworfen …",
+        "msg_unmounting_sd": "microSD Karte wird ausgeworfen …",
+        "msg_sd_busy": "Schließe alle Fenster und Programme, die auf die microSD Karte zugreifen, und drücke erneut ⏏.",
+        "msg_unmounted": "microSD Karte sicher ausgeworfen",
+        "msg_folder_missing": "Ordner nicht gefunden oder microSD Karte nicht eingebunden",
+        "sound_applause": "Applaus",
+        "sound_airhorn": "Drucklufthupe",
+        "sound_crickets": "Grillenzirpen",
+        "sound_rim_shot": "Rimshot",
+        "sound_trombone": "Posaune",
+        "sound_music_bed": "Hintergrundmusik",
+        "sound_chimes": "Glockenspiel",
+        "sound_record_scratch": "Scratch Effekt",
+        "msg_sound_missing": "Sound „{filename}“ nicht gefunden",
+        "msg_mute": "Stummgeschaltet",
+        "msg_unmute": "Stummschaltung aufgehoben",
+        "msg_listen_on": "Vorhören aktiviert",
+        "msg_listen_off": "Vorhören deaktiviert",
+        "msg_custom_monitoring": "Eigener Abhörmix",
+        "msg_submix_reset": "Kopfhörermix auf den Hauptmix zurückgesetzt",
+        "msg_recording_started": "Aufnahme gestartet",
+        "msg_recording_stopped": "Aufnahme gestoppt",
+        "msg_marker_dropped": "Marke in der Aufnahme gesetzt",
+        "msg_hp_muted": "Kopfhörer stummgeschaltet",
+        "msg_hp_active": "Kopfhörer aktiv",
+        "msg_fw_checking_podmic": "Firmware Version des RØDE PodMic USB wird geprüft …",
+        "msg_fw_checking": "Auf dem Gerät und den Servern von RØDE wird nach Firmware Updates gesucht …",
+        "msg_fw_installed": "Firmware v{version} installiert. Starte das Gerät neu, um das Update abzuschließen.",
+        "msg_fw_installing": "Firmware Update wird installiert ({progress} %) …",
+        "msg_fw_ready": "Firmware v{version} wurde heruntergeladen und ist bereit zur Installation.",
+        "msg_fw_downloading": "Das Gerät lädt Firmware v{version} herunter ({progress} %) …",
+        "msg_fw_available_offline": "Firmware v{version} ist verfügbar, aber dein RØDECaster hat keine Internetverbindung.",
+        "msg_fw_available": "Firmware v{version} steht zum Download bereit.",
+        "msg_fw_offline": "Das Gerät ist offline. Verbinde es per WLAN oder Ethernet oder suche erneut von diesem PC aus.",
+        "msg_fw_current_offline": "Die Firmware v{version} entspricht der aktuellen offiziellen Version. Das Gerät ist offline.",
+        "msg_fw_current_podmic": "Die Firmware auf deinem RØDE PodMic USB ist aktuell (v{version}).",
+        "msg_fw_current": "Die Firmware auf deinem RØDECaster ist aktuell (v{version}).",
+        "msg_fw_new": "Neue Firmware v{version} verfügbar",
+        "msg_fw_up_to_date": "Firmware ist aktuell (v{version})",
+        "msg_fw_beta": "Beta Firmware aktiviert",
+        "msg_fw_stable": "Firmware Kanal „Stable“ ausgewählt",
+        "msg_fw_download_start": "Das Gerät startet den Download der Firmware …",
+        "msg_fw_cancelled": "Firmware Download abgebrochen",
+        "msg_fw_install_start": "Firmware wird auf dem Gerät installiert …",
+        "msg_fw_reboot": "RØDECaster wird neu gestartet, um das Update abzuschließen …",
+        "msg_effect_configured": "Effekt „{name}“ eingerichtet",
+        "msg_mixer_pad_configured": "Mixer Pad „{name}“ eingerichtet",
+        "msg_pad_type": "Als Pad Typ ist „{pad_type}“ ausgewählt.",
+        "msg_syncing": "Synchronisierung läuft …",
+        "msg_unify_off": "UNIFY Profil in PipeWire deaktiviert",
+        "msg_unify_on": "UNIFY Profil für den Mehrspurmodus in PipeWire aktiviert",
+        "msg_switch_multitrack": "Streamer X wechselt in den Mehrspurmodus über USB …",
+        "msg_switch_stereo": "Streamer X wechselt in den Stereomodus über USB …",
+        "msg_multitrack_active": "Mehrspurmodus mit 9 Kanälen über USB aktiv",
+        "msg_stereo_active": "Stereomodus über USB aktiv",
+        "msg_voice_applied": "Stimmprofil „{name}“ angewendet",
+        "default_show_name": "Dein Podcast",
+    },
 }
 
 
@@ -677,7 +1621,8 @@ class StateManager(QObject):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.settings = QSettings("CasterManager", "CasterManager")
-        self._language = self.settings.value("language", "es")
+        language = self.settings.value("language", "es")
+        self._language = language if language in TRANSLATIONS else "es"
         self._current_view = "home"
         self._active_mix_target = "main"
         self._devices = []
@@ -696,7 +1641,7 @@ class StateManager(QObject):
         self._model_type = "Duo"
         self._firmware = "1.7.7"
         self._serial = ""
-        self._show_name = self.settings.value("show_name", "TuPodcast")
+        self._show_name = self.settings.value("show_name", "")
         try:
             self._show_icon = int(self.settings.value("show_icon", 5))
         except (TypeError, ValueError):
@@ -712,11 +1657,10 @@ class StateManager(QObject):
         self._selected_pad_index = 0
 
         self._transfer_mode = False
-        self._transfer_status = ""
+        self._transfer_status = None
         self._mount_point = ""
         self._recordings = []
         self._has_sd_card = False
-        self._storage_label = "Memoria Interna"
 
         # Live Recording State
         self._is_recording = False
@@ -851,14 +1795,16 @@ class StateManager(QObject):
     def _localized_dsp_channel_name(self, idx):
         if getattr(self, "_is_podmic", False):
             return "RØDE PodMic USB"
-        is_en = (getattr(self, "_language", "es") == "en")
+        s = self.strings
         if getattr(self, "_is_streamer_x", False):
-            names = ["XLR Microphone", "TRRS Headset", "Wireless"] if is_en else ["Micrófono XLR", "Auriculares TRRS", "Inalámbrico"]
-        elif getattr(self, "_is_duo", True):
-            names = ["Microphone 1", "Microphone 2", "Wireless 1", "Wireless 2"] if is_en else ["Micrófono 1", "Micrófono 2", "Inalámbrico 1", "Inalámbrico 2"]
-        else:
-            names = ["Microphone 1", "Microphone 2", "Microphone 3", "Microphone 4"] if is_en else ["Micrófono 1", "Micrófono 2", "Micrófono 3", "Micrófono 4"]
-        return names[idx] if idx < len(names) else f"Mic {idx + 1}"
+            names = [s["dsp_xlr_mic"], s["dsp_trrs_headset"], s["dsp_wireless"]]
+            if 0 <= idx < len(names):
+                return names[idx]
+        elif 0 <= idx < 4:
+            if getattr(self, "_is_duo", True) and idx >= 2:
+                return f"{s['dsp_wireless']} {idx - 1}"
+            return f"{s['dsp_mic']} {idx + 1}"
+        return f"Mic {idx + 1}"
 
     def _init_default_dsp_channels(self):
         count = 1 if getattr(self, "_is_podmic", False) else (3 if getattr(self, "_is_streamer_x", False) else 4)
@@ -947,7 +1893,6 @@ class StateManager(QObject):
         return raw
 
     def _source_info_for_id(self, src_id):
-        is_en = (getattr(self, "_language", "es") == "en")
         defs = {
             0: {"name": "Mic 1", "icon": "mic", "color": "#FF3C3C"},
             1: {"name": "Mic 2", "icon": "mic", "color": "#28C850"},
@@ -963,7 +1908,7 @@ class StateManager(QObject):
         if src_id in defs:
             return defs[src_id]
         if src_id == 4294967295 or src_id is None:
-            return {"name": "Sin asignar" if not is_en else "Unassigned", "icon": "none", "color": "#555555"}
+            return {"name": "Unassigned", "icon": "none", "color": "#555555"}
         return {"name": f"Input {src_id}", "icon": "mic", "color": "#888888"}
 
     def _init_empty_banks(self, use_cache=False):
@@ -1295,8 +2240,6 @@ class StateManager(QObject):
 
                 # Prioritize MicroSD card when inserted; otherwise fallback to internal memory
                 self._has_sd_card = (sd_volume is not None and sd_volume.get("cap", 0) > 0)
-                is_en = (getattr(self, "_language", "es") == "en")
-                self._storage_label = "MicroSD" if self._has_sd_card else ("Internal Storage" if is_en else "Memoria Interna")
                 active_vol = sd_volume if sd_volume else internal_volume
                 if active_vol:
                     cap = active_vol["cap"]
@@ -1435,12 +2378,11 @@ class StateManager(QObject):
                     max_faders = 6 if self._is_duo else 9
                     phys_count = 4 if self._is_duo else 6
 
-                    is_en = (getattr(self, "_language", "es") == "en")
                     while len(self._faders) < min(len(channel_nodes), max_faders):
                         new_idx = len(self._faders)
                         self._faders.append({
                             "index": new_idx,
-                            "name": (f"Channel {new_idx + 1}" if is_en else f"Canal {new_idx + 1}"),
+                            "name": f"Channel {new_idx + 1}",
                             "color": "#CBA158",
                             "icon": "mic",
                             "level": 70,
@@ -1613,7 +2555,7 @@ class StateManager(QObject):
             self.deviceConfigChanged.emit()
             self.dspChanged.emit()
             self._check_brightness_schedule(force=True)
-            self.toastMessage.emit(f"Synced with {self._model_name}" if self._language == "en" else f"Sincronizado con {self._model_name}")
+            self.toastMessage.emit(self.strings["msg_synced"].format(model=self._model_name))
 
         except Exception as e:
             logger.exception(f"Error parsing hardware state: {e}")
@@ -1641,25 +2583,19 @@ class StateManager(QObject):
 
     @pyqtSlot(str)
     def setLanguage(self, lang):
-        if lang in ("es", "en") and lang != self._language:
+        if lang in TRANSLATIONS and lang != self._language:
             self._language = lang
             self.settings.setValue("language", lang)
             for i, ch in enumerate(self._dsp_channels):
                 ch["name"] = self._localized_dsp_channel_name(i)
-            for f in self._faders:
-                if f.get("name") in ("Sin asignar", "Unassigned"):
-                    f["name"] = "Sin asignar" if lang == "es" else "Unassigned"
-                elif f.get("name", "").startswith("Canal ") or f.get("name", "").startswith("Channel "):
-                    f_num = f["name"].split()[-1]
-                    f["name"] = f"Canal {f_num}" if lang == "es" else f"Channel {f_num}"
-            self._storage_label = "MicroSD" if self._has_sd_card else ("Internal Storage" if lang == "en" else "Memoria Interna")
             self.languageChanged.emit()
             self.dspChanged.emit()
             self.fadersChanged.emit()
             self.stateChanged.emit()
+            self.deviceConfigChanged.emit()
+            self.transferStateChanged.emit()
             self.firmwareUpdateChanged.emit()
-            msg = "Idioma cambiado a Español" if lang == "es" else "Language changed to English"
-            self.toastMessage.emit(msg)
+            self.toastMessage.emit(self.strings["msg_language_changed"])
 
     @pyqtProperty(QVariant, notify=devicesChanged)
     def connectedDevices(self):
@@ -1683,7 +2619,7 @@ class StateManager(QObject):
                     self.viewChanged.emit()
                 self.devicesChanged.emit()
                 dev_disp = self._devices[index].get('display_name', 'RØDECaster')
-                self.toastMessage.emit(f"Switched to {dev_disp}" if self._language == "en" else f"Cambiado a {dev_disp}")
+                self.toastMessage.emit(self.strings["msg_switched"].format(model=dev_disp))
 
     @pyqtProperty(str, notify=stateChanged)
     def modelName(self):
@@ -1715,7 +2651,8 @@ class StateManager(QObject):
 
     @pyqtProperty(str, notify=stateChanged)
     def showName(self):
-        return self._show_name
+        # Localize the placeholder only. Profile exports retain their original default.
+        return self._show_name or self.strings["default_show_name"]
 
     @pyqtProperty(int, notify=stateChanged)
     def showIcon(self):
@@ -1723,7 +2660,7 @@ class StateManager(QObject):
 
     @pyqtProperty(str, notify=stateChanged)
     def sdCardUsed(self):
-        return self._sd_used
+        return self._sd_used.replace(".", ",") if self._language == "de" else self._sd_used
 
     @pyqtProperty(str, notify=stateChanged)
     def sdCardTotal(self):
@@ -1740,9 +2677,8 @@ class StateManager(QObject):
     @pyqtProperty(str, notify=stateChanged)
     def storageLabel(self):
         if self._has_sd_card:
-            return "MicroSD"
-        is_en = (getattr(self, "_language", "es") == "en")
-        return "Internal Storage" if is_en else "Memoria Interna"
+            return self.strings["microsd"]
+        return self.strings["storage_internal"]
 
     @pyqtProperty(int, notify=stateChanged)
     def padCols(self):
@@ -1834,7 +2770,11 @@ class StateManager(QObject):
 
     @pyqtProperty(str, notify=transferStateChanged)
     def transferStatusText(self):
-        return self._transfer_status
+        status = self._transfer_status
+        if not status:
+            return ""
+        key, fields = status
+        return self.strings[key].format(**fields)
 
     @pyqtProperty(bool, notify=transferStateChanged)
     def transferExiting(self):
@@ -1889,9 +2829,8 @@ class StateManager(QObject):
                     sound_file = os.path.join(base_dir, "assets", "sounds", sound_file)
                 if os.path.exists(sound_file):
                     self.executor.submit(subprocess.run, ["paplay", sound_file], capture_output=True)
-            is_en = (self._language == "en")
             pname = pad.get('name') or f"Pad {display_index+1}"
-            self.toastMessage.emit(f"Triggered: {pname}" if is_en else f"Pulsado: {pname}")
+            self.toastMessage.emit(self.strings["msg_triggered"].format(name=pname))
 
     @pyqtSlot(str)
     def updatePadName(self, name):
@@ -1923,8 +2862,7 @@ class StateManager(QObject):
                 self.bridge.run_cmd,
                 ["pad", "set-prop", str(self._current_bank), str(display_index), "padName", f"str:{name}"]
             )
-        is_en = (self._language == "en")
-        self.toastMessage.emit(f"Name saved: {name}" if is_en else f"Nombre guardado: {name}")
+        self.toastMessage.emit(self.strings["msg_name_saved"].format(name=name))
 
     @pyqtSlot(int)
     def updatePadColor(self, color_idx):
@@ -1952,12 +2890,8 @@ class StateManager(QObject):
         self.padsChanged.emit()
         self.selectedPadChanged.emit()
 
-        is_en = (self._language == "en")
-        if is_en:
-            mode_name = "Toggle (Play/Pause)" if mode == "toggle" else ("One Shot (Complete)" if mode == "oneshot" else "Hold (Momentary)")
-        else:
-            mode_name = "Toggle (Reproducir/Pausar)" if mode == "toggle" else ("One Shot (Completo)" if mode == "oneshot" else "Hold (Mantener)")
-        self.toastMessage.emit(f"Mode: {mode_name}" if is_en else f"Modo: {mode_name}")
+        mode_key = {"toggle": "msg_mode_toggle", "oneshot": "msg_mode_oneshot"}.get(mode, "msg_mode_hold")
+        self.toastMessage.emit(self.strings[mode_key])
 
         mode_val = 0 if mode == "toggle" else (1 if mode == "oneshot" else 2)
         if self._connected and not self._permission_error:
@@ -1977,11 +2911,7 @@ class StateManager(QObject):
         self.padsChanged.emit()
         self.selectedPadChanged.emit()
 
-        is_en = (self._language == "en")
-        if is_en:
-            self.toastMessage.emit("Loop: " + ("On" if loop else "Off"))
-        else:
-            self.toastMessage.emit("Bucle: " + ("Activado (Loop On)" if loop else "Desactivado (Loop Off)"))
+        self.toastMessage.emit(self.strings["msg_loop_on" if loop else "msg_loop_off"])
 
         val_str = "bool:true" if loop else "bool:false"
         if self._connected and not self._permission_error:
@@ -2001,11 +2931,7 @@ class StateManager(QObject):
         self.padsChanged.emit()
         self.selectedPadChanged.emit()
 
-        is_en = (self._language == "en")
-        if is_en:
-            self.toastMessage.emit("Replay: " + ("Enabled (Restart on press)" if replay else "Disabled (Pause on press)"))
-        else:
-            self.toastMessage.emit("Replay: " + ("Activado (Reiniciar al pulsar)" if replay else "Desactivado (Pausar al pulsar)"))
+        self.toastMessage.emit(self.strings["msg_replay_on" if replay else "msg_replay_off"])
 
         val_str = "bool:true" if replay else "bool:false"
         if self._connected and not self._permission_error:
@@ -2035,14 +2961,13 @@ class StateManager(QObject):
     @pyqtSlot(str, str)
     def uploadSoundFile(self, file_path, pad_name):
         clean_path = file_path.replace("file://", "")
-        is_en = (self._language == "en")
         if not os.path.isfile(clean_path):
-            self.toastMessage.emit("File not found" if is_en else "Archivo no encontrado")
+            self.toastMessage.emit(self.strings["msg_file_not_found"])
             return
 
         ext = os.path.splitext(clean_path)[1].lower()
         if self._is_streamer_x and ext not in [".wav", ".mp3"]:
-            self.toastMessage.emit("Streamer X only supports .wav or .mp3 audio files" if is_en else "La Streamer X solo admite archivos de audio .wav o .mp3")
+            self.toastMessage.emit(self.strings["msg_streamer_formats"])
             return
 
         pad = self._get_current_pad()
@@ -2059,7 +2984,7 @@ class StateManager(QObject):
         self.selectedPadChanged.emit()
 
         if self._connected and not self._permission_error:
-            self.toastMessage.emit(f"Uploading to {self._model_name}: {name}..." if is_en else f"Subiendo a la {self._model_name}: {name}...")
+            self.toastMessage.emit(self.strings["msg_uploading"].format(model=self._model_name, name=name))
             b_idx, p_idx = self._current_bank, self._selected_pad_index
             def do_upload():
                 # Upload always creates a new PAD node: remove whatever is in the
@@ -2074,14 +2999,14 @@ class StateManager(QObject):
                 ], timeout=45)
                 if err:
                     logger.error(f"Upload error: {err}")
-                    self.toastMessage.emit(f"Upload error: {err}" if is_en else f"Error al subir: {err}")
+                    self.toastMessage.emit(self.strings["msg_upload_error"].format(error=err))
                 else:
                     logger.info(f"Upload finished: {out}")
-                    self.toastMessage.emit(f"Audio loaded to Pad {self._selected_pad_index + 1}!" if is_en else f"¡Audio cargado con éxito en Pad {self._selected_pad_index + 1}!")
+                    self.toastMessage.emit(self.strings["msg_audio_loaded"].format(number=self._selected_pad_index + 1))
                     self._sync_hardware_state()
             self.executor.submit(do_upload)
         else:
-            self.toastMessage.emit(f"Audio assigned to Pad {self._selected_pad_index + 1}: {name}" if is_en else f"Audio asignado al Pad {self._selected_pad_index + 1}: {name}")
+            self.toastMessage.emit(self.strings["msg_audio_assigned"].format(number=self._selected_pad_index + 1, name=name))
 
     @pyqtSlot()
     def clearCurrentPad(self):
@@ -2095,42 +3020,39 @@ class StateManager(QObject):
         self.padsChanged.emit()
         self.selectedPadChanged.emit()
 
-        is_en = (self._language == "en")
         if self._connected and not self._permission_error:
             b_idx, p_idx = self._current_bank, self._selected_pad_index
             def do_clear():
                 removed, err = self.bridge.clear_pad(b_idx, p_idx)
                 if err:
                     logger.error(f"Error clearing pad: {err}")
-                    self.toastMessage.emit(f"Clear error: {err}" if is_en else f"Error al limpiar: {err}")
+                    self.toastMessage.emit(self.strings["msg_clear_error"].format(error=err))
                 else:
                     if removed:
                         logger.info(f"Pad cleared on hardware (bank {b_idx}, pad {p_idx}, {removed} node(s) removed)")
                     else:
                         logger.info(f"Pad bank {b_idx} pad {p_idx} was already empty on hardware")
-                    self.toastMessage.emit(f"Pad cleared on {self._model_name}" if is_en else f"Pad limpiado en la {self._model_name}")
+                    self.toastMessage.emit(self.strings["msg_pad_cleared_on"].format(model=self._model_name))
                     self._sync_hardware_state()
 
             self.executor.submit(do_clear)
         else:
-            self.toastMessage.emit("Pad cleared" if is_en else "Pad limpiado")
+            self.toastMessage.emit(self.strings["msg_pad_cleared"])
 
     @pyqtSlot()
     def copyCurrentPad(self):
         pad = self._get_current_pad()
-        is_en = (self._language == "en")
         if not pad or pad.get("type") == "empty":
-            self.toastMessage.emit("Selected pad is empty" if is_en else "El pad seleccionado está vacío")
+            self.toastMessage.emit(self.strings["msg_pad_empty"])
             return
         self._copied_pad = dict(pad)
         self.padClipboardChanged.emit()
-        self.toastMessage.emit(f"Pad copied: {self._copied_pad.get('name') or 'Pad'}" if is_en else f"Pad copiado: {self._copied_pad.get('name') or 'Pad'}")
+        self.toastMessage.emit(self.strings["msg_pad_copied"].format(name=self._copied_pad.get('name') or 'Pad'))
 
     @pyqtSlot(int)
     def pasteToPad(self, target_display_idx):
         if not self._copied_pad:
-            is_en = (self._language == "en")
-            self.toastMessage.emit("No pad in clipboard" if is_en else "No hay ningún pad en el portapapeles")
+            self.toastMessage.emit(self.strings["msg_no_pad"])
             return
         self.copyPadData(self._copied_pad, target_display_idx)
 
@@ -2174,8 +3096,7 @@ class StateManager(QObject):
         self.padsChanged.emit()
         self.selectedPadChanged.emit()
         pad_name = target.get("name") or "Pad"
-        is_en = (self._language == "en")
-        self.toastMessage.emit(f"Pad copied to slot {dst_display_idx + 1}: {pad_name}" if is_en else f"Pad copiado a la posición {dst_display_idx + 1}: {pad_name}")
+        self.toastMessage.emit(self.strings["msg_pad_copied_to"].format(number=dst_display_idx + 1, name=pad_name))
 
         if self._connected and not self._permission_error:
             ptype = target.get("type")
@@ -2237,7 +3158,7 @@ class StateManager(QObject):
                                 ["pad", "export", str(src_bank), str(src_disp), tmp_path], timeout=90)
                             if exp_err or os.path.getsize(tmp_path) == 0:
                                 logger.error(f"Could not export source pad audio: {exp_err}")
-                                self.toastMessage.emit("Could not read audio from source pad" if is_en else "No se pudo leer el audio del pad de origen")
+                                self.toastMessage.emit(self.strings["msg_pad_read_error"])
                                 os.unlink(tmp_path)
                                 tmp_path = None
                             else:
@@ -2262,9 +3183,8 @@ class StateManager(QObject):
         if not pad:
             return
 
-        is_en = (self._language == "en")
         if not pad.get("file") or pad.get("type") == "empty":
-            self.toastMessage.emit("Selected pad has no file to export" if is_en else "El pad seleccionado no tiene ningún archivo asignado para exportar.")
+            self.toastMessage.emit(self.strings["msg_pad_no_file"])
             return
 
         clean_path = target_filepath
@@ -2272,9 +3192,9 @@ class StateManager(QObject):
             clean_path = clean_path[7:]
 
         pad_name = pad.get("name") or "Pad"
-        self.toastMessage.emit(f"Exporting audio '{pad_name}'..." if is_en else f"Exportando audio '{pad_name}'...")
+        self.toastMessage.emit(self.strings["msg_exporting_audio"].format(name=pad_name))
         self._transfer_mode = True
-        self._transfer_status = f"Exporting audio from '{pad_name}'..." if is_en else f"Exportando audio de '{pad_name}'..."
+        self._transfer_status = ("msg_exporting_from_pad", {"name": pad_name})
         self.transferStateChanged.emit()
 
         if self._connected and not self._permission_error:
@@ -2288,24 +3208,24 @@ class StateManager(QObject):
                     )
                     if err:
                         logger.error(f"Error exporting pad: {err}")
-                        self.toastMessage.emit(f"Export error: {err}" if is_en else f"Error al exportar: {err}")
+                        self.toastMessage.emit(self.strings["msg_export_error"].format(error=err))
                     else:
                         filename = os.path.basename(clean_path)
                         logger.info(f"Export finished successfully: {out}")
-                        self.toastMessage.emit(f"Audio saved successfully as {filename}!" if is_en else f"¡Audio guardado exitosamente como {filename}!")
+                        self.toastMessage.emit(self.strings["msg_audio_saved"].format(filename=filename))
                 except Exception as e:
                     logger.error(f"Export exception: {e}")
-                    self.toastMessage.emit(f"Export error: {e}" if is_en else f"Error al exportar: {e}")
+                    self.toastMessage.emit(self.strings["msg_export_error"].format(error=e))
                 finally:
                     self._transfer_mode = False
-                    self._transfer_status = ""
+                    self._transfer_status = None
                     self.transferStateChanged.emit()
 
             self.executor.submit(do_export)
         else:
             self._transfer_mode = False
             self.transferStateChanged.emit()
-            self.toastMessage.emit("No connection to RØDECaster" if is_en else "No hay conexión con la Rodecaster.")
+            self.toastMessage.emit(self.strings["msg_caster_disconnected"])
 
     @pyqtSlot(str)
     def updateShowName(self, name):
@@ -2322,8 +3242,7 @@ class StateManager(QObject):
                 self.bridge.run_cmd,
                 ["show", "set-name", name]
             )
-        is_en = (self._language == "en")
-        self.toastMessage.emit(f"Profile saved: {name}" if is_en else f"Perfil guardado: {name}")
+        self.toastMessage.emit(self.strings["msg_profile_saved"].format(name=name))
 
     @pyqtSlot(int)
     def updateShowIcon(self, icon_idx):
@@ -2414,12 +3333,12 @@ class StateManager(QObject):
                 json.dump(profile_data, f, indent=2, ensure_ascii=False)
 
             filename = os.path.basename(clean_path)
-            msg = f"Perfil guardado exitosamente: {filename}" if self._language == "es" else f"Profile saved successfully: {filename}"
+            msg = self.strings["msg_profile_exported"].format(filename=filename)
             self.toastMessage.emit(msg)
             return True
         except Exception as e:
             logger.error(f"Error exporting show profile: {e}")
-            err_msg = f"Error al exportar perfil: {e}" if self._language == "es" else f"Error exporting profile: {e}"
+            err_msg = self.strings["msg_profile_export_error"].format(error=e)
             self.toastMessage.emit(err_msg)
             return False
 
@@ -2433,7 +3352,7 @@ class StateManager(QObject):
 
         shows_dir = os.path.join(sd_path, "RODECaster", "Shows")
         os.makedirs(shows_dir, exist_ok=True)
-        safe_name = "".join(c for c in (self._show_name or "Show") if c.isalnum() or c in (' ', '_', '-')).strip()
+        safe_name = "".join(c for c in (self._show_name or "TuPodcast") if c.isalnum() or c in (' ', '_', '-')).strip()
         if not safe_name:
             safe_name = "Show"
         target_path = os.path.join(shows_dir, f"{safe_name}.castershow")
@@ -2447,7 +3366,7 @@ class StateManager(QObject):
                 clean_path = clean_path[7:]
 
             if not os.path.exists(clean_path):
-                self.toastMessage.emit("File not found" if self._language == "en" else "Archivo no encontrado")
+                self.toastMessage.emit(self.strings["msg_file_not_found"])
                 return False
 
             with open(clean_path, "r", encoding="utf-8") as f:
@@ -2534,10 +3453,8 @@ class StateManager(QObject):
                                 if "color_idx" in cur and int(cur["color_idx"]) != int(h.get("padColourIndex", -1)):
                                     self.bridge.run_cmd(["pad", "set-prop", str(b), str(disp), "padColourIndex", f"u32:{cur['color_idx']}"])
                         if skipped:
-                            en = self._language == "en"
                             self.toastMessage.emit(
-                                f"{skipped} pad(s) kept as on the console: their audio/effect differs from the profile" if en
-                                else f"{skipped} pad(s) se dejaron como en la consola: su audio/efecto no coincide con el perfil")
+                                self.strings["msg_pads_skipped"].format(count=skipped))
                         self._sync_hardware_state()
                     self.executor.submit(do_sync_pads)
 
@@ -2577,12 +3494,12 @@ class StateManager(QObject):
                     self.setBrightnessScheduleNight(int(cfg["brightness_schedule_night"]))
 
             loaded_name = data.get("show_name", os.path.basename(clean_path))
-            msg = f"Perfil '{loaded_name}' cargado con éxito" if self._language == "es" else f"Profile '{loaded_name}' loaded successfully"
+            msg = self.strings["msg_profile_loaded"].format(name=loaded_name)
             self.toastMessage.emit(msg)
             return True
         except Exception as e:
             logger.error(f"Error loading show profile: {e}")
-            err_msg = f"Error al cargar perfil: {e}" if self._language == "es" else f"Error loading profile: {e}"
+            err_msg = self.strings["msg_profile_load_error"].format(error=e)
             self.toastMessage.emit(err_msg)
             return False
 
@@ -2654,10 +3571,8 @@ class StateManager(QObject):
 
                         if creation_ms > 0:
                             dt = datetime.fromtimestamp(creation_ms / 1000.0)
-                            date_str = dt.strftime("%d %b %Y, %H:%M")
                         else:
-                            mtime = os.path.getmtime(entry_path)
-                            date_str = datetime.fromtimestamp(mtime).strftime("%d %b %Y, %H:%M")
+                            dt = datetime.fromtimestamp(os.path.getmtime(entry_path))
 
                         mins = int(duration_s) // 60
                         secs = int(duration_s) % 60
@@ -2678,7 +3593,8 @@ class StateManager(QObject):
                             "name": name,
                             "folder": entry,
                             "path": entry_path,
-                            "date": date_str,
+                            "date": dt.strftime("%d %b %Y, %H:%M"),
+                            "timestamp": int(dt.timestamp() * 1000),
                             "duration": duration_str,
                             "duration_seconds": duration_s,
                             "multitrack": multichannel,
@@ -2754,7 +3670,7 @@ class StateManager(QObject):
                     logger.error(f"Error deleting recording folder {rec_path}: {e}")
             del self._recordings[index]
             self.recordingsChanged.emit()
-            msg = f"Grabación '{rec.get('name')}' eliminada" if self._language == "es" else f"Recording '{rec.get('name')}' deleted"
+            msg = self.strings["msg_recording_deleted"].format(name=rec.get('name'))
             self.toastMessage.emit(msg)
 
     @pyqtSlot(int, str)
@@ -2781,7 +3697,7 @@ class StateManager(QObject):
                     except Exception as e:
                         logger.error(f"Error writing Meta.xml: {e}")
             self.recordingsChanged.emit()
-            msg = f"Grabación renombrada a '{new_name.strip()}'" if self._language == "es" else f"Recording renamed to '{new_name.strip()}'"
+            msg = self.strings["msg_recording_renamed"].format(name=new_name.strip())
             self.toastMessage.emit(msg)
 
     @pyqtSlot(str, str, str, str, str, str)
@@ -2793,7 +3709,7 @@ class StateManager(QObject):
         def do_export():
             try:
                 import subprocess
-                self.toastMessage.emit("Exportando grabación con ajustes..." if self._language == "es" else "Exporting recording...")
+                self.toastMessage.emit(self.strings["msg_exporting_recording"])
                 if source_path and os.path.isfile(source_path):
                     cmd = ["ffmpeg", "-y", "-i", source_path]
                     sr = "48000" if "48" in sample_rate else "44100"
@@ -2816,18 +3732,16 @@ class StateManager(QObject):
 
                     cmd.append(clean_dest)
                     res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-                    is_en = (self._language == "en")
                     if res.returncode == 0:
                         filename = os.path.basename(clean_dest)
-                        self.toastMessage.emit(f"Recording exported successfully as {filename}!" if is_en else f"¡Grabación exportada con éxito como {filename}!")
+                        self.toastMessage.emit(self.strings["msg_recording_exported"].format(filename=filename))
                     else:
-                        self.toastMessage.emit(f"FFmpeg error: {res.stderr.decode()[:60]}" if is_en else f"Error al procesar con ffmpeg: {res.stderr.decode()[:60]}")
+                        self.toastMessage.emit(self.strings["msg_ffmpeg_error"].format(error=res.stderr.decode()[:60]))
                 else:
-                    self.toastMessage.emit("Recording file not found" if self._language == "en" else "No se encontró el archivo de la grabación")
+                    self.toastMessage.emit(self.strings["msg_recording_missing"])
             except Exception as e:
                 logger.error(f"Error exporting recording: {e}")
-                is_en = (self._language == "en")
-                self.toastMessage.emit(f"Export error: {e}" if is_en else f"Error al exportar: {e}")
+                self.toastMessage.emit(self.strings["msg_export_error"].format(error=e))
 
         self.executor.submit(do_export)
 
@@ -2885,9 +3799,9 @@ class StateManager(QObject):
     @pyqtSlot()
     def enterTransferMode(self):
         self._transfer_mode = True
-        self._transfer_status = "Activando modo transferencia..."
+        self._transfer_status = ("msg_transfer_start", {})
         self.transferStateChanged.emit()
-        self.toastMessage.emit("Activando transferencia USB en la consola..." if self._language == "es" else "Enabling USB transfer on the console...")
+        self.toastMessage.emit(self.strings["msg_transfer_enabling"])
 
         def do_enter():
             import subprocess
@@ -2931,16 +3845,15 @@ class StateManager(QObject):
             logger.info(f"Transfer mode: SD card mount point = {mount_path or '(none)'}")
             self._mount_point = mount_path
             if mount_path:
-                self._transfer_status = f"MicroSD montada en {mount_path}" if self._language == "es" else f"MicroSD mounted at {mount_path}"
+                self._transfer_status = ("msg_mounted_at", {"path": mount_path})
             else:
-                self._transfer_status = "No se pudo montar la MicroSD" if self._language == "es" else "Could not mount the MicroSD"
+                self._transfer_status = ("msg_mount_failed", {})
             self._scan_recordings(mount_path)
             self.transferStateChanged.emit()
             if mount_path:
-                self.toastMessage.emit("¡MicroSD montada en tu sistema!" if self._language == "es" else "MicroSD mounted on your system!")
+                self.toastMessage.emit(self.strings["msg_mounted"])
             else:
-                self.toastMessage.emit("La MicroSD no apareció. Pulsa ⏏ para salir del modo transferencia" if self._language == "es"
-                                       else "The MicroSD did not show up. Press ⏏ to leave transfer mode")
+                self.toastMessage.emit(self.strings["msg_sd_not_found"])
 
         self.executor.submit(do_enter)
 
@@ -2949,9 +3862,9 @@ class StateManager(QObject):
         if getattr(self, "_transfer_exiting", False):
             return
         self._transfer_exiting = True
-        self._transfer_status = "Desmontando..." if self._language == "es" else "Unmounting..."
+        self._transfer_status = ("msg_unmounting", {})
         self.transferStateChanged.emit()
-        self.toastMessage.emit("Desmontando MicroSD..." if self._language == "es" else "Unmounting MicroSD...")
+        self.toastMessage.emit(self.strings["msg_unmounting_sd"])
 
         def do_exit():
             try:
@@ -2998,11 +3911,9 @@ class StateManager(QObject):
             still_mounted = any(self._mount_point_of(d) for d in self._find_rode_partitions())
             if still_mounted:
                 self._mount_point = ""
-                self._transfer_status = ("Cierra las ventanas o programas que usan la MicroSD y pulsa ⏏ de nuevo"
-                                         if self._language == "es" else
-                                         "Close any window or app using the MicroSD and press ⏏ again")
+                self._transfer_status = ("msg_sd_busy", {})
                 self.transferStateChanged.emit()
-                self.toastMessage.emit(self._transfer_status)
+                self.toastMessage.emit(self.transferStatusText)
                 return
 
             time.sleep(0.5)
@@ -3011,19 +3922,18 @@ class StateManager(QObject):
             self.bridge.run_cmd(["set-property", sys_node, "remountPadStorage", "bool:true"])
             self._transfer_mode = False
             self._mount_point = ""
-            self._transfer_status = ""
+            self._transfer_status = None
             self._recordings = []
             self.recordingsChanged.emit()
             self.transferStateChanged.emit()
-            self.toastMessage.emit("MicroSD desmontada de forma segura" if self._language == "es" else "MicroSD safely unmounted")
+            self.toastMessage.emit(self.strings["msg_unmounted"])
 
         self.executor.submit(do_exit)
 
     @pyqtSlot(str)
     def openRecordingFolder(self, path):
         if not path or not os.path.exists(path):
-            is_en = (self._language == "en")
-            self.toastMessage.emit("Folder not found or MicroSD unmounted" if is_en else "Carpeta no encontrada o MicroSD desmontada")
+            self.toastMessage.emit(self.strings["msg_folder_missing"])
             return
         import subprocess
         subprocess.Popen(["xdg-open", path])
@@ -3058,7 +3968,8 @@ class StateManager(QObject):
     # Factory Sounds
     @pyqtProperty(QVariant, notify=stateChanged)
     def factorySounds(self):
-        return FACTORY_SOUNDS
+        # Keep the original file and pad names for hardware uploads.
+        return [dict(sound, name=self.strings["sound_" + sound["id"]]) for sound in FACTORY_SOUNDS]
 
     @pyqtSlot(str)
     def loadFactorySound(self, sound_id):
@@ -3078,8 +3989,7 @@ class StateManager(QObject):
         if matches:
             self.uploadSoundFile(matches[0], sound["name"])
         else:
-            is_en = (self._language == "en")
-            self.toastMessage.emit(f"Sound {filename} not found" if is_en else f"Sonido {filename} no encontrado")
+            self.toastMessage.emit(self.strings["msg_sound_missing"].format(filename=filename))
 
     # Faders & Submixes Mixer
     @pyqtProperty(str, notify=activeMixTargetChanged)
@@ -3093,12 +4003,24 @@ class StateManager(QObject):
             self.activeMixTargetChanged.emit()
             self.fadersChanged.emit()
 
+    def _fader_label(self, name):
+        # Localize only the display name. Keep source names stable in show profiles.
+        if name == "Unassigned":
+            return self.strings["source_unassigned"]
+        if name == "Virtual":
+            return self.strings["source_virtual"]
+        source, _, number = name.partition(" ")
+        if number.isdigit() and source in ("Channel", "Input", "Wireless"):
+            return f"{self.strings['source_' + source.lower()]} {number}"
+        return name
+
     @pyqtProperty(QVariant, notify=fadersChanged)
     def faders(self):
         result = []
         is_hp = (self._active_mix_target == "headphones")
         for f in self._faders:
             f_copy = dict(f)
+            f_copy["name"] = self._fader_label(f["name"])
             # Level and mute according to active mix
             f_copy["main_level"] = f.get("level", 70)
             f_copy["submix_linked"] = f.get("submix_linked", True)
@@ -3120,15 +4042,16 @@ class StateManager(QObject):
     @pyqtSlot(int)
     def toggleFaderMute(self, index):
         if 0 <= index < len(self._faders):
-            is_en = (self._language == "en")
+            name = self._fader_label(self._faders[index]["name"])
             if self._active_mix_target == "headphones":
                 new_mute = not self._faders[index].get("submix_mute", False)
                 self._faders[index]["submix_mute"] = new_mute
                 self.fadersChanged.emit()
                 if self._mix_layout and self._connected and not self._permission_error:
                     self.executor.submit(self._write_submix, self._submix_bus, index, None, new_mute, None)
-                hp_lbl = "Headphones" if is_en else "Auriculares"
-                msg = f"{self._faders[index]['name']} ({hp_lbl} {self._submix_bus + 1}): " + ("Mute" if new_mute else "Unmute")
+                hp_lbl = self.strings["headphones"]
+                status = self.strings["msg_mute" if new_mute else "msg_unmute"]
+                msg = f"{name} ({hp_lbl} {self._submix_bus + 1}): {status}"
                 self.toastMessage.emit(msg)
             else:
                 new_mute = not self._faders[index]["mute"]
@@ -3158,7 +4081,8 @@ class StateManager(QObject):
                     else:
                         action = "on" if new_mute else "off"
                         self.executor.submit(self.bridge.run_cmd, ["fader", "mute", str(index), action])
-                msg = f"{self._faders[index]['name']}: " + ("Mute" if new_mute else "Unmute")
+                status = self.strings["msg_mute" if new_mute else "msg_unmute"]
+                msg = f"{name}: {status}"
                 self.toastMessage.emit(msg)
 
     @pyqtSlot(int)
@@ -3172,9 +4096,8 @@ class StateManager(QObject):
             if self._connected and not self._permission_error:
                 action = "on" if new_listen else "off"
                 self.executor.submit(self.bridge.run_cmd, ["fader", "listen", str(index), action])
-            is_en = (self._language == "en")
-            listen_lbl = ("On" if new_listen else "Off") if is_en else ("Activado" if new_listen else "Desactivado")
-            msg = f"{self._faders[index]['name']}: Listen {listen_lbl}"
+            listen_lbl = self.strings["msg_listen_on" if new_listen else "msg_listen_off"]
+            msg = f"{self._fader_label(self._faders[index]['name'])}: {listen_lbl}"
             self.toastMessage.emit(msg)
 
     @pyqtSlot(int, int)
@@ -3211,9 +4134,8 @@ class StateManager(QObject):
                 self.executor.submit(self._write_submix, self._submix_bus, index,
                                      self._faders[index].get("submix_level", self._faders[index]["level"]), None, None)
             self.fadersChanged.emit()
-            is_en = (self._language == "en")
-            link_lbl = ("Linked to Stream" if new_linked else "Custom Monitoring") if is_en else ("Vinculado al Stream" if new_linked else "Monitoreo Personalizado")
-            msg = f"{self._faders[index]['name']}: {link_lbl}"
+            link_lbl = self.strings["linked_to_main" if new_linked else "msg_custom_monitoring"]
+            msg = f"{self._fader_label(self._faders[index]['name'])}: {link_lbl}"
             self.toastMessage.emit(msg)
 
     @pyqtSlot()
@@ -3235,7 +4157,7 @@ class StateManager(QObject):
                     # Back to "Main Mix" on this headphone output
                     self.bridge.run_cmd(["set-property", str(mm[bus]), "outputMixMinus", "u32:0"])
             self.executor.submit(do_reset)
-        self.toastMessage.emit("Headphones submix reset to main mix" if self._language == "en" else "Submezcla de auriculares sincronizada con la mezcla principal")
+        self.toastMessage.emit(self.strings["msg_submix_reset"])
 
     # ------------------------------------------------------------------
     # Headphone submix (RØDECaster Duo / Pro II)
@@ -3440,11 +4362,10 @@ class StateManager(QObject):
                 self.bridge.run_cmd,
                 ["set-property", rec_node, "requestRecordState", target_val]
             )
-        is_en = (self._language == "en")
         if new_state:
-            msg = "Recording started" if is_en else "Grabación iniciada"
+            msg = self.strings["msg_recording_started"]
         else:
-            msg = "Recording stopped" if is_en else "Grabación detenida"
+            msg = self.strings["msg_recording_stopped"]
         self.toastMessage.emit(msg)
 
     @pyqtSlot()
@@ -3454,8 +4375,7 @@ class StateManager(QObject):
                 self.bridge.run_cmd,
                 ["set-property", "3", "requestDropMarker", "f64:1.0"]
             )
-        is_en = (self._language == "en")
-        self.toastMessage.emit("Marker dropped in recording" if is_en else "Marca colocada en la grabación")
+        self.toastMessage.emit(self.strings["msg_marker_dropped"])
 
     # Device Configuration
     @pyqtProperty(int, notify=deviceConfigChanged)
@@ -3644,16 +4564,15 @@ class StateManager(QObject):
     @pyqtProperty(str, notify=deviceConfigChanged)
     def brightnessScheduleStatusText(self):
         is_night = self._is_schedule_night()
-        is_es = (self._language == "es")
         if is_night:
             pct = int(round(self._brightness_schedule_night / 255.0 * 100))
-            status = "Modo Nocturno activo" if is_es else "Night Mode active"
+            status = self.strings["schedule_night_active"]
             next_t = f"{self._brightness_schedule_end_hour:02d}:{self._brightness_schedule_end_minute:02d}"
         else:
             pct = int(round(self._brightness_schedule_day / 255.0 * 100))
-            status = "Modo Diurno activo" if is_es else "Day Mode active"
+            status = self.strings["schedule_day_active"]
             next_t = f"{self._brightness_schedule_start_hour:02d}:{self._brightness_schedule_start_minute:02d}"
-        next_lbl = "Próximo cambio a las" if is_es else "Next change at"
+        next_lbl = self.strings["schedule_next_change"]
         return f"{status} ({pct}%) • {next_lbl} {next_t}"
 
     @pyqtSlot(int, int)
@@ -3683,8 +4602,7 @@ class StateManager(QObject):
                 self._sync_hardware_state()
             self.executor.submit(do_assign)
 
-        is_en = (getattr(self, "_language", "es") == "en")
-        msg = f"Canal {fader_idx + 1}: {src_info['name']}" if not is_en else f"Channel {fader_idx + 1}: {src_info['name']}"
+        msg = f"{self.strings['source_channel']} {fader_idx + 1}: {self._fader_label(src_info['name'])}"
         self.toastMessage.emit(msg)
 
     # Streamer X Censor over USB multitrack is handled by the castermanager-censor
@@ -3942,10 +4860,7 @@ class StateManager(QObject):
                 self.bridge.run_cmd,
                 ["set-property", "13", "outputMonMute", f"bool:{str(new_mute).lower()}"]
             )
-        is_en = (self._language == "en")
-        hp_lbl = "Headphones: " if is_en else "Auriculares: "
-        st_lbl = ("Muted" if new_mute else "Active") if is_en else ("Silenciados" if new_mute else "Activos")
-        self.toastMessage.emit(f"{hp_lbl}{st_lbl}")
+        self.toastMessage.emit(self.strings["msg_hp_muted" if new_mute else "msg_hp_active"])
 
     @pyqtProperty(bool, notify=deviceConfigChanged)
     def monitorAutoMute(self):
@@ -4224,43 +5139,30 @@ class StateManager(QObject):
 
     @pyqtProperty(str, notify=firmwareUpdateChanged)
     def firmwareUpdateStatusText(self):
-        is_en = (self._language == "en")
         target_ver = self.firmwareUpdateVersion
         if self._update_checking:
             if getattr(self, "_is_podmic", False):
-                return ("Checking firmware version for RØDE PodMic USB..."
-                        if is_en else "Comprobando versión de firmware del RØDE PodMic USB...")
-            return ("Checking for firmware updates on console and RØDE servers..."
-                    if is_en else "Buscando actualizaciones en la consola y servidores de RØDE...")
+                return self.strings["msg_fw_checking_podmic"]
+            return self.strings["msg_fw_checking"]
         if self._update_complete:
-            return (f"Firmware v{target_ver} installed. Reboot the console to finish."
-                    if is_en else f"Firmware v{target_ver} instalado. Reinicia la consola para completar.")
+            return self.strings["msg_fw_installed"].format(version=target_ver)
         if self._update_installing:
-            return (f"Installing firmware update ({self._update_install_progress}%)..."
-                    if is_en else f"Instalando actualización de firmware ({self._update_install_progress}%)...")
+            return self.strings["msg_fw_installing"].format(progress=self._update_install_progress)
         if self._update_downloaded:
-            return (f"Firmware v{target_ver} downloaded and ready to install."
-                    if is_en else f"Firmware v{target_ver} descargado y listo para instalar.")
+            return self.strings["msg_fw_ready"].format(version=target_ver)
         if self._update_downloading:
-            return (f"Downloading firmware v{target_ver} on console ({self._update_download_progress}%)..."
-                    if is_en else f"Descargando firmware v{target_ver} en la consola ({self._update_download_progress}%)...")
+            return self.strings["msg_fw_downloading"].format(version=target_ver, progress=self._update_download_progress)
         if self._update_available:
             if self._update_no_internet:
-                return (f"Firmware v{target_ver} is available, but the RØDECaster has no internet connection."
-                        if is_en else f"Firmware v{target_ver} disponible, pero la RØDECaster no tiene conexión a internet.")
-            return (f"New firmware version v{target_ver} is available to download."
-                    if is_en else f"Nueva versión de firmware v{target_ver} disponible para descargar.")
+                return self.strings["msg_fw_available_offline"].format(version=target_ver)
+            return self.strings["msg_fw_available"].format(version=target_ver)
         if self._update_no_internet and not self._manifest_latest_version:
-            return ("Console is offline. Connect to Wi-Fi/Ethernet or check again from this PC."
-                    if is_en else "La consola no tiene internet. Conéctala por Wi-Fi/Ethernet o busca desde esta PC.")
+            return self.strings["msg_fw_offline"]
         if self._update_no_internet and self._manifest_latest_version:
-            return (f"Your firmware (v{self._firmware}) matches the latest official release (console offline)."
-                    if is_en else f"Tu firmware (v{self._firmware}) coincide con la última versión oficial (consola sin internet).")
+            return self.strings["msg_fw_current_offline"].format(version=self._firmware)
         if getattr(self, "_is_podmic", False):
-            return (f"Your RØDE PodMic USB is up to date (v{self._firmware})."
-                    if is_en else f"Tu RØDE PodMic USB está actualizado (v{self._firmware}).")
-        return (f"Your RØDECaster is up to date (v{self._firmware})."
-                if is_en else f"Tu RØDECaster está actualizada (v{self._firmware}).")
+            return self.strings["msg_fw_current_podmic"].format(version=self._firmware)
+        return self.strings["msg_fw_current"].format(version=self._firmware)
 
     def _run_firmware_check(self, new_beta=None):
         """Worker that optionally toggles systemBetaMode, triggers updateCheckRequested,
@@ -4275,8 +5177,10 @@ class StateManager(QObject):
             self._update_available = self._version_tuple("1.1.9") > self._version_tuple(self._firmware)
             self._update_checking = False
             self.firmwareUpdateChanged.emit()
-            is_en = (self._language == "en")
-            msg = (f"New firmware available: v1.1.9" if self._update_available else f"Firmware is up to date (v{self._firmware})") if is_en else (f"Nueva versión disponible: v1.1.9" if self._update_available else f"Firmware actualizado (v{self._firmware})")
+            if self._update_available:
+                msg = self.strings["msg_fw_new"].format(version=self._update_version)
+            else:
+                msg = self.strings["msg_fw_up_to_date"].format(version=self._firmware)
             self.toastMessage.emit(msg)
             return
         sys_node = self._find_root_child_index("SYSTEM")
@@ -4322,13 +5226,12 @@ class StateManager(QObject):
             self._update_checking = False
             self.firmwareUpdateChanged.emit()
 
-        is_en = (self._language == "en")
         if not self._update_checking:
             if self._update_available:
                 ver = self.firmwareUpdateVersion
-                msg = f"New firmware available: v{ver}" if is_en else f"Nueva versión disponible: v{ver}"
+                msg = self.strings["msg_fw_new"].format(version=ver)
             else:
-                msg = f"Firmware is up to date (v{self._firmware})" if is_en else f"Firmware actualizado (v{self._firmware})"
+                msg = self.strings["msg_fw_up_to_date"].format(version=self._firmware)
             self.toastMessage.emit(msg)
 
     @pyqtSlot(bool)
@@ -4341,11 +5244,7 @@ class StateManager(QObject):
         self._fw_check_started_at = time.time()
         self._update_checking = True
         self.firmwareUpdateChanged.emit()
-        is_en = (self._language == "en")
-        if is_en:
-            self.toastMessage.emit("Beta firmware channel enabled" if val else "Stable firmware channel selected")
-        else:
-            self.toastMessage.emit("Canal de firmware Beta activado" if val else "Canal de firmware Estable seleccionado")
+        self.toastMessage.emit(self.strings["msg_fw_beta" if val else "msg_fw_stable"])
         self.executor.submit(self._run_firmware_check, val)
 
     @pyqtSlot()
@@ -4372,8 +5271,7 @@ class StateManager(QObject):
             self.bridge.run_cmd,
             ["set-property", str(sys_node), "downloadInitiateRequested", "bool:true"]
         )
-        is_en = (self._language == "en")
-        self.toastMessage.emit("Starting firmware download on console..." if is_en else "Iniciando descarga de firmware en la consola...")
+        self.toastMessage.emit(self.strings["msg_fw_download_start"])
 
     @pyqtSlot()
     def cancelFirmwareDownload(self):
@@ -4387,8 +5285,7 @@ class StateManager(QObject):
             self.bridge.run_cmd,
             ["set-property", str(sys_node), "downloadCancelRequested", "bool:true"]
         )
-        is_en = (self._language == "en")
-        self.toastMessage.emit("Firmware download cancelled" if is_en else "Descarga de firmware cancelada")
+        self.toastMessage.emit(self.strings["msg_fw_cancelled"])
 
     @pyqtSlot()
     def startFirmwareInstall(self):
@@ -4405,8 +5302,7 @@ class StateManager(QObject):
             self.bridge.run_cmd,
             ["set-property", str(sys_node), "updateInitiateRequested", "bool:true"]
         )
-        is_en = (self._language == "en")
-        self.toastMessage.emit("Installing firmware on console..." if is_en else "Instalando firmware en la consola...")
+        self.toastMessage.emit(self.strings["msg_fw_install_start"])
 
     @pyqtSlot()
     def rebootForFirmwareUpdate(self):
@@ -4417,8 +5313,7 @@ class StateManager(QObject):
             self.bridge.run_cmd,
             ["set-property", str(sys_node), "updateRebootRequested", "bool:true"]
         )
-        is_en = (self._language == "en")
-        self.toastMessage.emit("Rebooting RØDECaster to finish update..." if is_en else "Reiniciando RØDECaster para completar la actualización...")
+        self.toastMessage.emit(self.strings["msg_fw_reboot"])
 
     @staticmethod
     def _raw_matches(raw_val, val_str):
@@ -4504,8 +5399,7 @@ class StateManager(QObject):
                 # Set proper hardware properties to prevent audio engine lockup
                 self._send_pad_props(b_str, p_str, props, raw)
             self.executor.submit(do_assign)
-        is_en = (self._language == "en")
-        self.toastMessage.emit(f"Effect '{fx_name}' configured" if is_en else f"Efecto '{fx_name}' configurado")
+        self.toastMessage.emit(self.strings["msg_effect_configured"].format(name=fx_name))
 
     # ------------------------------------------------------------------
     # Voice FX pads (padType 2). As in RØDE Unify / RØDECaster App, a pad can stack
@@ -4807,8 +5701,7 @@ class StateManager(QObject):
                 ("padActive", "bool:false"),
             ]
             self.executor.submit(self._send_pad_props, b_str, p_str, props, raw)
-        self.toastMessage.emit((f"Mixer pad '{name}' configured" if self._language == "en"
-                                else f"Pad de mezclador '{name}' configurado"))
+        self.toastMessage.emit(self.strings["msg_mixer_pad_configured"].format(name=name))
 
     # PAD.padMixerBackChannel<key> flags (Duo / Pro II). The Streamer X has no picker:
     # its Back Channel always pulls every audio device and Chat out of the stream mix.
@@ -4876,15 +5769,15 @@ class StateManager(QObject):
                 pad["name"] = "MIDI CC#1"
         self.padsChanged.emit()
         self.selectedPadChanged.emit()
-        is_en = (self._language == "en")
-        self.toastMessage.emit(f"Type: {ptype.upper()}" if is_en else f"Tipo: {ptype.upper()}")
+        label = self.strings.get("tab_" + ptype, ptype.upper())
+        self.toastMessage.emit(self.strings["msg_pad_type"].format(pad_type=label))
 
     @pyqtSlot()
     def refresh(self):
         self.monitor.scan_devices()
         if self._connected and not self._permission_error:
             self.executor.submit(self._sync_hardware_state)
-        self.toastMessage.emit("Syncing..." if self._language == "en" else "Sincronizando...")
+        self.toastMessage.emit(self.strings["msg_syncing"])
 
     @pyqtProperty(bool, notify=deviceConfigChanged)
     def streamerXUnifyInstalled(self):
@@ -4894,10 +5787,10 @@ class StateManager(QObject):
     def toggleStreamerXUnifyProfile(self):
         if StreamerXAudioRouter.is_unify_profile_installed():
             res = StreamerXAudioRouter.remove_unify_profile()
-            self.toastMessage.emit("UNIFY profile (PipeWire) disabled" if self._language == "en" else "Perfil UNIFY (PipeWire) desactivado")
+            self.toastMessage.emit(self.strings["msg_unify_off"])
         else:
             res = StreamerXAudioRouter.install_unify_profile()
-            self.toastMessage.emit("UNIFY profile (Multitrack PipeWire) enabled" if self._language == "en" else "Perfil UNIFY (Multipista PipeWire) activado")
+            self.toastMessage.emit(self.strings["msg_unify_on"])
         self.deviceConfigChanged.emit()
         return res
 
@@ -4953,12 +5846,7 @@ class StateManager(QObject):
             return
         if enabled == self.streamerXMultitrack:
             return
-        if self._language == "en":
-            self.toastMessage.emit("Switching Streamer X to USB multitrack mode..." if enabled
-                                   else "Switching Streamer X to USB stereo mode...")
-        else:
-            self.toastMessage.emit("Cambiando la Streamer X a modo multipista USB..." if enabled
-                                   else "Volviendo la Streamer X a modo estéreo USB...")
+        self.toastMessage.emit(self.strings["msg_switch_multitrack" if enabled else "msg_switch_stereo"])
 
         def do_switch():
             import time
@@ -4975,10 +5863,7 @@ class StateManager(QObject):
                 StreamerXAudioRouter.install_unify_profile()
             self._restore_streamer_x_self_monitor()
             self.deviceConfigChanged.emit()
-            if self._language == "en":
-                self.toastMessage.emit("Multitrack mode active: 9 USB channels" if enabled else "Standard stereo USB mode active")
-            else:
-                self.toastMessage.emit("Modo multipista activo: 9 canales por USB" if enabled else "Modo estéreo USB activo")
+            self.toastMessage.emit(self.strings["msg_multitrack_active" if enabled else "msg_stereo_active"])
 
         self.executor.submit(do_switch)
 
@@ -5420,7 +6305,7 @@ class StateManager(QObject):
                             name, value = a.split("=", 1)
                             self.bridge.run_cmd(["set-property", str(node), name, value])
                 self.executor.submit(do_apply)
-            msg = f"Perfil de voz '{hw['name']}' aplicado" if self._language == "es" else f"Voice profile '{hw['name']}' applied"
+            msg = self.strings["msg_voice_applied"].format(name=hw['name'])
             self.toastMessage.emit(msg)
             return
 
@@ -5434,14 +6319,8 @@ class StateManager(QObject):
                     self.setDspParameter(k, v)
             ch["active_preset"] = preset_name
             self.dspChanged.emit()
-            preset_labels = {
-                "broadcast": "Broadcast",
-                "podcast": "Podcast Studio",
-                "gaming": "Streaming / Gaming",
-                "neutral": "Neutro / Plano"
-            }
-            label = preset_labels.get(preset_name, preset_name)
-            msg = f"Perfil de voz '{label}' aplicado" if self._language == "es" else f"Voice profile '{label}' applied"
+            label = self.strings.get("preset_" + preset_name, preset_name)
+            msg = self.strings["msg_voice_applied"].format(name=label)
             self.toastMessage.emit(msg)
 
     def _refresh_dsp_from_device(self, children=None):
