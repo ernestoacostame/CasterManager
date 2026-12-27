@@ -46,7 +46,7 @@ Rectangle {
                     text: card.description
                     font.pixelSize: 10
                     color: "#8E8E93"
-                    elide: Text.ElideRight
+                    wrapMode: Text.WordWrap
                     Layout.fillWidth: true
                 }
             }

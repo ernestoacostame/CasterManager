@@ -56,6 +56,12 @@ Item {
         return defVal;
     }
 
+    function formatDecimal(value) {
+        return stateManager && stateManager.language === "de"
+            ? value.toLocaleString(Qt.locale("de"), "f", 1)
+            : value.toFixed(1);
+    }
+
     function s(key, fallback) {
         return (stateManager && stateManager.strings && stateManager.strings[key]) ? stateManager.strings[key] : fallback;
     }
@@ -148,10 +154,10 @@ Item {
                 Repeater {
                     model: {
                         var list = [
-                            {"id": "preamp",     "name": "Preamp",     "icon": "🎙️", "active": true},
+                            {"id": "preamp",     "name": root.s("audio_preamp_short", "Preamp"),     "icon": "🎙️", "active": true},
                             {"id": "hpf",        "name": "HPF",        "icon": "📉", "active": root.getVal("hpf_on", true)},
                             {"id": "gate",       "name": "Gate",       "icon": "🚪", "active": root.getVal("noise_gate_on", true)},
-                            {"id": "deesser",    "name": "De-Esser",   "icon": "🔕", "active": root.getVal("deesser_on", true)},
+                            {"id": "deesser",    "name": root.s("deesser", "De-Esser"), "icon": "🔕", "active": root.getVal("deesser_on", true)},
                             {"id": "compressor", "name": root.s("compressor", "Compresor"), "icon": "🗜️", "active": root.getVal("compressor_on", true)},
                             {"id": "eq",         "name": "EQ",         "icon": "🎚️", "active": root.getVal("eq_on", true)},
                             {"id": "exciter",    "name": "Exciter",    "icon": "✨", "active": root.getVal("aphex_on", true) && root.getVal("aphex_ae_mix", 0.5) > 0},
@@ -464,7 +470,7 @@ Item {
 
                                     RowLayout {
                                         Layout.fillWidth: true
-                                        Text { text: "Off"; font.pixelSize: 10; color: "#66666E" }
+                                        Text { text: root.s("audio_off", "Off"); font.pixelSize: 10; color: "#66666E" }
                                         Item { Layout.fillWidth: true }
                                         Text { text: root.s("macro_studio", "Estudio"); font.pixelSize: 10; color: "#66666E" }
                                         Item { Layout.fillWidth: true }
@@ -585,12 +591,12 @@ Item {
                             DspSlider {
                                 label: root.s("threshold", "Umbral")
                                 prop: "noise_gate_threshold"; defVal: 0.28
-                                format: function(v) { return (-60 + v * 50).toFixed(1) + " dB"; }
+                                format: function(v) { return root.formatDecimal(-60 + v * 50) + " dB"; }
                             }
                             DspSlider {
                                 label: root.s("range", "Rango")
                                 prop: "noise_gate_range"; defVal: 0.7
-                                format: function(v) { return (-80 + v * 60).toFixed(1) + " dB"; }
+                                format: function(v) { return root.formatDecimal(-80 + v * 60) + " dB"; }
                             }
                             RowLayout {
                                 Layout.fillWidth: true
@@ -616,7 +622,7 @@ Item {
                             DspSlider {
                                 label: root.s("threshold", "Umbral")
                                 prop: "deesser_threshold"; defVal: 0.65
-                                format: function(v) { return (-50 + v * 40).toFixed(1) + " dB"; }
+                                format: function(v) { return root.formatDecimal(-50 + v * 40) + " dB"; }
                             }
                             DspSlider {
                                 label: root.s("ratio", "Intensidad")
@@ -635,7 +641,7 @@ Item {
                             DspSlider {
                                 label: root.s("threshold", "Umbral")
                                 prop: "compressor_threshold"; defVal: 0.65
-                                format: function(v) { return (-40 + v * 40).toFixed(1) + " dB"; }
+                                format: function(v) { return root.formatDecimal(-40 + v * 40) + " dB"; }
                             }
                             RowLayout {
                                 Layout.fillWidth: true
@@ -643,12 +649,12 @@ Item {
                                 DspSlider {
                                     compact: true; label: root.s("ratio", "Ratio")
                                     prop: "compressor_ratio"; defVal: 0.4; stepSize: 0.05
-                                    format: function(v) { return (1.0 + v * 7.0).toFixed(1) + ":1"; }
+                                    format: function(v) { return root.formatDecimal(1.0 + v * 7.0) + ":1"; }
                                 }
                                 DspSlider {
                                     compact: true; label: root.s("makeup_gain", "Ganancia")
                                     prop: "compressor_gain"; defVal: 0.2
-                                    format: function(v) { return "+" + (v * 24.0).toFixed(1) + " dB"; }
+                                    format: function(v) { return "+" + root.formatDecimal(v * 24.0) + " dB"; }
                                 }
                             }
                             RowLayout {
@@ -678,7 +684,7 @@ Item {
                                     label: modelData.label
                                     prop: modelData.prop
                                     stepSize: 0.02
-                                    format: function(v) { let db = (v - 0.5) * 24.0; return (db > 0 ? "+" : "") + db.toFixed(1) + " dB"; }
+                                    format: function(v) { let db = (v - 0.5) * 24.0; return (db > 0 ? "+" : "") + root.formatDecimal(db) + " dB"; }
                                 }
                             }
                         }
@@ -695,15 +701,15 @@ Item {
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 12
-                                DspSlider { compact: true; label: "Mix";  prop: "aphex_ae_mix";  defVal: 0.5 }
-                                DspSlider { compact: true; label: "Tune"; prop: "aphex_ae_tune"; defVal: 0.5 }
+                                DspSlider { compact: true; label: root.s("mix", "Mix");  prop: "aphex_ae_mix";  defVal: 0.5 }
+                                DspSlider { compact: true; label: root.s("tune", "Tune"); prop: "aphex_ae_tune"; defVal: 0.5 }
                             }
                             Text { text: root.s("big_bottom", "Big Bottom™"); font.pixelSize: 11; font.bold: true; color: "#E0E0E0" }
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 12
-                                DspSlider { compact: true; accent: "#FF8C28"; label: "Drive"; prop: "aphex_bb_drive"; defVal: 0.5 }
-                                DspSlider { compact: true; accent: "#FF8C28"; label: "Tune";  prop: "aphex_bb_tune";  defVal: 0.35 }
+                                DspSlider { compact: true; accent: "#FF8C28"; label: root.s("drive", "Drive"); prop: "aphex_bb_drive"; defVal: 0.5 }
+                                DspSlider { compact: true; accent: "#FF8C28"; label: root.s("tune", "Tune");  prop: "aphex_bb_tune";  defVal: 0.35 }
                             }
                         }
                     }

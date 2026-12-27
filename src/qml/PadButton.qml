@@ -167,7 +167,7 @@ Item {
 
             Text {
                 anchors.centerIn: parent
-                text: root.padName || "Pad"
+                text: root.padName || (stateManager ? stateManager.strings.pad : "Pad")
                 font.pixelSize: 11
                 font.bold: true
                 color: "#FFFFFF"
@@ -214,7 +214,7 @@ Item {
         id: contextMenu
 
         MenuItem {
-            text: (stateManager && stateManager.language === "en") ? "Copy Pad" : "Copiar Pad"
+            text: stateManager ? stateManager.strings.pads_copy : "Copiar Pad"
             visible: root.padType !== "empty"
             onTriggered: {
                 if (stateManager) {
@@ -225,7 +225,7 @@ Item {
         }
 
         MenuItem {
-            text: (stateManager && stateManager.language === "en") ? "Paste Pad" : "Pegar Pad"
+            text: stateManager ? stateManager.strings.pads_paste : "Pegar Pad"
             enabled: stateManager ? stateManager.canPastePad : false
             onTriggered: {
                 if (stateManager) {
@@ -239,7 +239,7 @@ Item {
         }
 
         MenuItem {
-            text: (stateManager && stateManager.language === "en") ? "Clear Pad" : "Limpiar Pad"
+            text: stateManager ? stateManager.strings.pads_clear : "Limpiar Pad"
             visible: root.padType !== "empty"
             onTriggered: {
                 if (stateManager) {

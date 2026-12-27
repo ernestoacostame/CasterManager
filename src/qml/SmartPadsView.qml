@@ -6,6 +6,12 @@ import QtQuick.Dialogs
 Item {
     id: root
 
+    function formatDecimal(value) {
+        return stateManager && stateManager.language === "de"
+            ? value.toLocaleString(Qt.locale("de"), "f", 1)
+            : value.toFixed(1);
+    }
+
     property var selectedPad: stateManager ? stateManager.selectedPad : ({})
     // Editor tab. Follows the selected pad's real type; clicking a tab only switches the
     // view (the pad changes type when an option inside the tab is applied), and selecting
@@ -33,7 +39,7 @@ Item {
         id: fileDialog
         title: stateManager ? stateManager.strings.sound_dialog_title : "Seleccionar archivo de sonido para el Pad"
         nameFilters: (stateManager && stateManager.isStreamerX)
-            ? (stateManager && stateManager.language === "en" ? ["Streamer X Audio files (*.wav *.mp3)", "All files (*)"] : ["Archivos de audio Streamer X (*.wav *.mp3)", "Todos los archivos (*)"])
+            ? [stateManager.strings.pads_streamer_files, stateManager.strings.all_files_filter]
             : [stateManager ? stateManager.strings.audio_files_filter : "Archivos de audio (*.wav *.mp3 *.ogg *.flac *.aac)", stateManager ? stateManager.strings.all_files_filter : "Todos los archivos (*)"]
         onAccepted: {
             if (stateManager && selectedFile) {
@@ -268,7 +274,7 @@ Item {
                                         elide: Text.ElideMiddle
                                         font.pixelSize: 11
                                         color: "#D0D0D5"
-                                        text: (stateManager && stateManager.language === "en" ? "Audio file: " : "Archivo de audio: ")
+                                        text: (stateManager ? stateManager.strings.pads_audio_file : "Archivo de audio:") + " "
                                               + (root.selectedPad && root.selectedPad.file ? String(root.selectedPad.file).split("/").pop() : "")
                                     }
                                 }
@@ -677,7 +683,7 @@ Item {
                                         }
 
                                         Text {
-                                            text: (gainSlider.value > 0 ? "+" : "") + gainSlider.value.toFixed(1) + " dB"
+                                            text: (gainSlider.value > 0 ? "+" : "") + root.formatDecimal(gainSlider.value) + " dB"
                                             font.pixelSize: 12
                                             font.bold: true
                                             color: "#CBA158"
@@ -725,7 +731,7 @@ Item {
                                     RowLayout {
                                         spacing: 10
                                         Text {
-                                            text: stateManager && stateManager.language === "en" ? "Mode:" : "Modo:"
+                                            text: stateManager ? stateManager.strings.pads_mode : "Modo:"
                                             font.pixelSize: 13
                                             font.bold: true
                                             color: "#FFFFFF"
@@ -734,8 +740,8 @@ Item {
                                             spacing: 6
                                             Repeater {
                                                 model: [
-                                                    {"v": 1, "t": stateManager && stateManager.language === "en" ? "Latching" : "Enclavado"},
-                                                    {"v": 0, "t": stateManager && stateManager.language === "en" ? "Momentary" : "Momentáneo"}
+                                                    {"v": 1, "t": stateManager ? stateManager.strings.pads_latching : "Enclavado"},
+                                                    {"v": 0, "t": stateManager ? stateManager.strings.pads_momentary : "Momentáneo"}
                                                 ]
                                                 Rectangle {
                                                     readonly property bool sel: root.fxTriggerMode === modelData.v
@@ -766,7 +772,7 @@ Item {
                                         visible: !(stateManager && stateManager.isStreamerX)
                                         spacing: 10
                                         Text {
-                                            text: stateManager && stateManager.language === "en" ? "Microphone:" : "Micrófono:"
+                                            text: stateManager ? stateManager.strings.pads_microphone : "Micrófono:"
                                             font.pixelSize: 13
                                             font.bold: true
                                             color: "#FFFFFF"
@@ -811,9 +817,7 @@ Item {
                                 wrapMode: Text.WordWrap
                                 font.pixelSize: 12
                                 color: "#8E929E"
-                                text: stateManager && stateManager.language === "en"
-                                      ? "Turn on one or several effects: they all apply together while the pad is active."
-                                      : "Activa uno o varios efectos: se aplican todos juntos mientras el pad está activo."
+                                text: stateManager ? stateManager.strings.pads_fx_desc : ""
                             }
 
                             // 2-column Stackable Voice Effects Grid matching official hardware layout
@@ -825,25 +829,25 @@ Item {
 
                                 Repeater {
                                     model: [
-                                        {"on": "reverbOn", "name": "Reverb", "icon": "🏛️", "h": 136,
+                                        {"on": "reverbOn", "name": stateManager ? stateManager.strings.pads_reverb : "Reverb", "icon": "🏛️", "h": 136,
                                          "params": [
-                                            {"p": "reverbMix", "l": "Level", "lEs": "Nivel", "d": 0.5, "f": 0, "t": 1, "k": "pct"},
-                                            {"p": "reverbModel", "l": "Size", "lEs": "Tamaño", "d": 0.6, "f": 0, "t": 1, "k": "size"}]},
+                                            {"p": "reverbMix", "l": stateManager ? stateManager.strings.pads_level : "Nivel", "d": 0.5, "f": 0, "t": 1, "k": "pct"},
+                                            {"p": "reverbModel", "l": stateManager ? stateManager.strings.pads_size : "Tamaño", "d": 0.6, "f": 0, "t": 1, "k": "size"}]},
                                         {"on": "echoOn", "name": "Echo", "icon": "🔊", "h": 136,
                                          "params": [
-                                            {"p": "echoMix", "l": "Level", "lEs": "Nivel", "d": 0.5, "f": 0, "t": 1, "k": "pct"},
-                                            {"p": "echoDelay", "l": "Delay", "lEs": "Retardo", "d": 0.165, "f": 0, "t": 1, "k": "pct"},
-                                            {"p": "echoDecay", "l": "Decay", "lEs": "Caída", "d": 0.5, "f": 0, "t": 1, "k": "pct"}]},
-                                        {"on": "distortionOn", "name": "Megaphone", "icon": "📢", "h": 86,
+                                            {"p": "echoMix", "l": stateManager ? stateManager.strings.pads_level : "Nivel", "d": 0.5, "f": 0, "t": 1, "k": "pct"},
+                                            {"p": "echoDelay", "l": stateManager ? stateManager.strings.pads_delay : "Retardo", "d": 0.165, "f": 0, "t": 1, "k": "pct"},
+                                            {"p": "echoDecay", "l": stateManager ? stateManager.strings.pads_decay : "Caída", "d": 0.5, "f": 0, "t": 1, "k": "pct"}]},
+                                        {"on": "distortionOn", "name": stateManager ? stateManager.strings.pads_megaphone : "Megaphone", "icon": "📢", "h": 86,
                                          "params": [
-                                            {"p": "distortionIntensity", "l": "Intensity", "lEs": "Intensidad", "d": 0.7, "f": 0, "t": 1, "k": "pct"}]},
-                                        {"on": "robotOn", "name": "Robot", "icon": "🤖", "h": 86,
+                                            {"p": "distortionIntensity", "l": stateManager ? stateManager.strings.pads_intensity : "Intensidad", "d": 0.7, "f": 0, "t": 1, "k": "pct"}]},
+                                        {"on": "robotOn", "name": stateManager ? stateManager.strings.pads_robot : "Robot", "icon": "🤖", "h": 86,
                                          "params": []},
-                                        {"on": "voiceDisguiseOn", "name": "Voice Disguise", "icon": "🎭", "h": 86,
+                                        {"on": "voiceDisguiseOn", "name": stateManager ? stateManager.strings.pads_voice_disguise : "Voice Disguise", "icon": "🎭", "h": 86,
                                          "params": []},
-                                        {"on": "pitchShiftOn", "name": "Pitch Shift", "icon": "🎼", "h": 86,
+                                        {"on": "pitchShiftOn", "name": stateManager ? stateManager.strings.pads_pitch_shift : "Pitch Shift", "icon": "🎼", "h": 86,
                                          "params": [
-                                            {"p": "pitchShiftSemitones", "l": "Semitones", "lEs": "Semitonos", "d": 7, "f": -12, "t": 12, "k": "st"}]}
+                                            {"p": "pitchShiftSemitones", "l": stateManager ? stateManager.strings.pads_semitones : "Semitonos", "d": 7, "f": -12, "t": 12, "k": "st"}]}
                                     ]
 
                                     Rectangle {
@@ -925,10 +929,10 @@ Item {
                                                     opacity: fxCard.active ? 1.0 : 0.45
 
                                                     Text {
-                                                        text: stateManager && stateManager.language === "en" ? modelData.l : modelData.lEs
+                                                        text: modelData.l
                                                         font.pixelSize: 11
                                                         color: "#8E929E"
-                                                        Layout.preferredWidth: 60
+                                                        Layout.preferredWidth: Math.max(60, implicitWidth)
                                                     }
 
                                                     Slider {
@@ -979,7 +983,7 @@ Item {
                                                         color: fxCard.active ? (modelData.k === "st" ? "#CBA158" : "#B8BDC8") : "#606470"
                                                         Layout.preferredWidth: 44
                                                         horizontalAlignment: Text.AlignRight
-                                                        text: modelData.k === "st" ? ((fxSlider.value > 0 ? "+" : "") + fxSlider.value.toFixed(1))
+                                                        text: modelData.k === "st" ? ((fxSlider.value > 0 ? "+" : "") + root.formatDecimal(fxSlider.value))
                                                               : modelData.k === "size" ? ["S", "M", "L", "XL", "XXL"][Math.round(fxSlider.value * 4)]
                                                               : Math.round(fxSlider.value * 100) + "%"
                                                     }
@@ -1019,15 +1023,15 @@ Item {
                                     spacing: 10
 
                                     Text {
-                                        text: stateManager && stateManager.language === "en" ? "Mode:" : "Modo:"
+                                        text: stateManager ? stateManager.strings.pads_mode : "Modo:"
                                         font.pixelSize: 12; font.bold: true; color: "#FFFFFF"
                                     }
 
                                     Row {
                                         spacing: 4
                                         Repeater {
-                                            model: [{"v": 1, "t": stateManager && stateManager.language === "en" ? "Latching" : "Enclavado"},
-                                                    {"v": 0, "t": stateManager && stateManager.language === "en" ? "Momentary" : "Momentáneo"}]
+                                            model: [{"v": 1, "t": stateManager ? stateManager.strings.pads_latching : "Enclavado"},
+                                                    {"v": 0, "t": stateManager ? stateManager.strings.pads_momentary : "Momentáneo"}]
                                             Rectangle {
                                                 readonly property bool sel: Boolean(root.selectedPad) && (root.selectedPad.mixer_trigger === undefined ? 0 : root.selectedPad.mixer_trigger) === modelData.v
                                                 width: mtText.implicitWidth + 20
@@ -1067,7 +1071,7 @@ Item {
                                             font.pixelSize: 10
                                             font.bold: true
                                             color: "#CBA158"
-                                            text: (root.selectedPad && root.selectedPad.name) ? root.selectedPad.name : "Mixer"
+                                            text: (root.selectedPad && root.selectedPad.name) ? root.selectedPad.name : (stateManager ? stateManager.strings.tab_mixer : "Mixer")
                                         }
                                     }
                                 }
@@ -1078,10 +1082,10 @@ Item {
                                 // fired the Censor tone and reset the unit, and it is untested on Duo / Pro II.
                                 // Streamer X (RØDE Unify): Censor, Fade In/Out and Ducking only
                                 model: [
-                                    {"mode": 0, "name": "Censor", "desc": (stateManager && stateManager.language === "en" ? "While pressed, a sound plays and all channels are muted" : "Mientras lo pulsas suena un pitido y se silencian todos los canales"), "icon": "🔇"},
-                                    {"mode": 1, "name": "Trash Talk", "desc": (stateManager && stateManager.language === "en" ? "Mutes the audio sent to remote guests, so they can't hear you" : "Silencia el audio que se envía a los invitados remotos para que no te escuchen"), "icon": "🗣️"},
-                                    {"mode": 2, "name": "Fade In/Out", "desc": (stateManager && stateManager.language === "en" ? "Fades all channels out; pressing again fades them back in" : "Funde todos los canales a silencio; al pulsarlo otra vez vuelven a entrar"), "icon": "🌗"},
-                                    {"mode": 4, "name": "Ducking", "desc": (stateManager && stateManager.language === "en" ? "While active, other channels drop whenever the microphone picks up sound" : "Mientras está activo, baja los demás canales cada vez que el micrófono capta sonido"), "icon": "📉"}
+                                    {"mode": 0, "name": stateManager ? stateManager.strings.pads_censor : "Censor", "desc": (stateManager ? stateManager.strings.pads_censor_desc : ""), "icon": "🔇"},
+                                    {"mode": 1, "name": "Trash Talk", "desc": (stateManager ? stateManager.strings.pads_trash_talk_desc : ""), "icon": "🗣️"},
+                                    {"mode": 2, "name": stateManager ? stateManager.strings.pads_fade : "Fade In/Out", "desc": (stateManager ? stateManager.strings.pads_fade_desc : ""), "icon": "🌗"},
+                                    {"mode": 4, "name": "Ducking", "desc": (stateManager ? stateManager.strings.pads_ducking_desc : ""), "icon": "📉"}
                                 ].filter(function(m) { return !(stateManager && stateManager.isStreamerX && m.mode === 1); })
 
                                 Rectangle {
@@ -1142,7 +1146,7 @@ Item {
                                     anchors.margins: 14
                                     spacing: 8
                                     Text {
-                                        text: stateManager && stateManager.language === "en" ? "Back Channel participants (Microphone 1 is always included)" : "Participantes del Back Channel (el Micrófono 1 siempre está incluido)"
+                                        text: stateManager ? stateManager.strings.pads_back_channel : ""
                                         font.pixelSize: 13; font.bold: true; color: "#FFFFFF"
                                         wrapMode: Text.WordWrap; Layout.fillWidth: true
                                     }
@@ -1196,11 +1200,11 @@ Item {
                                         Layout.fillWidth: true
                                         spacing: 2
                                         Text {
-                                            text: stateManager && stateManager.language === "en" ? "Exclude microphone from the fade" : "Excluir el micrófono del fundido"
+                                            text: stateManager ? stateManager.strings.pads_keep_mic : "Excluir el micrófono del fundido"
                                             font.pixelSize: 13; font.bold: true; color: "#FFFFFF"
                                         }
                                         Text {
-                                            text: stateManager && stateManager.language === "en" ? "Your voice stays live while everything else fades out" : "Tu voz sigue sonando mientras todo lo demás se funde a silencio"
+                                            text: stateManager ? stateManager.strings.pads_keep_mic_desc : ""
                                             font.pixelSize: 11; color: "#9A9A9E"
                                         }
                                     }
@@ -1237,13 +1241,11 @@ Item {
                                             Layout.fillWidth: true
                                             spacing: 2
                                             Text {
-                                                text: stateManager && stateManager.language === "en" ? "Ducking depth" : "Profundidad del Ducking"
+                                                text: stateManager ? stateManager.strings.pads_ducking_depth : "Profundidad del Ducking"
                                                 font.pixelSize: 14; font.bold: true; color: "#FFFFFF"
                                             }
                                             Text {
-                                                text: stateManager && stateManager.language === "en"
-                                                      ? "How much the other channels drop when a Ducking pad is active and the microphone picks up sound. Off = no attenuation."
-                                                      : "Cuánto bajan los demás canales cuando un pad de Ducking está activo y el micrófono capta sonido. Desactivado = sin atenuación."
+                                                text: stateManager ? stateManager.strings.pads_ducking_depth_desc : ""
                                                 font.pixelSize: 11; color: "#9A9A9E"; wrapMode: Text.WordWrap; Layout.fillWidth: true
                                             }
                                         }
@@ -1297,24 +1299,24 @@ Item {
                                     anchors.margins: 14
                                     spacing: 14
 
-                                    Text { text: (stateManager && stateManager.language === "en" ? "USB MIDI Command" : "Comando MIDI USB"); font.pixelSize: 14; font.bold: true; color: "#FFFFFF" }
+                                    Text { text: (stateManager ? stateManager.strings.pads_midi_command : "Comando MIDI USB"); font.pixelSize: 14; font.bold: true; color: "#FFFFFF" }
 
                                     RowLayout {
-                                        Text { text: (stateManager && stateManager.language === "en" ? "Message Type:" : "Tipo de Mensaje:"); font.pixelSize: 12; color: "#8E8E93"; Layout.preferredWidth: 140 }
+                                        Text { text: (stateManager ? stateManager.strings.pads_message_type : "Tipo de Mensaje:"); font.pixelSize: 12; color: "#8E8E93"; Layout.preferredWidth: 140 }
                                         Row {
                                             spacing: 8
-                                            Rectangle { width: 90; height: 30; radius: 6; color: "#CBA158"; Text { anchors.centerIn: parent; text: "Control (CC)"; font.pixelSize: 11; font.bold: true; color: "#121214" } }
-                                            Rectangle { width: 90; height: 30; radius: 6; color: "#28282E"; Text { anchors.centerIn: parent; text: (stateManager && stateManager.language === "en" ? "Note" : "Nota (Note)"); font.pixelSize: 11; color: "#D0D0D0" } }
+                                            Rectangle { width: 90; height: 30; radius: 6; color: "#CBA158"; Text { anchors.centerIn: parent; text: stateManager ? stateManager.strings.pads_cc : "Control (CC)"; font.pixelSize: 11; font.bold: true; color: "#121214" } }
+                                            Rectangle { width: 90; height: 30; radius: 6; color: "#28282E"; Text { anchors.centerIn: parent; text: (stateManager ? stateManager.strings.pads_note : "Nota (Note)"); font.pixelSize: 11; color: "#D0D0D0" } }
                                         }
                                     }
 
                                     RowLayout {
-                                        Text { text: (stateManager && stateManager.language === "en" ? "MIDI Channel (1-16):" : "Canal MIDI (1-16):"); font.pixelSize: 12; color: "#8E8E93"; Layout.preferredWidth: 140 }
-                                        Text { text: (stateManager && stateManager.language === "en" ? "Channel 1" : "Canal 1"); font.pixelSize: 12; font.bold: true; color: "#FFFFFF" }
+                                        Text { text: (stateManager ? stateManager.strings.pads_midi_channel : "Canal MIDI (1-16):"); font.pixelSize: 12; color: "#8E8E93"; Layout.preferredWidth: 140 }
+                                        Text { text: (stateManager ? stateManager.strings.pads_channel_1 : "Canal 1"); font.pixelSize: 12; font.bold: true; color: "#FFFFFF" }
                                     }
 
                                     RowLayout {
-                                        Text { text: (stateManager && stateManager.language === "en" ? "Control / Note:" : "Control / Nota:"); font.pixelSize: 12; color: "#8E8E93"; Layout.preferredWidth: 140 }
+                                        Text { text: (stateManager ? stateManager.strings.pads_control_note : "Control / Nota:"); font.pixelSize: 12; color: "#8E8E93"; Layout.preferredWidth: 140 }
                                         Text { text: "#" + (stateManager ? (stateManager.selectedPadIndex + 1) : 1); font.pixelSize: 12; font.bold: true; color: "#CBA158" }
                                     }
                                 }

@@ -34,16 +34,9 @@ Item {
                 }
 
                 Text {
-                    text: {
-                        if (stateManager && stateManager.isPodMic) {
-                            return stateManager.language === "es"
-                                ? "Micrófono dinámico USB con procesamiento APHEX® integrado"
-                                : "USB dynamic microphone with built-in APHEX® processing";
-                        }
-                        return stateManager && stateManager.language === "es"
-                            ? "Selecciona una opción para gestionar tu consola"
-                            : "Select an option to manage your console";
-                    }
+                    text: stateManager
+                          ? (stateManager.isPodMic ? stateManager.strings.hub_podmic_desc : stateManager.strings.hub_console_desc)
+                          : "Select an option to manage your console"
                     font.pixelSize: 14
                     color: "#8E8E93"
                 }
@@ -118,9 +111,7 @@ Item {
 
                             Text {
                                 text: (stateManager && stateManager.isPodMic)
-                                      ? (stateManager.language === "es"
-                                         ? "Ganancia de preamp digital y control de mute por USB"
-                                         : "Digital preamp gain and USB mute control")
+                                      ? stateManager.strings.hub_podmic_setup
                                       : (stateManager ? stateManager.strings.hub_audio_setup_desc : "Faders, canales, enrutamiento y vúmetros en vivo")
                                 font.pixelSize: 12
                                 color: "#9A9A9E"
@@ -205,9 +196,7 @@ Item {
 
                             Text {
                                 text: (stateManager && stateManager.isPodMic)
-                                      ? (stateManager.language === "es"
-                                         ? "VoxLab™, Filtro Paso Alto, Puerta de Ruido, Compresor y APHEX®"
-                                         : "VoxLab™, High-Pass Filter, Noise Gate, Compressor and APHEX®")
+                                      ? stateManager.strings.hub_podmic_processing
                                       : (stateManager ? stateManager.strings.hub_audio_processing_desc : "Efectos APHEX®, Puerta de Ruido, Compresor, HPF, De-Esser y EQ")
                                 font.pixelSize: 12
                                 color: "#9A9A9E"
@@ -292,9 +281,7 @@ Item {
 
                             Text {
                                 text: (stateManager && stateManager.isPodMic)
-                                      ? (stateManager.language === "es"
-                                         ? "Salida de auriculares, versión de firmware y sistema"
-                                         : "Headphone output, firmware version and system")
+                                      ? stateManager.strings.hub_podmic_config
                                       : (stateManager ? stateManager.strings.hub_device_config_desc : "Salidas, pantalla, brillo, vúmetros y sistema")
                                 font.pixelSize: 12
                                 color: "#9A9A9E"

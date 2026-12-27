@@ -17,6 +17,10 @@ Item {
         }
     }
 
+    readonly property var headphoneTypes: stateManager
+        ? ["RØDE NTH-100", stateManager.strings.config_high_sensitivity, stateManager.strings.config_low_sensitivity]
+        : []
+
     readonly property var hoursList: ["00","01","02","03","04","05","06","07","08","09","10","11","12","13","14","15","16","17","18","19","20","21","22","23"]
     readonly property var minutesList: ["00","01","02","03","04","05","06","07","08","09","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28","29","30","31","32","33","34","35","36","37","38","39","40","41","42","43","44","45","46","47","48","49","50","51","52","53","54","55","56","57","58","59"]
 
@@ -433,7 +437,7 @@ Item {
                                 text: "🎧 " + (stateManager && stateManager.isStreamerX 
                                       ? (stateManager ? stateManager.strings.hp_front_output : "Salida de Auriculares (Frontal TRRS 3.5mm)") 
                                       : (stateManager && stateManager.isPodMic
-                                         ? (stateManager.language === "en" ? "Headphone Output (3.5mm Zero-Latency)" : "Salida de Auriculares (3.5mm Latencia Cero)")
+                                         ? stateManager.strings.config_podmic_headphones
                                          : (stateManager ? stateManager.strings.headphones : "Auriculares")))
                                 font.pixelSize: 15
                                 font.bold: true
@@ -446,9 +450,7 @@ Item {
                                 wrapMode: Text.WordWrap
                                 font.pixelSize: 12
                                 color: "#9A9A9E"
-                                text: (stateManager && stateManager.language === "en")
-                                      ? "The RØDE PodMic USB includes a 3.5mm zero-latency monitoring output with dedicated rotary volume control directly on the microphone."
-                                      : "El RØDE PodMic USB incluye una salida de auriculares de 3.5 mm con monitoreo de latencia cero y control de volumen rotatorio integrado en el micrófono."
+                                text: stateManager ? stateManager.strings.config_podmic_headphones_desc : ""
                             }
 
                             // Headphone 1 (or Main Headphone for Streamer X)
@@ -468,9 +470,9 @@ Item {
                                 Row {
                                     spacing: 8
                                     Repeater {
-                                        model: ["RØDE NTH-100", "High Sensitivity", "Low Sensitivity"]
+                                        model: root.headphoneTypes
                                         Rectangle {
-                                            width: 130
+                                            width: Math.max(130, hp1Label.implicitWidth + 20)
                                             height: 32
                                             radius: 6
                                             color: (stateManager && stateManager.headphone1Type === index) ? "#CBA158" : "#28282E"
@@ -478,6 +480,7 @@ Item {
                                             border.width: 1
 
                                             Text {
+                                                id: hp1Label
                                                 anchors.centerIn: parent
                                                 text: modelData
                                                 font.pixelSize: 11
@@ -514,9 +517,9 @@ Item {
                                 Row {
                                     spacing: 8
                                     Repeater {
-                                        model: ["RØDE NTH-100", "High Sensitivity", "Low Sensitivity"]
+                                        model: root.headphoneTypes
                                         Rectangle {
-                                            width: 130
+                                            width: Math.max(130, hp2Label.implicitWidth + 20)
                                             height: 32
                                             radius: 6
                                             color: (stateManager && stateManager.headphone2Type === index) ? "#CBA158" : "#28282E"
@@ -524,6 +527,7 @@ Item {
                                             border.width: 1
 
                                             Text {
+                                                id: hp2Label
                                                 anchors.centerIn: parent
                                                 text: modelData
                                                 font.pixelSize: 11
@@ -669,7 +673,7 @@ Item {
                                     color: (stateManager && !stateManager.listenPrefader) ? "#CBA158" : "#28282E"
                                     Text {
                                         anchors.centerIn: parent
-                                        text: "After-Fader"
+                                        text: stateManager ? stateManager.strings.config_after_fader : "After-Fader"
                                         font.pixelSize: 11
                                         font.bold: stateManager && !stateManager.listenPrefader
                                         color: (stateManager && !stateManager.listenPrefader) ? "#121214" : "#D0D0D0"
@@ -687,7 +691,7 @@ Item {
                                     color: (stateManager && stateManager.listenPrefader) ? "#CBA158" : "#28282E"
                                     Text {
                                         anchors.centerIn: parent
-                                        text: "Pre-Fader"
+                                        text: stateManager ? stateManager.strings.config_pre_fader : "Pre-Fader"
                                         font.pixelSize: 11
                                         font.bold: stateManager && stateManager.listenPrefader
                                         color: (stateManager && stateManager.listenPrefader) ? "#121214" : "#D0D0D0"
@@ -728,7 +732,7 @@ Item {
                             Row {
                                 spacing: 8
                                 Repeater {
-                                    model: ["Stereo Only", "Post-Fader", "Pre-Fader (Bypass)"]
+                                    model: !stateManager ? [] : [stateManager.strings.config_stereo_only, stateManager.strings.config_post_fader, stateManager.strings.config_pre_bypass]
                                     Rectangle {
                                         width: 120
                                         height: 32
@@ -1345,7 +1349,7 @@ Item {
 
                                         RowLayout {
                                             Text {
-                                                text: "Default"
+                                                text: stateManager ? stateManager.strings.config_meter_default : "Default"
                                                 font.pixelSize: 14
                                                 font.bold: true
                                                 color: (stateManager && !stateManager.broadcastMeters) ? "#CBA158" : "#FFFFFF"
@@ -1353,7 +1357,7 @@ Item {
                                             Item { Layout.fillWidth: true }
                                             Text {
                                                 visible: Boolean(stateManager && !stateManager.broadcastMeters)
-                                                text: stateManager && stateManager.language === "es" ? "✓ Activo" : "✓ Active"
+                                                text: stateManager ? stateManager.strings.config_meter_active : "✓ Active"
                                                 font.pixelSize: 11
                                                 font.bold: true
                                                 color: "#34C759"
@@ -1400,7 +1404,7 @@ Item {
                                             Item { Layout.fillWidth: true }
                                             Text {
                                                 visible: Boolean(stateManager && stateManager.broadcastMeters)
-                                                text: stateManager && stateManager.language === "es" ? "✓ Activo" : "✓ Active"
+                                                text: stateManager ? stateManager.strings.config_meter_active : "✓ Active"
                                                 font.pixelSize: 11
                                                 font.bold: true
                                                 color: "#34C759"
@@ -1452,7 +1456,7 @@ Item {
                             Row {
                                 spacing: 8
                                 Repeater {
-                                    model: ["Off", "Low", "Medium", "High"]
+                                    model: !stateManager ? [] : [stateManager.strings.audio_off, stateManager.strings.config_haptic_low, stateManager.strings.config_haptic_medium, stateManager.strings.config_haptic_high]
                                     Rectangle {
                                         width: 70
                                         height: 32
@@ -1519,14 +1523,14 @@ Item {
 
                         RowLayout {
                             Layout.fillWidth: true
-                            Text { text: "Firmware"; font.pixelSize: 13; color: "#8E8E93"; Layout.preferredWidth: 150 }
+                            Text { text: stateManager ? stateManager.strings.firmware : "Firmware"; font.pixelSize: 13; color: "#8E8E93"; Layout.preferredWidth: 150 }
                             Text { text: "v" + (stateManager ? stateManager.firmwareVersion : "1.7.7"); font.pixelSize: 13; font.bold: true; color: "#FFFFFF" }
                         }
 
                         RowLayout {
                             Layout.fillWidth: true
                             Text { text: stateManager ? stateManager.strings.serial_number : "Número de Serie"; font.pixelSize: 13; color: "#8E8E93"; Layout.preferredWidth: 150 }
-                            Text { text: stateManager && stateManager.serialNumber ? stateManager.serialNumber : "N/A"; font.pixelSize: 13; font.bold: true; color: "#FFFFFF" }
+                            Text { text: stateManager && stateManager.serialNumber ? stateManager.serialNumber : (stateManager ? stateManager.strings.config_not_available : "N/A"); font.pixelSize: 13; font.bold: true; color: "#FFFFFF" }
                         }
 
                         Rectangle {

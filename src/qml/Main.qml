@@ -22,8 +22,8 @@ ApplicationWindow {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 30
-        width: toastText.implicitWidth + 40
-        height: 38
+        width: Math.min(parent.width - 40, toastText.implicitWidth + 40)
+        height: Math.max(38, toastText.implicitHeight + 20)
         radius: 19
         color: "#2C2C30"
         border.color: "#CBA158"
@@ -34,6 +34,9 @@ ApplicationWindow {
 
         Text {
             id: toastText
+            width: parent.width - 40
+            wrapMode: Text.Wrap
+            horizontalAlignment: Text.AlignHCenter
             anchors.centerIn: parent
             text: ""
             font.pixelSize: 12
@@ -414,7 +417,8 @@ ApplicationWindow {
                             spacing: 8
 
                             Text {
-                                text: (stateManager && stateManager.isMicroSDMounted) ? "💾 MicroSD" : "💾 MicroSD (No montada)"
+                                text: "💾 " + (stateManager && !stateManager.isMicroSDMounted
+                                              ? stateManager.strings.sd_unmounted_short : "MicroSD")
                                 font.pixelSize: 11
                                 font.bold: true
                                 color: (stateManager && stateManager.isMicroSDMounted) ? "#CBA158" : "#66666E"
@@ -502,7 +506,7 @@ ApplicationWindow {
                         }
                         onClicked: {
                             if (stateManager) {
-                                if (showNameInput.text.trim()) {
+                                if (showNameInput.text.trim() && showNameInput.text.trim() !== stateManager.showName) {
                                     stateManager.updateShowName(showNameInput.text.trim());
                                 }
                                 stateManager.updateShowIcon(profileModalBox.selectedIconIdx);
@@ -628,76 +632,50 @@ ApplicationWindow {
                         spacing: 16
                         Layout.fillWidth: true
 
-                        // Spanish button
-                        Rectangle {
-                            Layout.fillWidth: true
-                            height: 52
-                            radius: 8
-                            color: (stateManager && stateManager.language === "es") ? "#2C271E" : (esHover.containsMouse ? "#2C2C32" : "#1A1A1D")
-                            border.color: (stateManager && stateManager.language === "es") ? "#CBA158" : "#323238"
-                            border.width: (stateManager && stateManager.language === "es") ? 2 : 1
+                        Repeater {
+                            model: [
+                                { code: "es", flag: "🇪🇸", name: stateManager ? stateManager.strings.spanish : "Español" },
+                                { code: "en", flag: "🇬🇧", name: stateManager ? stateManager.strings.english : "English" },
+                                { code: "de", flag: "🇩🇪", name: stateManager ? stateManager.strings.german : "Deutsch" }
+                            ]
 
-                            RowLayout {
-                                anchors.centerIn: parent
-                                spacing: 10
+                            delegate: Rectangle {
+                                id: languageButton
+                                required property var modelData
+                                readonly property bool selected: !!stateManager && stateManager.language === modelData.code
+                                Layout.fillWidth: true
+                                Layout.preferredWidth: 120
+                                Layout.preferredHeight: 52
+                                radius: 8
+                                color: selected ? "#2C271E" : (languageHover.containsMouse ? "#2C2C32" : "#1A1A1D")
+                                border.color: selected ? "#CBA158" : "#323238"
+                                border.width: selected ? 2 : 1
 
-                                Text {
-                                    text: "🇪🇸"
-                                    font.pixelSize: 20
+                                RowLayout {
+                                    anchors.centerIn: parent
+                                    spacing: 8
+
+                                    Text {
+                                        text: languageButton.modelData.flag
+                                        font.pixelSize: 20
+                                    }
+
+                                    Text {
+                                        text: languageButton.modelData.name
+                                        font.pixelSize: 13
+                                        font.weight: languageButton.selected ? Font.Bold : Font.Normal
+                                        color: languageButton.selected ? "#FFFFFF" : "#C8C8CC"
+                                    }
                                 }
 
-                                Text {
-                                    text: "Español"
-                                    font.pixelSize: 13
-                                    font.weight: (stateManager && stateManager.language === "es") ? Font.Bold : Font.Normal
-                                    color: (stateManager && stateManager.language === "es") ? "#FFFFFF" : "#C8C8CC"
-                                }
-                            }
-
-                            MouseArea {
-                                id: esHover
-                                anchors.fill: parent
-                                hoverEnabled: true
-                                cursorShape: Qt.PointingHandCursor
-                                onClicked: {
-                                    if (stateManager) stateManager.setLanguage("es");
-                                }
-                            }
-                        }
-
-                        // English button
-                        Rectangle {
-                            Layout.fillWidth: true
-                            height: 52
-                            radius: 8
-                            color: (stateManager && stateManager.language === "en") ? "#2C271E" : (enHover.containsMouse ? "#2C2C32" : "#1A1A1D")
-                            border.color: (stateManager && stateManager.language === "en") ? "#CBA158" : "#323238"
-                            border.width: (stateManager && stateManager.language === "en") ? 2 : 1
-
-                            RowLayout {
-                                anchors.centerIn: parent
-                                spacing: 10
-
-                                Text {
-                                    text: "🇬🇧"
-                                    font.pixelSize: 20
-                                }
-
-                                Text {
-                                    text: "English"
-                                    font.pixelSize: 13
-                                    font.weight: (stateManager && stateManager.language === "en") ? Font.Bold : Font.Normal
-                                    color: (stateManager && stateManager.language === "en") ? "#FFFFFF" : "#C8C8CC"
-                                }
-                            }
-
-                            MouseArea {
-                                id: enHover
-                                anchors.fill: parent
-                                hoverEnabled: true
-                                cursorShape: Qt.PointingHandCursor
-                                onClicked: {
-                                    if (stateManager) stateManager.setLanguage("en");
+                                MouseArea {
+                                    id: languageHover
+                                    anchors.fill: parent
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: {
+                                        if (stateManager) stateManager.setLanguage(languageButton.modelData.code);
+                                    }
                                 }
                             }
                         }

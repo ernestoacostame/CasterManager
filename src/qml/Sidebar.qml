@@ -32,7 +32,7 @@ Rectangle {
                 Layout.fillWidth: true
 
                 Text {
-                    text: (stateManager && stateManager.language === "es" ? "Dispositivos RØDE (" : "RØDE Devices (") + (stateManager && stateManager.connectedDevices ? stateManager.connectedDevices.length : 0) + ")"
+                    text: (stateManager ? stateManager.strings.sidebar_devices : "RØDE Devices") + " (" + (stateManager && stateManager.connectedDevices ? stateManager.connectedDevices.length : 0) + ")"
                     font.pixelSize: 11
                     font.bold: true
                     color: "#A0A0A5"
@@ -128,7 +128,7 @@ Rectangle {
                                             text: (stateManager && stateManager.connected && devCard.hasRealDevice)
                                                   ? (devCard.isSelectedDevice 
                                                      ? (stateManager ? stateManager.strings.connected : "Conectada") 
-                                                     : (stateManager && stateManager.language === "es" ? "Disponible" : "Available"))
+                                                     : (stateManager ? stateManager.strings.sidebar_available : "Available"))
                                                   : (stateManager ? stateManager.strings.disconnected : "Desconectada")
                                             font.pixelSize: 10
                                             color: (stateManager && stateManager.connected && devCard.hasRealDevice) ? "#34C759" : "#FF453A"
@@ -150,8 +150,8 @@ Rectangle {
                                         Text {
                                             anchors.centerIn: parent
                                             text: devCard.isSelectedDevice 
-                                                  ? (stateManager && stateManager.language === "es" ? "ACTIVA" : "ACTIVE")
-                                                  : (stateManager && stateManager.language === "es" ? "CAMBIAR" : "SWITCH")
+                                                  ? (stateManager ? stateManager.strings.sidebar_active : "ACTIVE")
+                                                  : (stateManager ? stateManager.strings.sidebar_switch : "SWITCH")
                                             font.pixelSize: 8
                                             font.bold: true
                                             color: devCard.isSelectedDevice ? "#CBA158" : "#A0A0A5"
@@ -351,7 +351,7 @@ Rectangle {
 
                         Text {
                             text: !sdCardEntry.hasCard
-                                  ? (stateManager && stateManager.language === "es" ? "No insertada" : "Not inserted")
+                                  ? (stateManager ? stateManager.strings.sidebar_no_sd : "Not inserted")
                                   : (stateManager ? stateManager.strings.removable_storage : "Removable Storage")
                             font.pixelSize: 10
                             color: sdCardEntry.hasCard ? "#8E8E93" : "#55555C"

@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="#castermanager">English</a> | <a href="#castermanager-español">Español</a>
+  <a href="#castermanager">English</a> | <a href="#castermanager-español">Español</a> | <a href="#castermanager-deutsch">Deutsch</a>
 </p>
 
 <p align="center">
@@ -116,8 +116,8 @@
   - Optional **Beta Firmware Channel** toggle to test early pre-release builds published by RØDE.
   - Safe firmware status detection for Streamer X and PodMic USB.
 
-### 🌐 Bilingual Interface & Desktop Polish
-- **i18n Support:** Fully translated interface in **English** and **Spanish** with instant switching and persistent `QSettings`.
+### 🌐 Multilingual Interface & Desktop Integration
+- **i18n Support:** Fully translated interface in **English**, **Spanish** and **German** with instant switching and persistent `QSettings`.
 - **System Desktop Integration:** Complete XDG hicolor icon theme (16x16 up to 256x256 + scalable SVG) and Wayland/X11 taskbar integration.
 - **Anti-Freeze Daemon (`castermanager-drain`):** High-performance systemd background daemon that drains USB HID queues continuously, preventing firmware lockups even when the GUI is closed.
 
@@ -256,7 +256,7 @@ This project is licensed under the [MIT License](LICENSE).
 </p>
 
 <p align="center">
-  <a href="#castermanager">English</a> | <a href="#castermanager-español">Español</a>
+  <a href="#castermanager">English</a> | <a href="#castermanager-español">Español</a> | <a href="#castermanager-deutsch">Deutsch</a>
 </p>
 
 <p align="center">
@@ -354,8 +354,8 @@ This project is licensed under the [MIT License](LICENSE).
   - Selector opcional de **Canal de Firmware Beta** para probar versiones previas publicadas por RØDE.
   - Detección segura de estado de firmware para Streamer X y PodMic USB.
 
-### 🌐 Soporte Bilingüe e Integración con el Escritorio
-- **Idiomas:** Interfaz completa en **Español** e **Inglés**, configurable desde la ventana de ajustes y guardada con persistencia en `QSettings`.
+### 🌐 Interfaz Multilingüe e Integración con el Escritorio
+- **Idiomas:** Interfaz completa en **Español**, **Inglés** y **Alemán**, configurable desde la ventana de ajustes y guardada con persistencia en `QSettings`.
 - **Integración XDG:** Icono nativo en todas las resoluciones estándar de `hicolor` (16x16 hasta 256x256 + SVG vectorial) compatible con Wayland y X11.
 - **Demonio Anti-Bloqueo (`castermanager-drain`):** Servicio systemd en segundo plano que consume los reportes HID 24/7 con ~0% de CPU, garantizando que el firmware nunca se bloquee.
 
@@ -479,3 +479,270 @@ CasterManager es un proyecto de código abierto independiente y no está afiliad
 ## Licencia
 
 Este proyecto está distribuido bajo la licencia [MIT](LICENSE).
+
+---
+---
+
+# CasterManager (Deutsch)
+
+<p align="center">
+  <img src="assets/app_icon.png" width="96" height="96" alt="Logo von CasterManager" />
+</p>
+
+<p align="center">
+  <strong>RØDECaster Duo, RØDECaster Pro II, Streamer X und PodMic USB unter Linux einrichten und steuern</strong>
+</p>
+
+<p align="center">
+  <a href="#castermanager">English</a> | <a href="#castermanager-español">Español</a> | <a href="#castermanager-deutsch">Deutsch</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Plattform-Linux-orange.svg" alt="Plattform Linux" />
+  <img src="https://img.shields.io/badge/UI-Qt%206%20%7C%20QML-41cd52.svg" alt="Qt 6 / QML" />
+  <img src="https://img.shields.io/badge/Sprachen-Python%20%2F%20Rust-blue.svg" alt="Python / Rust" />
+  <img src="https://img.shields.io/badge/Lizenz-MIT-yellow.svg" alt="Lizenz MIT" />
+</p>
+
+---
+
+## Überblick
+
+Mit **CasterManager** kannst du dein Mikrofon oder Mischpult direkt unter Linux einrichten. Je nach Gerät regelst du die Eingangsverstärkung, mischst einzelne Kanäle, bearbeitest den Klang deiner Stimme oder belegst die SMART Pads. Aufnahmen vom RØDECaster kannst du über USB auf deinen Rechner übertragen.
+
+Die Oberfläche basiert auf Qt 6, PyQt6 und QML. Für die Mischpulte und den Streamer X nutzt CasterManager das in Rust geschriebene Programm `rcp2-cli`. Mit dem PodMic USB kommuniziert die Anwendung direkt über USB HID.
+
+### Auf Deutsch umstellen
+
+Öffne über das Zahnrad oben rechts die Einstellungen. Wähle **Deutsch** und klicke auf **Schließen**. CasterManager übernimmt die Sprache sofort und merkt sich die Auswahl für den nächsten Start.
+
+[Installation unter Linux](#installation-unter-linux) · [Unterstützte Geräte](#unterstützte-geräte) · [PodMic USB einrichten](#podmic-usb-einrichten) · [Bekannte Einschränkungen](#bekannte-einschränkungen)
+
+---
+
+## Funktionen
+
+### 🎚️ Live Mixer und Fader
+
+CasterManager zeigt die Pegel der einzelnen Kanäle an und gleicht die Fader mit dem Mischpult ab. **PHYS** kennzeichnet einen Fader am Gerät, **VIRT** einen virtuellen Fader. So kannst du auch die Lautstärke für SMART Pads, Bluetooth und Sprachchat direkt am Rechner regeln.
+
+* Mit **STUMM** schaltest du einen Kanal stumm. Mit **SOLO** hörst du ihn einzeln ab.
+* Unter **Kopfhörer (Submix)** wählst du den gewünschten Kopfhörerausgang. Beim Duo stehen zwei Ausgänge zur Verfügung, beim Pro II vier. Du kannst den Pegel einzelner Kanäle unabhängig vom Hauptmix ändern, Kanäle stummschalten oder wieder mit dem Hauptmix koppeln. **Hauptmix übernehmen** setzt den gesamten Kopfhörermix zurück.
+* Um eine Eingangsquelle zu ändern, wählst du unter **Audioeinstellungen** zuerst den Kanal und dann eine der verfügbaren Quellen aus.
+
+### Eingangsquellen für Duo und Pro II
+
+* Mikrofone und Instrumente an den Kombibuchsen von Neutrik, bei geeigneten Eingängen mit 48 V Phantomspeisung
+* Die beiden integrierten Funkempfänger der Serie IV beim Duo
+* USB 1 Audio für den Hauptmix mit 24 Bit und 48 kHz, USB 1 Chat mit automatischem Mix Minus und USB 2 Audio für ein zweites Gerät
+* Bluetooth für Stereoton und Anrufe, der interne Audioplayer der SMART Pads und ein Headset mit TRRS Anschluss
+
+### ✨ Klangbearbeitung mit DSP, APHEX® und VoxLab™
+
+Öffne **Klangbearbeitung** und wähle den gewünschten Eingang. Die Signalkette zeigt, welche Prozessoren aktiv sind.
+
+* **VoxLab™** bietet drei Regler für deine Stimme. **Tiefe** gibt den Bässen mehr Fülle, **Brillanz** betont die Höhen und **Druck** steuert die Kompression. Über die Stimmprofile kannst du passende Voreinstellungen auswählen.
+* Unter **Erweitert** stellst du die Prozessoren einzeln ein. Je nach Gerät stehen Vorverstärker, Phantomspeisung, Phasenumkehr, Hochpassfilter, Noise Gate, De Esser, Equalizer mit drei Bändern und Kompressor zur Verfügung.
+* Bei **APHEX®** bearbeitest du die Höhen mit dem Aural Exciter™ und die Bässe mit Big Bottom™. Welche Parameter du ändern kannst, hängt vom Gerät ab.
+
+### 📺 RØDE Streamer X
+
+Mit dem Eingangsregler wechselst du zwischen **Mic/Line**, **Headset** und **Funk**. Die Fader für Mic/Line (0 bis 76 dB) und Headset (0 bis 40 dB) folgen den Einstellungen am Gerät. Die Stummschaltung des Mikrofons lässt sich am Gerät und in der Anwendung bedienen. Die Kopfhörerlautstärke regelst du direkt am Streamer X. Pro Bank stehen vier SMART Pads zur Verfügung.
+
+Unter **Geräteeinstellungen → Audio & UNIFY** kannst du virtuelle Audiogeräte in PipeWire einrichten. Weise beispielsweise einem Spiel `UNIFY-Game`, dem Sprachchat `UNIFY-Chat` und dem Musikplayer `UNIFY-Music` zu. Für Systemtöne und den fertigen Stream stehen `UNIFY-System` und `UNIFY-StreamMix` bereit.
+
+Im **Mehrspurmodus über USB** setzt CasterManager `outputMultiMode = 2`. Der Streamer X meldet sich daraufhin als *Streamer X Main Multitrack* mit der Produktkennung `0x0055` neu an. Bei aktivem UNIFY Profil verteilt CasterManager die neun Eingangskanäle auf sechs Quellen.
+
+| Kanäle | Quelle in PipeWire | Signal |
+| :--- | :--- | :--- |
+| 1 | `UNIFY-Mic` | Mikrofon |
+| 2 | `UNIFY-Headset` | Headset |
+| 3 | `UNIFY-Wireless` | Funk |
+| 4 und 5 | `UNIFY-Pads` | SMART Pads in Stereo |
+| 6 und 7 | `UNIFY-Aux6-7` | Weiteres Stereopaar |
+| 8 und 9 | `UNIFY-Aux8-9` | Weiteres Stereopaar |
+
+Wenn du auch den Ton vom Rechner aufnehmen möchtest, wähle in deiner Aufnahmesoftware zusätzlich die passende virtuelle Quelle, etwa `UNIFY-Music`. Die neun Kanäle des Geräts enthalten diesen Ton nicht.
+
+### PodMic USB einrichten
+
+Schließe dein **RØDE PodMic USB** über USB an und wähle es in der Seitenleiste aus. CasterManager greift über `/dev/hidraw*` direkt auf das Mikrofon zu (Produktkennung `0x004a`). Dafür brauchst du keine zusätzliche Software von RØDE.
+
+1. Unter **Audioeinstellungen** regelst du die Eingangsverstärkung und schaltest das Mikrofon stumm. Der Fader zeigt den Wert in Prozent an. In der erweiterten Ansicht entspricht die Anzeige einem Bereich von 0 bis 63 dB.
+2. Unter **Klangbearbeitung** wählst du **VoxLab™** oder **Erweitert**. Der Wechsel schaltet auch den Verarbeitungsmodus im Mikrofon um. In der erweiterten Ansicht kannst du den Hochpassfilter ausschalten oder auf 75 bzw. 150 Hz stellen. Für Noise Gate, Kompressor, Aural Exciter und Big Bottom wählst du jeweils, ob der Effekt aktiv sein soll.
+3. Über den Kopfhörerausgang (3,5 mm) am Mikrofon kannst du deine Stimme direkt abhören. Die Lautstärke stellst du mit dem Drehregler am Mikrofon ein.
+4. Unter **Geräteeinstellungen → System → Firmware Update** siehst du die installierte Version. **Nach Updates suchen** vergleicht sie beim PodMic USB mit der in CasterManager hinterlegten Version `1.1.9`. Die Anwendung fragt dafür keinen Server ab und installiert auf diesem Mikrofon keine Firmware.
+
+### 🔀 Mehrere Geräte
+
+Du kannst mehrere unterstützte Geräte gleichzeitig anschließen. Wähle in der Seitenleiste das Gerät aus, das du bearbeiten möchtest. CasterManager lädt beim Wechsel die Kanäle, Fader, Klangparameter und Pads des gewählten Geräts. Ausstehende Änderungen für das vorherige Gerät werden verworfen. Fehlen die Zugriffsrechte für ein Gerät, kannst du die übrigen weiterhin verwenden.
+
+### 🎛️ SMART Pads anpassen
+
+Wähle unter **SMART Pads anpassen** eine der acht Bänke und anschließend ein Pad. Beim Duo kannst du insgesamt 48 Pads belegen, beim Pro II 64 und beim Streamer X 32.
+
+* Unter **Sound** kannst du mit **Datei wählen** eine Audiodatei laden, sie auf die markierte Fläche ziehen oder einen Werkssound auswählen. Duo und Pro II unterstützen WAV, MP3, OGG, FLAC und AAC. Beim Streamer X stehen WAV und MP3 zur Verfügung. Mit **Audio exportieren** speicherst du den Sound auf deinem Rechner.
+* **Umschalten** startet oder pausiert die Wiedergabe. **Einmal** spielt den Sound bis zum Ende. Bei **Halten** hörst du ihn nur, solange du das Pad drückst. Zusätzlich kannst du eine Schleife aktivieren, den Sound erneut starten, den Gain von −12 bis +12 dB einstellen und eine von zwölf Farben wählen.
+* Unter **Effekte** kannst du Stimmeffekte wie Megafon, Roboter, Stimmverfremdung und Tonhöhenänderung kombinieren. Beim Duo und Pro II wählst du Mikrofon 1 oder 2 als Ziel. Der Effekt bleibt je nach Einstellung bis zum nächsten Tastendruck oder nur für die Dauer des Tastendrucks aktiv.
+* Unter **Mixer** kannst du einem Pad die Funktionen **Zensurton**, **Einblenden / Ausblenden** oder **Ducking** zuweisen. Ducking senkt die Lautstärke der übrigen Kanäle, sobald du sprichst. Duo und Pro II bieten zusätzlich *Trash Talk*.
+
+### 🎙️ Aufnahmen von der microSD Karte übertragen
+
+Beim Duo und Pro II zeigt die Seitenleiste an, wie viel vom gesamten Speicherplatz der Karte belegt ist.
+
+1. Öffne **Aufnahmen übertragen** und wähle **USB Übertragung aktivieren**. Das Mischpult wechselt in den Übertragungsmodus und CasterManager bindet die Speicherkarte unter Linux ein.
+2. Wähle eine Aufnahme aus. CasterManager liest Name, Datum, Uhrzeit, Dauer und Aufnahmeart aus der Datei `Meta.xml`. Du kannst die Aufnahme anhören, umbenennen oder exportieren.
+3. Wähle zum Exportieren WAV, MP3 oder FLAC. CasterManager verwendet FFmpeg und die Datei `Stereo Mix.wav`. Fehlt sie, verwendet die Anwendung eine andere WAV Datei der Aufnahme. Für eine vollständige Mehrspuraufnahme kopierst du den gesamten Aufnahmeordner im Dateimanager.
+4. Schließe offene Dateien auf der Karte. Wähle **Übertragung beenden** oder klicke auf **⏏**, bevor du die Karte entfernst. Das Mischpult kehrt in den normalen Audiobetrieb zurück.
+
+### ⚙️ Geräteeinstellungen
+
+* **Ausgabe** bietet Kopfhörerprofile für den RØDE NTH-100 sowie für Modelle mit hoher oder geringer Empfindlichkeit. Du kannst die Monitore beim Hochziehen eines Faders automatisch stummschalten, beim Sprechen die Lautstärke über Bluetooth senken und das Signal vor (PFL) oder nach dem Fader (AFL) abhören.
+* Unter **Display** stellst du je nach Modell die Helligkeit von Bildschirm und Tasten, die Vibration und die Pegelanzeigen ein. **Standard** markiert den Pegel bei unveränderter Verstärkung. **Broadcast** zeigt eine Skala in dBFS und die Pegelabsenkung durch den Kompressor.
+* Unter **System** findest du die Geräteinformationen, die installierte Firmware Version und bei unterstützten Geräten die MIDI Steuerung über USB.
+* Auf dem **Duo und Pro II** kannst du unter **Firmware Update** nach Updates suchen, die Firmware herunterladen, installieren und das Mischpult neu starten. Zur Auswahl stehen **Stable** und **Beta**. Lass das Gerät während der Installation eingeschaltet und angeschlossen.
+
+### 🌐 Sprachen und Desktopintegration
+
+Du kannst jederzeit zwischen **Español**, **English** und **Deutsch** wechseln. CasterManager speichert die Auswahl mit `QSettings`. Der Starter im Anwendungsmenü und die Symbole für die Taskleiste funktionieren unter Wayland und X11. Der Dienst `castermanager-drain` läuft unabhängig vom Programmfenster.
+
+---
+
+## Systemvoraussetzungen
+
+* Linux mit Python ab Version 3.10, PyQt6 und Qt 6 mit Qt Quick, QML, Multimedia und SVG
+* Git zum Herunterladen des Projekts und `udev` für den Gerätezugriff
+* `systemd` für die Hintergrunddienste, PipeWire und WirePlumber für die Audiointegration
+* `udisksctl` und `lsblk` für die Übertragung von Aufnahmen, FFmpeg für den Audioexport
+* Für das UNIFY Profil des Streamer X zusätzlich `pactl` und die PulseAudio Kompatibilität von PipeWire
+
+Die mitgelieferte Datei `bin/rcp2-cli` ist für Linux auf x86_64 ausgelegt.
+
+### Pakete installieren
+
+Die folgenden Befehle installieren Python, Git und die Bibliotheken für die Oberfläche. Je nach Distribution und Version können sich die Paketnamen unterscheiden.
+
+**Arch Linux und Manjaro**
+
+```bash
+sudo pacman -S --needed git python python-pyqt6 qt6-declarative qt6-multimedia qt6-svg
+```
+
+**Ubuntu, Debian und Linux Mint**
+
+```bash
+sudo apt update
+sudo apt install git python3 python3-pyqt6 python3-pyqt6.qtquick python3-pyqt6.qtmultimedia \
+  qml6-module-qtquick qml6-module-qtquick-window qml6-module-qtquick-controls \
+  qml6-module-qtquick-templates qml6-module-qtquick-layouts qml6-module-qtquick-shapes \
+  qml6-module-qtquick-dialogs qml6-module-qtqml-workerscript qml6-module-qtmultimedia libqt6svg6
+```
+
+**Fedora und Nobara**
+
+```bash
+sudo dnf install git python3 python3-pyqt6 qt6-qtdeclarative qt6-qtmultimedia qt6-qtsvg
+```
+
+---
+
+## Installation unter Linux
+
+Wähle einen dauerhaften Speicherort ohne Leerzeichen im Pfad. Der Starter und die Hintergrunddienste verweisen später direkt auf diesen Ordner. Führe das Installationsskript mit deinem normalen Benutzerkonto aus. Es fordert bei Bedarf über `sudo` die nötigen Rechte an.
+
+> **Hinweis für gemeinsam genutzte Rechner**
+>
+> Die [Geräteregeln](udev/99-castermanager.rules) erlauben allen lokalen Benutzern, über die HID Schnittstellen Daten von RØDE Geräten zu lesen und an sie zu senden. Bei der Einrichtung von WirePlumber kann der Ton kurz aussetzen.
+
+```bash
+git clone https://github.com/ernestoacostame/CasterManager.git
+cd CasterManager
+./install.sh
+```
+
+### Was das Installationsskript einrichtet
+
+1. [`install.sh`](install.sh) prüft, ob Python 3 und die grundlegenden Module von PyQt6 verfügbar sind. Bei fehlenden Modulen schlägt es je nach Paketverwaltung einen Installationsbefehl vor.
+2. Es installiert die Geräteregeln unter `/etc/udev/rules.d/99-castermanager.rules`, lädt sie neu und passt die Zugriffsrechte der angeschlossenen RØDE Geräte an.
+3. Es hinterlegt unter `/etc/modprobe.d/99-rodecaster-quirks.conf` eine Konfiguration für das Kernelmodul `usbhid`.
+4. Es prüft, ob die mitgelieferte Datei `bin/rcp2-cli` ausführbar ist. Fehlt sie, sucht es nach einem bereits vorhandenen lokalen Build.
+5. Es richtet die Benutzerdienste `castermanager-drain.service` und `castermanager-censor.service` ein und versucht, beide zu starten. Der zweite Dienst setzt den Zensurton des Streamer X im Mehrspurmodus für `UNIFY-Mic` um. Außerdem installiert das Skript eine Regel für die Gerätenamen in PipeWire und startet WirePlumber neu.
+6. Es installiert die Symbole und legt **CasterManager** im Anwendungsmenü an.
+
+---
+
+## Anwendung starten
+
+Öffne **CasterManager** im Anwendungsmenü oder führe im Projektordner folgenden Befehl aus.
+
+```bash
+./run.sh
+```
+
+Das [Startskript](run.sh) prüft die benötigten Module von PyQt6 und versucht, den Dienst `castermanager-drain` neu zu starten. Schließe dein Gerät über USB an. Falls es in der Seitenleiste fehlt, klicke auf **Nach Geräten suchen**.
+
+---
+
+## Unterstützte Geräte
+
+| Modell | Bedienelemente am Gerät | Virtuelle Fader und weitere Regler | SMART Pads pro Bank |
+| :--- | :--- | :--- | :--- |
+| **RØDECaster Duo** | 4 Fader, 2 Drehregler | 2 virtuelle Fader | 6 (2 × 3) |
+| **RØDECaster Pro II** | 6 Fader, 4 Drehregler | 3 virtuelle Fader | 8 (2 × 4) |
+| **RØDE Streamer X** | Eingangsregler, Kopfhörerregler, Mikrofonstummschaltung | Pegel für den Stream | 4 (2 × 2) |
+| **RØDE PodMic USB** | Drehregler für die Kopfhörerlautstärke | Eingangsverstärkung und Stummschaltung | Keine |
+
+### Bekannte Einschränkungen
+
+* Der Reiter **MIDI** der SMART Pads dient als Vorschau. Die Einstellungen werden noch nicht an das Gerät übertragen. Ob Hall und Echo auf dem jeweiligen Gerät übernommen werden, ist noch nicht bestätigt.
+* Beim Streamer X meldet die Firmware die Stellung des Kopfhörerreglers nicht an CasterManager. Die Anwendung zeigt daher keinen Regler dafür an.
+* Beim PodMic USB überträgt CasterManager einige Detailwerte der erweiterten Klangbearbeitung noch nicht an das Mikrofon. Dazu gehören die Schwelle, Attack und Release von Noise Gate und Kompressor sowie die Frequenzabstimmung der Effekte von APHEX®.
+* Für das PodMic USB und den Streamer X zeigt CasterManager die installierte Firmware Version an. Updates lassen sich nur auf dem Duo und Pro II installieren.
+
+---
+
+## Wenn das Mischpult unter Linux nicht mehr reagiert
+
+Die Mischpulte der Reihe RØDECaster senden fortlaufend Statusmeldungen über USB HID. Wenn Linux diese Meldungen nicht mehr abholt, können die Tasten oder das Display des Mischpults blockieren. CasterManager nutzt zwei Maßnahmen, um das zu verhindern.
+
+1. Der Benutzerdienst [`castermanager-drain`](bin/castermanager-drain) liest die Meldungen auch dann weiter aus, wenn das Programmfenster geschlossen ist.
+2. Die [Konfiguration für `usbhid`](udev/99-rodecaster-quirks.conf) setzt für ausgewählte Geräte die Option `HID_QUIRK_ALWAYS_POLL`. Damit fragt der Kernel das Gerät fortlaufend ab. Die Liste enthält Kennungen für Duo, Pro II und Streamer X. Für das PodMic USB mit der Produktkennung `0x004a` ist dort kein Eintrag vorgesehen.
+
+Den Status des Benutzerdienstes kannst du im Terminal prüfen.
+
+```bash
+systemctl --user status castermanager-drain.service
+```
+
+---
+
+## Unterstützung und Spenden
+
+Wenn dir CasterManager hilft, kannst du mit einer Spende die Weiterentwicklung, Wartung und Unterstützung weiterer Audiogeräte unter Linux fördern.
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/ernestoacostame)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/ernestoacostame)
+[![PayPal](https://img.shields.io/badge/PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/paypalme/elav)
+
+Vielen Dank für deine Unterstützung!
+
+---
+
+## Mitwirkende und Danksagung
+
+CasterManager baut auf der Arbeit vieler Menschen auf, die Audiogeräte unter Linux nutzbar machen.
+
+* **jnbr** hat mit [`rcp2-cli`](https://github.com/jnbr/rcp2-cli) das USB Protokoll des RØDECaster Pro II und Duo untersucht und Werkzeuge für die Kommandozeile und den Zugriff auf den Massenspeicher entwickelt. Dazu gehören `rcp2-protocol` und `rcp2-core`.
+* Die Community hat mit Untersuchungen zu `rodecaster-utility`, Experimenten mit Treibern für Linux im Projekt `open-caster` sowie Arbeiten an `rodecaster-control` und den Routingprofilen für PipeWire beigetragen.
+
+---
+
+## Hinweis zu RØDE und Markenrechten
+
+CasterManager ist ein unabhängiges quelloffenes Projekt. Es besteht keine offizielle Verbindung zu RØDE Microphones oder Freedman Electronics. Keines der beiden Unternehmen hat das Projekt autorisiert oder offiziell unterstützt. Alle Produktnamen und Firmennamen sind Marken oder eingetragene Marken ihrer jeweiligen Inhaber.
+
+---
+
+## Lizenz
+
+CasterManager steht unter der [MIT Lizenz](LICENSE).

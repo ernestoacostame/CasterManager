@@ -83,6 +83,19 @@ Item {
         }
     }
 
+    // Keep selections and the values sent to the exporter stable on language changes.
+    component LocalizedComboBox: ComboBox {
+        id: control
+        required property var labels
+        displayText: labels[currentIndex] || currentText
+        delegate: ItemDelegate {
+            required property int index
+            width: control.width
+            text: control.labels[index] || control.textAt(index)
+            highlighted: control.highlightedIndex === index
+        }
+    }
+
     // Export file dialog
     FileDialog {
         id: exportTakeDialog
@@ -90,8 +103,8 @@ Item {
         fileMode: FileDialog.SaveFile
         defaultSuffix: formatCombo.currentText.toLowerCase()
         nameFilters: [
-            (stateManager && stateManager.language === "en" ? "Audio Files (*." : "Archivos de Audio (*.") + formatCombo.currentText.toLowerCase() + ")",
-            (stateManager && stateManager.language === "en" ? "All Files (*)" : "Todos los archivos (*)")
+            (stateManager ? stateManager.strings.rec_audio_filter : "Archivos de Audio (*.%1)").arg(formatCombo.currentText.toLowerCase()),
+            stateManager ? stateManager.strings.all_files_filter : "Todos los archivos (*)"
         ]
         onAccepted: {
             if (stateManager && root.activeRecording && selectedFile) {
@@ -569,7 +582,7 @@ Item {
                         Text {
                             id: exitRecLabel
                             anchors.centerIn: parent
-                            text: "⏏ " + (stateManager && stateManager.language === "en" ? "Exit Transfer" : "Salir")
+                            text: "⏏ " + (stateManager ? stateManager.strings.rec_exit : "Salir")
                             font.pixelSize: 10
                             font.bold: true
                             color: "#CBA158"
@@ -591,10 +604,11 @@ Item {
                     Layout.fillWidth: true
                     spacing: 8
 
-                    ComboBox {
+                    LocalizedComboBox {
                         id: sortCombo
                         Layout.fillWidth: true
-                        model: [stateManager ? stateManager.strings.latest : "Latest", stateManager ? stateManager.strings.oldest : "Oldest"]
+                        model: ["Latest", "Oldest"]
+                        labels: [stateManager ? stateManager.strings.latest : "Latest", stateManager ? stateManager.strings.oldest : "Oldest"]
                         background: Rectangle {
                             implicitHeight: 28
                             radius: 14
@@ -610,10 +624,11 @@ Item {
                         }
                     }
 
-                    ComboBox {
+                    LocalizedComboBox {
                         id: typeCombo
                         Layout.fillWidth: true
-                        model: [stateManager ? stateManager.strings.all : "All", stateManager ? stateManager.strings.multitrack : "Multitrack", stateManager ? stateManager.strings.stereo : "Stereo"]
+                        model: ["All", "Multitrack", "Stereo"]
+                        labels: [stateManager ? stateManager.strings.all : "All", stateManager ? stateManager.strings.multitrack : "Multitrack", stateManager ? stateManager.strings.stereo : "Stereo"]
                         background: Rectangle {
                             implicitHeight: 28
                             radius: 14
@@ -684,14 +699,16 @@ Item {
                                         Layout.fillWidth: true
 
                                         Text {
-                                            text: modelData.name || modelData.folder || ("Recording " + (index + 1))
+                                            text: modelData.name || modelData.folder || ((stateManager ? stateManager.strings.rec_recording : "Recording") + " " + (index + 1))
                                             font.pixelSize: 12
                                             font.bold: true
                                             color: "#FFFFFF"
                                         }
 
                                         Text {
-                                            text: modelData.date || "TODAY, 17:08"
+                                            text: stateManager && stateManager.language === "de" && modelData.timestamp
+                                                  ? Qt.formatDateTime(new Date(modelData.timestamp), "dd.MM.yyyy, hh:mm")
+                                                  : modelData.date || (stateManager ? stateManager.strings.rec_today : "TODAY") + ", 17:08"
                                             font.pixelSize: 10
                                             color: (index === root.selectedIndex) ? "#D0E0FF" : "#8E8E93"
                                         }
@@ -774,7 +791,8 @@ Item {
                         TextField {
                             id: titleInput
                             Layout.fillWidth: true
-                            text: root.activeRecording ? (root.activeRecording.name || "Recording 2") : "Recording 2"
+                            text: (root.activeRecording && root.activeRecording.name)
+                                  || ((stateManager ? stateManager.strings.rec_recording : "Recording") + " 2")
                             font.pixelSize: 16
                             font.bold: true
                             color: "#FFFFFF"
@@ -847,15 +865,18 @@ Item {
                         Layout.fillWidth: true
                         spacing: 14
                         Text {
-                            text: "Preset"
+                            text: stateManager ? stateManager.strings.rec_preset : "Preset"
                             font.pixelSize: 12
                             color: "#8E8E93"
                             Layout.preferredWidth: 110
                         }
-                        ComboBox {
+                        LocalizedComboBox {
                             id: presetCombo
                             Layout.fillWidth: true
                             model: ["Custom", "Podcast", "Broadcast", "Streaming", "Voice"]
+                            labels: [stateManager ? stateManager.strings.custom_preset : "Custom", "Podcast",
+                                    stateManager ? stateManager.strings.preset_broadcast : "Broadcast", "Streaming",
+                                    stateManager ? stateManager.strings.rec_voice : "Voice"]
                             background: Rectangle {
                                 implicitHeight: 32
                                 radius: 6
@@ -912,10 +933,11 @@ Item {
                             color: "#8E8E93"
                             Layout.preferredWidth: 110
                         }
-                        ComboBox {
+                        LocalizedComboBox {
                             id: sampleRateCombo
                             Layout.fillWidth: true
                             model: ["48 kHz", "44.1 kHz", "96 kHz"]
+                            labels: [null, stateManager ? stateManager.strings.rec_sample_441 : null, null]
                             background: Rectangle {
                                 implicitHeight: 32
                                 radius: 6
@@ -942,10 +964,11 @@ Item {
                             color: "#8E8E93"
                             Layout.preferredWidth: 110
                         }
-                        ComboBox {
+                        LocalizedComboBox {
                             id: bitRateCombo
                             Layout.fillWidth: true
                             model: ["24 bits pcm", "16 bits pcm", "320 kbps"]
+                            labels: stateManager ? [stateManager.strings.rec_pcm24, stateManager.strings.rec_pcm16, stateManager.strings.rec_kbps320] : []
                             background: Rectangle {
                                 implicitHeight: 32
                                 radius: 6
@@ -972,10 +995,11 @@ Item {
                             color: "#8E8E93"
                             Layout.preferredWidth: 110
                         }
-                        ComboBox {
+                        LocalizedComboBox {
                             id: loudnessCombo
                             Layout.fillWidth: true
                             model: ["Off", "-14 LUFS (Spotify/YouTube)", "-16 LUFS (Apple)", "-19 LUFS (Voice)"]
+                            labels: stateManager ? [stateManager.strings.audio_off, null, null, stateManager.strings.rec_lufs_voice] : []
                             background: Rectangle {
                                 implicitHeight: 32
                                 radius: 6
@@ -1049,7 +1073,7 @@ Item {
                                 hoverEnabled: true
                                 cursorShape: Qt.PointingHandCursor
                                 onClicked: {
-                                    var safeName = (titleInput.text.trim() || "Recording").replace(/[^a-zA-Z0-9_\-]/g, "_");
+                                    var safeName = (titleInput.text.trim() || (stateManager ? stateManager.strings.rec_recording : "Recording")).replace(/[^a-zA-Z0-9_\-]/g, "_");
                                     var ext = formatCombo.currentText.toLowerCase();
                                     exportTakeDialog.currentFile = "file://" + safeName + "." + ext;
                                     exportTakeDialog.open();
@@ -1093,7 +1117,7 @@ Item {
 
                     RowLayout {
                         Text {
-                            text: (stateManager ? (stateManager.storageLabel || (stateManager.language === "en" ? "Storage" : "Almacenamiento")) : "Storage")
+                            text: (stateManager ? (stateManager.storageLabel || stateManager.strings.rec_storage) : "Storage")
                             font.pixelSize: 13
                             font.bold: true
                             color: "#FFFFFF"
@@ -1154,11 +1178,9 @@ Item {
 
                 Text {
                     Layout.alignment: Qt.AlignHCenter
-                    text: (stateManager && stateManager.hasMicroSD)
-                          ? (stateManager.transferModeActive 
-                             ? (stateManager.strings ? stateManager.strings.no_recordings_title : (stateManager && stateManager.language === "en" ? "No recordings on card" : "No hay grabaciones en la tarjeta"))
-                             : (stateManager && stateManager.language === "en" ? "Transfer Mode Disabled" : "Modo Transferencia Desactivado"))
-                          : (stateManager && stateManager.strings ? stateManager.strings.no_microsd_title : (stateManager && stateManager.language === "en" ? "No MicroSD Card Installed" : "No hay tarjeta MicroSD instalada"))
+                    text: !stateManager ? "" : !stateManager.hasMicroSD ? stateManager.strings.no_microsd_title
+                          : stateManager.transferModeActive ? stateManager.strings.no_recordings_title
+                          : stateManager.strings.rec_transfer_disabled_title
                     font.pixelSize: 16
                     font.bold: true
                     color: "#FFFFFF"
@@ -1168,11 +1190,9 @@ Item {
                 Text {
                     Layout.alignment: Qt.AlignHCenter
                     Layout.fillWidth: true
-                    text: (stateManager && stateManager.hasMicroSD)
-                          ? (stateManager.transferModeActive 
-                             ? (stateManager.strings ? stateManager.strings.no_recordings_desc : (stateManager && stateManager.language === "en" ? "Recordings made with the REC button on your RØDECaster will appear here." : "Las grabaciones realizadas con el botón REC en tu RØDECaster aparecerán aquí."))
-                             : (stateManager && stateManager.language === "en" ? "Enable transfer mode so your system mounts the MicroSD card to explore your takes." : "Activa el modo de transferencia para que tu sistema monte la tarjeta MicroSD y puedas explorar tus tomas."))
-                          : (stateManager && stateManager.strings ? stateManager.strings.no_microsd_desc : (stateManager && stateManager.language === "en" ? "The MicroSD card slot on your RØDECaster is empty. Insert a MicroSD card to record takes and transfer them to your PC." : "La ranura de tarjeta MicroSD de tu RØDECaster está vacía. Inserta una tarjeta MicroSD para grabar tomas y transferirlas a tu PC."))
+                    text: !stateManager ? "" : !stateManager.hasMicroSD ? stateManager.strings.no_microsd_desc
+                          : stateManager.transferModeActive ? stateManager.strings.no_recordings_desc
+                          : stateManager.strings.rec_transfer_disabled_desc
                     font.pixelSize: 12
                     color: "#8E8E93"
                     wrapMode: Text.WordWrap
@@ -1226,14 +1246,15 @@ Item {
                 Rectangle {
                     visible: Boolean(stateManager && stateManager.hasMicroSD && !stateManager.transferModeActive)
                     Layout.alignment: Qt.AlignHCenter
-                    width: 200
+                    width: Math.max(200, enableTransferLabel.implicitWidth + 32)
                     height: 38
                     radius: 8
                     color: tBtnMouse.containsMouse ? "#DFB666" : "#CBA158"
 
                     Text {
+                        id: enableTransferLabel
                         anchors.centerIn: parent
-                        text: stateManager && stateManager.language === "en" ? "Enable USB Transfer" : "Activar Transferencia USB"
+                        text: stateManager ? stateManager.strings.rec_enable_transfer : "Activar Transferencia USB"
                         font.pixelSize: 12
                         font.bold: true
                         color: "#121214"
